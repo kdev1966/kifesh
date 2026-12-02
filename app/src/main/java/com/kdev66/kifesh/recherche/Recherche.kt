@@ -114,7 +114,10 @@ class Recherche(
         val casProches = proches.mapNotNull { casDesFiches[it.id] }
         // Ouvrir directement est l'erreur la plus coûteuse quand la fiche est fausse : il faut aussi que la fiche en
         // tête explique presque toute la question (« j'ai perdu ma carte d'identité » n'ouvre pas la première carte).
-        val sur = enTete && tete.couverture >= couvertureMinimale
+        // Quand la personne a choisi le cas et que la fiche en tête est de ce cas, sa réponse tient lieu des mots
+        // manquants (« perdu ») : l'écart de score suffit.
+        val casConfirme = cas != null && casDesFiches[tete.id]?.contains(cas) == true
+        val sur = enTete && (casConfirme || tete.couverture >= couvertureMinimale)
         val casAPreciser = if (cas == null && !sur && casProches.distinct().size >= 2) {
             Cas.entries.filter { c -> casProches.any { c in it } }
         } else {

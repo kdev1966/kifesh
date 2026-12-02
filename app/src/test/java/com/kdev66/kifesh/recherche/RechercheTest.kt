@@ -89,6 +89,13 @@ class RechercheTest {
     @Test fun `renouveler la carte, cas renouvellement`() =
         ouvre("نحب نجدد لاكارط", "interieur:01-3", cas = Cas.RENOUVELLEMENT)
 
+    @Test
+    fun `carte perdue en français, liste puis ouverture après le choix du cas`() {
+        val r = premier("j'ai perdu ma carte d'identité")
+        assertTrue(detail(r), !r.evident && Cas.PERTE in r.casAPreciser)
+        ouvre("j'ai perdu ma carte d'identité", "interieur:01-4", cas = Cas.PERTE)
+    }
+
     @Test fun `renouveler la carte, cas perte`() = ouvre("نحب نجدد لاكارط", "interieur:01-4", cas = Cas.PERTE)
 
     @Test
