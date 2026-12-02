@@ -1,0 +1,19 @@
+id: acte-de-mariage
+titre: { ar: "مضمون عقد زواج", fr: "Extrait d'acte de mariage" }
+audience: tunisie
+sections:
+  ar:
+    lieu: "مكتب الحالة المدنية بالبلدية (الدائرة البلدية) المعنية"
+  fr:
+    lieu: "Bureau de l'état civil de la commune (arrondissement municipal) concernée"
+sources:
+  - { url: "http://www.commune-tunis.gov.tn/publish/content/article.asp?ID=18543", titre: "Municipalité de Tunis : état civil, délivrance des extraits (page non ouvrable en direct, certificat TLS expiré ; vue par extraits de recherche)", consulte_le: 2026-12-02 }
+  - { url: "https://opendata.interieur.gov.tn/ar/catalog/bureaux-de-l-administration-rapide", titre: "Ministère de l'Intérieur, données ouvertes : bureaux de l'administration rapide (non ouvrable en direct ; extrait de recherche)", consulte_le: 2026-12-02 }
+# A VERIFIER : cette fiche est quasi vide volontairement ; presque rien n'a pu être confirmé par une page officielle lue en entier.
+# - Pièces à fournir (renseignements à donner : date et lieu du mariage, noms des deux époux ?) : vu seulement dans un extrait de recherche du jeu de données du ministère de l'Intérieur.
+# - Frais : ce même jeu de données affiche 0,500 DT, mais il date d'environ 13 ans.
+# - Délai : la FAQ de la municipalité d'Ariana (http://commune-ariana.gov.tn/web/faq) évoquerait une délivrance immédiate ; page non ouvrable (erreur SSL).
+# - Qui peut demander (époux, ascendants, descendants ?) : non confirmé.
+# - Demande en ligne via e-bawaba.tn pour l'acte de mariage : aucune source officielle trouvée ; ne pas indiquer de service_en_ligne.
+# - Extrait en arabe et extrait en français (exigés par certaines ambassades étrangères, d'après le DFAE suisse) : source étrangère, non incluse.
+# - Distinguer de la fiche « mariage / contrat de mariage » (célébration devant la commune ou un notaire) : hors périmètre.

@@ -41,3 +41,11 @@ def test_question_en_arabizi_avec_chiffres():
 
 def test_question_en_francais():
     assert variantes_question("Où renouveler ma carte d'identité ?")[0] == "ou renouveler ma carte d'identite ?"
+
+
+def test_texte_fts_retire_la_ponctuation_et_normalise_chaque_ecriture():
+    from kifesh_seeder.normalisation import texte_fts
+
+    assert texte_fts("بطاقة التعريف، جواز السفر؟ Carte d'IDENTITÉ (CIN)") == (
+        "بطاقه التعريف جواز السفر carte d identite cin"
+    )
