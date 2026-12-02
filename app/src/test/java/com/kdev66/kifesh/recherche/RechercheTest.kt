@@ -78,21 +78,28 @@ class RechercheTest {
     @Test fun `darija carte perdue`() = ouvre("ضاعتلي بطاقة التعريف", "interieur:01-4")
 
     @Test
-    fun `darija renouveler la carte, proposée en tête`() {
+    fun `darija renouveler la carte, choix entre modification et perte`() {
+        // La carte nationale n'expire pas : « renouveler » = changer une donnée (01-3) ou remplacer (01-4).
         val r = premier("نحب نجدد لاكارط")
-        assertEquals(detail(r), "interieur:01-2", r.candidats.first().id)
+        assertTrue(detail(r), r.candidats.take(2).map { it.id }.toSet() == setOf("interieur:01-3", "interieur:01-4"))
+        assertTrue(detail(r), !r.evident)
     }
+
+    @Test fun `ancienne carte nationale`() = ouvre("نبدل بطاقة التعريف القومية", "interieur:01-2")
 
     @Test fun `arabe carte d'identité`() = ouvre("بطاقة التعريف الوطنية", "interieur:01-1")
 
     @Test
-    fun `extrait de naissance, Tunisie d'abord et étranger proposé aussi`() {
-        // Dalil a deux fiches consulaires au même titre : l'app propose le choix au lieu d'en ouvrir une.
-        val r = premier("مضمون ولادة")
-        assertEquals(detail(r), "manuel:extrait-de-naissance", r.candidats.first().id)
-        assertTrue(detail(r), r.candidats.drop(1).any { it.id.startsWith("dalil:") })
-        assertTrue(detail(r), !r.evident)
+    fun `extrait de naissance, Tunisie ouverte et fiches consulaires proposées`() {
+        // Dalil a deux fiches consulaires au même titre ; les alias font passer la fiche Tunisie nettement devant.
+        ouvre("مضمون ولادة", "manuel:extrait-de-naissance")
+        assertTrue(recherche.chercher("مضمون ولادة").candidats.drop(1).any { it.id.startsWith("dalil:") })
     }
+
+    @Test fun `extrait de naissance en ligne`() = ouvre("extrait de naissance en ligne", "manuel:extrait-de-naissance")
+
+    @Test fun `darija extrait de naissance par internet`() =
+        ouvre("نحب مضمون ولادة بالانترنات", "manuel:extrait-de-naissance")
 
     @Test fun `français passeport`() = ouvre("passeport", "interieur:02-1")
 

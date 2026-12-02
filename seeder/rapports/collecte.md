@@ -1,6 +1,6 @@
 # Rapport de collecte
 
-Collecte du 02/12/2026 à 22:36 UTC, 0 appels réseau (les autres réponses viennent du cache local).
+Collecte du 02/12/2026 à 23:06 UTC, 0 appels réseau (les autres réponses viennent du cache local).
 
 | Source | Fiches |
 |---|---|
@@ -10,8 +10,8 @@ Collecte du 02/12/2026 à 22:36 UTC, 0 appels réseau (les autres réponses vien
 | **total** | **2546** |
 
 - Dalil : 2532 fiches annoncées par la liste des ministères, 0 doublons écartés, 0 fiches refusées.
-- Alias : 92.
-- Écarts avec la collecte précédente : 1 ajoutées, 0 retirées, 13 modifiées.
+- Alias : 122.
+- Écarts avec la collecte précédente : 0 ajoutées, 0 retirées, 0 modifiées.
 
 ### Fiches sans pièces à fournir (52)
 
@@ -67,23 +67,3 @@ Collecte du 02/12/2026 à 22:36 UTC, 0 appels réseau (les autres réponses vien
 - dalil — قرض سكني لإتمام تمويل اقتناء قطعة أرض صالحة للبناء (×2)
 - dalil — كتب توضيحي (×2)
 - dalil — منح أسفار الأعمال (×2)
-
-### Fiches ajoutées (1)
-
-- manuel:extrait-de-naissance — مضمون ولادة
-
-### Fiches modifiées (13)
-
-- interieur:01-1 — الحصول على بطاقة التعريف الوطنية لأول مرة
-- interieur:01-2 — تجديد بطاقة التعريف القومية ببطاقة التعريف الوطنية
-- interieur:01-3 — تغيير بطاقة التعريف الوطنية لتعديل البيانات
-- interieur:01-4 — تغيير بطاقة التعريف الوطنية على اثر سرقة أو ضياع أو تلف
-- interieur:02-1 — الحصول على جواز سفر لأوّل مرّة أو تجديده بالنسبة للتونسيّين المقيمين بالتراب التونسي
-- interieur:02-2 — الحصول على جواز سفر لأول مرة أو تجديده بالنسبة للتونسيّين المقيمين بالخارج
-- interieur:02-3 — تغيير جواز سفر عادي بالنسبة للتونسيين المقيمين بالتراب التونسي
-- interieur:02-4 — تغيير جواز سفر عادي بالنسبة للتونسيين المقيمين بالخارج
-- interieur:02-5 — استخراج نظير من جواز سفر (من أجل السرقة أو الضياع أو الإتلاف) بالنسبة إلى التونسيين المقيمين بالتراب التونسي
-- interieur:02-6 — إستخراج نظير من جواز السفر (من أجل السرقة أو الضياع أو الإتلاف) بالنسبة إلى التونسيين المقيمين بالخارج
-- interieur:03-1 — استخراج بطاقة عدد 3 بالنسبة إلى التونسيين والأجانب المولودين بالتراب التونسي والأجانب المقيمين به
-- interieur:03-2 — استخراج بطاقة عدد 3 بالنسبة إلى التونسيين المقيمين بالخارج وإلى الأجانب الذين أقاموا بالتراب التونسي مدة معينة
-- interieur:03-3 — استخراج بطاقة عدد 3 بالنسبة إلى التونسيين المقيمين بالخارج والمتواجدين بالتراب التونسي

@@ -485,6 +485,78 @@
   "fts": "بطاقه التعريف الوطنيه"
  },
  {
+  "entree": "بطاقة التعريف القومية",
+  "arabe": "بطاقه التعريف القوميه",
+  "francais": "بطاقة التعريف القومية",
+  "vers_arabe": "بطاقة التعريف القومية",
+  "variantes": [
+   "بطاقه التعريف القوميه"
+  ],
+  "fts": "بطاقه التعريف القوميه"
+ },
+ {
+  "entree": "لاكارط القديمة",
+  "arabe": "لاكارط القديمه",
+  "francais": "لاكارط القديمة",
+  "vers_arabe": "لاكارط القديمة",
+  "variantes": [
+   "لاكارط القديمه"
+  ],
+  "fts": "لاكارط القديمه"
+ },
+ {
+  "entree": "نبدل لاكارط القديمة",
+  "arabe": "نبدل لاكارط القديمه",
+  "francais": "نبدل لاكارط القديمة",
+  "vers_arabe": "نبدل لاكارط القديمة",
+  "variantes": [
+   "نبدل لاكارط القديمه"
+  ],
+  "fts": "نبدل لاكارط القديمه"
+ },
+ {
+  "entree": "ancienne carte d'identité",
+  "arabe": "ancienne carte d'identité",
+  "francais": "ancienne carte d'identite",
+  "vers_arabe": "انكينن كرت د'يدنتيتé",
+  "variantes": [
+   "ancienne carte d'identite",
+   "انكينن كرت د'يدنتيتé"
+  ],
+  "fts": "ancienne carte d identite"
+ },
+ {
+  "entree": "carte d'identité ancien modèle",
+  "arabe": "carte d'identité ancien modèle",
+  "francais": "carte d'identite ancien modele",
+  "vers_arabe": "كرت د'يدنتيتé انكين مدèل",
+  "variantes": [
+   "carte d'identite ancien modele",
+   "كرت د'يدنتيتé انكين مدèل"
+  ],
+  "fts": "carte d identite ancien modele"
+ },
+ {
+  "entree": "نبدل العنوان في بطاقة التعريف",
+  "arabe": "نبدل العنوان في بطاقه التعريف",
+  "francais": "نبدل العنوان في بطاقة التعريف",
+  "vers_arabe": "نبدل العنوان في بطاقة التعريف",
+  "variantes": [
+   "نبدل العنوان في بطاقه التعريف"
+  ],
+  "fts": "نبدل العنوان في بطاقه التعريف"
+ },
+ {
+  "entree": "نبدل الخدمة في لاكارط",
+  "arabe": "نبدل الخدمه في لاكارط",
+  "francais": "نبدل الخدمة في لاكارط",
+  "vers_arabe": "نبدل الخدمة في لاكارط",
+  "variantes": [
+   "نبدل الخدمه في لاكارط"
+  ],
+  "fts": "نبدل الخدمه في لاكارط"
+ },
+ {
   "entree": "نجدد بطاقة التعريف",
   "arabe": "نجدد بطاقه التعريف",
   "francais": "نجدد بطاقة التعريف",
@@ -527,48 +599,6 @@
   "fts": "renouvellement la carte"
  },
  {
-  "entree": "renouvellement carte d'identité",
-  "arabe": "renouvellement carte d'identité",
-  "francais": "renouvellement carte d'identite",
-  "vers_arabe": "رنوڥللمنت كرت د'يدنتيتé",
-  "variantes": [
-   "renouvellement carte d'identite",
-   "رنوڥللمنت كرت د'يدنتيتé"
-  ],
-  "fts": "renouvellement carte d identite"
- },
- {
-  "entree": "renouveler CIN",
-  "arabe": "renouveler CIN",
-  "francais": "renouveler cin",
-  "vers_arabe": "رنوڥلر كين",
-  "variantes": [
-   "renouveler cin",
-   "رنوڥلر كين"
-  ],
-  "fts": "renouveler cin"
- },
- {
-  "entree": "نبدل العنوان في بطاقة التعريف",
-  "arabe": "نبدل العنوان في بطاقه التعريف",
-  "francais": "نبدل العنوان في بطاقة التعريف",
-  "vers_arabe": "نبدل العنوان في بطاقة التعريف",
-  "variantes": [
-   "نبدل العنوان في بطاقه التعريف"
-  ],
-  "fts": "نبدل العنوان في بطاقه التعريف"
- },
- {
-  "entree": "نبدل الخدمة في لاكارط",
-  "arabe": "نبدل الخدمه في لاكارط",
-  "francais": "نبدل الخدمة في لاكارط",
-  "vers_arabe": "نبدل الخدمة في لاكارط",
-  "variantes": [
-   "نبدل الخدمه في لاكارط"
-  ],
-  "fts": "نبدل الخدمه في لاكارط"
- },
- {
   "entree": "changement d'adresse CIN",
   "arabe": "changement d'adresse CIN",
   "francais": "changement d'adresse cin",
@@ -589,6 +619,28 @@
    "مديفيكتيون كرت د'يدنتيتé"
   ],
   "fts": "modification carte d identite"
+ },
+ {
+  "entree": "renouvellement carte d'identité",
+  "arabe": "renouvellement carte d'identité",
+  "francais": "renouvellement carte d'identite",
+  "vers_arabe": "رنوڥللمنت كرت د'يدنتيتé",
+  "variantes": [
+   "renouvellement carte d'identite",
+   "رنوڥللمنت كرت د'يدنتيتé"
+  ],
+  "fts": "renouvellement carte d identite"
+ },
+ {
+  "entree": "renouveler CIN",
+  "arabe": "renouveler CIN",
+  "francais": "renouveler cin",
+  "vers_arabe": "رنوڥلر كين",
+  "variantes": [
+   "renouveler cin",
+   "رنوڥلر كين"
+  ],
+  "fts": "renouveler cin"
  },
  {
   "entree": "ضاعتلي بطاقة التعريف",
@@ -619,6 +671,26 @@
    "لاكارط ضايعه"
   ],
   "fts": "لاكارط ضايعه"
+ },
+ {
+  "entree": "لاكارط تقطعت",
+  "arabe": "لاكارط تقطعت",
+  "francais": "لاكارط تقطعت",
+  "vers_arabe": "لاكارط تقطعت",
+  "variantes": [
+   "لاكارط تقطعت"
+  ],
+  "fts": "لاكارط تقطعت"
+ },
+ {
+  "entree": "لاكارط تلفت",
+  "arabe": "لاكارط تلفت",
+  "francais": "لاكارط تلفت",
+  "vers_arabe": "لاكارط تلفت",
+  "variantes": [
+   "لاكارط تلفت"
+  ],
+  "fts": "لاكارط تلفت"
  },
  {
   "entree": "dha3etli la carte",
@@ -674,6 +746,17 @@
    "كين بردو"
   ],
   "fts": "cin perdue"
+ },
+ {
+  "entree": "carte d'identité abîmée",
+  "arabe": "carte d'identité abîmée",
+  "francais": "carte d'identite abimee",
+  "vers_arabe": "كرت د'يدنتيتé ابîمé",
+  "variantes": [
+   "carte d'identite abimee",
+   "كرت د'يدنتيتé ابîمé"
+  ],
+  "fts": "carte d identite abimee"
  },
  {
   "entree": "باسبور",
@@ -1308,5 +1391,152 @@
    "كرتيفير كنفرم"
   ],
   "fts": "certifier conforme"
+ },
+ {
+  "entree": "مضمون ولادة من البلدية",
+  "arabe": "مضمون ولاده من البلديه",
+  "francais": "مضمون ولادة من البلدية",
+  "vers_arabe": "مضمون ولادة من البلدية",
+  "variantes": [
+   "مضمون ولاده من البلديه"
+  ],
+  "fts": "مضمون ولاده من البلديه"
+ },
+ {
+  "entree": "نخرج مضمون ولادة من البلدية",
+  "arabe": "نخرج مضمون ولاده من البلديه",
+  "francais": "نخرج مضمون ولادة من البلدية",
+  "vers_arabe": "نخرج مضمون ولادة من البلدية",
+  "variantes": [
+   "نخرج مضمون ولاده من البلديه"
+  ],
+  "fts": "نخرج مضمون ولاده من البلديه"
+ },
+ {
+  "entree": "مضمون ولادة بالانترنات",
+  "arabe": "مضمون ولاده بالانترنات",
+  "francais": "مضمون ولادة بالانترنات",
+  "vers_arabe": "مضمون ولادة بالانترنات",
+  "variantes": [
+   "مضمون ولاده بالانترنات"
+  ],
+  "fts": "مضمون ولاده بالانترنات"
+ },
+ {
+  "entree": "مضمون ولادة عن بعد",
+  "arabe": "مضمون ولاده عن بعد",
+  "francais": "مضمون ولادة عن بعد",
+  "vers_arabe": "مضمون ولادة عن بعد",
+  "variantes": [
+   "مضمون ولاده عن بعد"
+  ],
+  "fts": "مضمون ولاده عن بعد"
+ },
+ {
+  "entree": "اي بوابة",
+  "arabe": "اي بوابه",
+  "francais": "اي بوابة",
+  "vers_arabe": "اي بوابة",
+  "variantes": [
+   "اي بوابه"
+  ],
+  "fts": "اي بوابه"
+ },
+ {
+  "entree": "madhmoun",
+  "arabe": "madhmoun",
+  "francais": "madhmoun",
+  "vers_arabe": "مذمون",
+  "variantes": [
+   "madhmoun",
+   "مذمون"
+  ],
+  "fts": "madhmoun"
+ },
+ {
+  "entree": "madhmoun wled",
+  "arabe": "madhmoun wled",
+  "francais": "madhmoun wled",
+  "vers_arabe": "مذمون ولد",
+  "variantes": [
+   "madhmoun wled",
+   "مذمون ولد"
+  ],
+  "fts": "madhmoun wled"
+ },
+ {
+  "entree": "mathmoun",
+  "arabe": "mathmoun",
+  "francais": "mathmoun",
+  "vers_arabe": "مثمون",
+  "variantes": [
+   "mathmoun",
+   "مثمون"
+  ],
+  "fts": "mathmoun"
+ },
+ {
+  "entree": "e-bawaba",
+  "arabe": "e-bawaba",
+  "francais": "e-bawaba",
+  "vers_arabe": "ا-بوبا",
+  "variantes": [
+   "e-bawaba",
+   "ا-بوبا"
+  ],
+  "fts": "e bawaba"
+ },
+ {
+  "entree": "extrait de naissance",
+  "arabe": "extrait de naissance",
+  "francais": "extrait de naissance",
+  "vers_arabe": "اكسترايت د نايسنك",
+  "variantes": [
+   "extrait de naissance",
+   "اكسترايت د نايسنك"
+  ],
+  "fts": "extrait de naissance"
+ },
+ {
+  "entree": "extrait de naissance en ligne",
+  "arabe": "extrait de naissance en ligne",
+  "francais": "extrait de naissance en ligne",
+  "vers_arabe": "اكسترايت د نايسنك ان ليڨن",
+  "variantes": [
+   "extrait de naissance en ligne",
+   "اكسترايت د نايسنك ان ليڨن"
+  ],
+  "fts": "extrait de naissance en ligne"
+ },
+ {
+  "entree": "acte de naissance",
+  "arabe": "acte de naissance",
+  "francais": "acte de naissance",
+  "vers_arabe": "اكت د نايسنك",
+  "variantes": [
+   "acte de naissance",
+   "اكت د نايسنك"
+  ],
+  "fts": "acte de naissance"
+ },
+ {
+  "entree": "مضمون ولادة إلكتروني",
+  "arabe": "مضمون ولاده الكتروني",
+  "francais": "مضمون ولادة الكتروني",
+  "vers_arabe": "مضمون ولادة إلكتروني",
+  "variantes": [
+   "مضمون ولاده الكتروني"
+  ],
+  "fts": "مضمون ولاده الكتروني"
+ },
+ {
+  "entree": "مضمون الولادة الممضى إلكترونيا",
+  "arabe": "مضمون الولاده الممضي الكترونيا",
+  "francais": "مضمون الولادة الممضى الكترونيا",
+  "vers_arabe": "مضمون الولادة الممضى إلكترونيا",
+  "variantes": [
+   "مضمون الولاده الممضي الكترونيا"
+  ],
+  "fts": "مضمون الولاده الممضي الكترونيا"
  }
 ]

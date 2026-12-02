@@ -8,17 +8,20 @@ interieur:01-1:
   arabizi: [la carte, karta, carte d'identite, cin]
   fr: [carte d'identité, carte d'identité nationale, CIN, première carte d'identité]
   ar: [بطاقة التعريف الوطنية]
+# 01-2 ne concerne que le remplacement de l'ancienne carte « قومية ». La carte nationale n'expire pas : « renouveler »
+# veut dire changer une donnée (01-3) ou remplacer une carte perdue ou abîmée (01-4), d'où ces alias sur les deux.
 interieur:01-2:
-  darija: [نجدد بطاقة التعريف, تجديد لاكارط]
-  arabizi: [njadded la carte, renouvellement la carte]
-  fr: [renouvellement carte d'identité, renouveler CIN]
+  darija: [بطاقة التعريف القومية, لاكارط القديمة, نبدل لاكارط القديمة]
+  fr: [ancienne carte d'identité, carte d'identité ancien modèle]
+  ar: [بطاقة التعريف القومية]
 interieur:01-3:
-  darija: [نبدل العنوان في بطاقة التعريف, نبدل الخدمة في لاكارط]
-  fr: [changement d'adresse CIN, modification carte d'identité]
+  darija: [نبدل العنوان في بطاقة التعريف, نبدل الخدمة في لاكارط, نجدد بطاقة التعريف, تجديد لاكارط]
+  arabizi: [njadded la carte, renouvellement la carte]
+  fr: [changement d'adresse CIN, modification carte d'identité, renouvellement carte d'identité, renouveler CIN]
 interieur:01-4:
-  darija: [ضاعتلي بطاقة التعريف, سرقولي لاكارط, لاكارط ضايعة]
-  arabizi: [dha3etli la carte, sar9ouli la carte]
-  fr: [perte carte d'identité, vol carte d'identité, CIN perdue]
+  darija: [ضاعتلي بطاقة التعريف, سرقولي لاكارط, لاكارط ضايعة, لاكارط تقطعت, لاكارط تلفت, نجدد بطاقة التعريف, تجديد لاكارط]
+  arabizi: [dha3etli la carte, sar9ouli la carte, njadded la carte, renouvellement la carte]
+  fr: [perte carte d'identité, vol carte d'identité, CIN perdue, carte d'identité abîmée, renouvellement carte d'identité, renouveler CIN]
 
 # Passeport
 interieur:02-1:
@@ -64,3 +67,12 @@ interieur:07-1:
 interieur:07-2:
   darija: [نسخة مطابقة للأصل, نطابق نسخة]
   fr: [copie conforme, certifier conforme]
+
+# Extrait de naissance en Tunisie (fiche manuelle). Pas de « مضمون ولادة » seul : Dalil a deux fiches consulaires
+# du même nom pour l'étranger. Ces alias suffisent pourtant à ouvrir directement la fiche Tunisie pour « مضمون ولادة »
+# (les fiches consulaires restent dans la liste) ; à revoir avec les boutons de clarification Tunisie / étranger.
+manuel:extrait-de-naissance:
+  darija: [مضمون ولادة من البلدية, نخرج مضمون ولادة من البلدية, مضمون ولادة بالانترنات, مضمون ولادة عن بعد, اي بوابة]
+  arabizi: [madhmoun, madhmoun wled, mathmoun, e-bawaba]
+  fr: [extrait de naissance, extrait de naissance en ligne, acte de naissance, e-bawaba]
+  ar: [مضمون ولادة إلكتروني, مضمون الولادة الممضى إلكترونيا]
