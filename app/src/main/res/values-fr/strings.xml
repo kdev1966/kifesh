@@ -8,5 +8,6 @@
     <string name="aucun_resultat">Aucune fiche trouvée. Essayez d\'autres mots.</string>
     <string name="propositions">Fiches proches de votre question :</string>
     <string name="lieu_question">Où faites-vous la démarche ?</string>
+    <string name="cas_question">Première fois, renouvellement ou perte ?</string>
     <string name="retour">Retour</string>
 </resources>

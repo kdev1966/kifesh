@@ -14,6 +14,7 @@ import com.kdev66.kifesh.donnees.BaseLivree
 import com.kdev66.kifesh.donnees.DepotFiches
 import com.kdev66.kifesh.donnees.Fiche
 import com.kdev66.kifesh.donnees.LecteurAndroid
+import com.kdev66.kifesh.recherche.Cas
 import com.kdev66.kifesh.recherche.Lieu
 import com.kdev66.kifesh.recherche.Recherche
 import kotlinx.coroutines.Dispatchers
@@ -46,6 +47,14 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
     var lieuAPreciser by mutableStateOf(false)
         private set
 
+    /** Cas choisi pour la question en cours (première fois, renouvellement, perte) ; oublié à la question suivante. */
+    var cas by mutableStateOf<Cas?>(null)
+        private set
+
+    /** Cas proposés pour la question en cours ; vide si la question ne se pose pas. */
+    var casProposes by mutableStateOf<List<Cas>>(emptyList())
+        private set
+
     private var base: SQLiteDatabase? = null
     private var recherche: Recherche? = null
     private var depot: DepotFiches? = null
@@ -70,16 +79,24 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    /** Nouvelle question : le cas choisi pour la précédente ne vaut plus. */
     fun chercher() {
+        cas = null
+        casProposes = emptyList()
+        relancer()
+    }
+
+    private fun relancer() {
         val r = recherche ?: return
         val d = depot ?: return
         val texte = question.trim()
         if (texte.isEmpty()) return
         tache?.cancel()
         tache = viewModelScope.launch {
-            val (apercus, aPreciser, aOuvrir) = withContext(Dispatchers.Default) {
+            val choisi = cas
+            val (apercus, resultatBrut, aOuvrir) = withContext(Dispatchers.Default) {
                 val debut = System.nanoTime()
-                val resultat = r.chercher(texte, lieu)
+                val resultat = r.chercher(texte, lieu, cas)
                 val ids = resultat.candidats.map { it.id }
                 val parId = d.apercus(ids)
                 if (BuildConfig.DEBUG) {
@@ -87,9 +104,10 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
                     Log.d(TAG, "« $texte » ${ms} ms, évident=${resultat.evident} " +
                         resultat.candidats.joinToString { "${it.id}=%.1f".format(it.score) })
                 }
-                Triple(ids.mapNotNull(parId::get), resultat.lieuAPreciser, if (resultat.evident) d.fiche(ids.first()) else null)
+                Triple(ids.mapNotNull(parId::get), resultat, if (resultat.evident) d.fiche(ids.first()) else null)
             }
-            lieuAPreciser = aPreciser
+            lieuAPreciser = resultatBrut.lieuAPreciser
+            if (choisi == null) casProposes = resultatBrut.casAPreciser
             resultats = apercus
             if (aOuvrir != null) fiche = aOuvrir
         }
@@ -99,7 +117,13 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
     fun choisirLieu(choix: Lieu?) {
         lieu = choix
         preferences.edit().putString(CLE_LIEU, choix?.code).apply()
-        if (resultats != null) chercher()
+        if (resultats != null) relancer()
+    }
+
+    /** Choisit le cas pour la question en cours (ou l'efface avec `null`) et relance la recherche. */
+    fun choisirCas(choix: Cas?) {
+        cas = choix
+        relancer()
     }
 
     fun ouvrir(id: String) {

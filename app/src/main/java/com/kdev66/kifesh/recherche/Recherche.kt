@@ -16,13 +16,25 @@ data class Candidat(
 /** Où est la personne : sert à écarter les fiches de l'autre public (PRD § 5.2, clarification). */
 enum class Lieu(val code: String) { TUNISIE("tunisie"), ETRANGER("etranger") }
 
+/** Le cas de la démarche, tiré du titre des fiches (PRD § 5.2, clarification). */
+enum class Cas { PREMIERE_FOIS, RENOUVELLEMENT, PERTE }
+
 /**
  * @property evident une fiche est nettement en tête, ou elle seule a un alias contenu en entier dans la question :
  *   l'app l'ouvre directement (PRD § 5.2, décision). Sinon elle montre les candidates.
  * @property lieuAPreciser le lieu n'est pas connu et les candidates proches mêlent fiches « en Tunisie » et
  *   « à l'étranger » : l'app demande d'abord où est la personne, et n'ouvre rien d'elle-même.
  */
-data class Resultat(val candidats: List<Candidat>, val evident: Boolean, val lieuAPreciser: Boolean = false)
+data class Resultat(
+    val candidats: List<Candidat>,
+    val evident: Boolean,
+    val lieuAPreciser: Boolean = false,
+    /**
+     * Les cas à proposer quand les candidates proches couvrent des cas différents (« لأول مرة » / « تجديد » /
+     * « ضياع »…) et que le cas n'est pas connu ; vide sinon. L'app n'ouvre alors rien d'elle-même.
+     */
+    val casAPreciser: List<Cas> = emptyList(),
+)
 
 /**
  * Recherche par les mots (PRD § 5.2, étape 2) : FTS4 pour trouver les candidates, puis un classement fait ici.
@@ -44,11 +56,16 @@ class Recherche(private val lecteur: Lecteur) {
     /** Public de chaque fiche : `tunisie`, `etranger` ou `tous`. */
     private val audiences = HashMap<String, String>()
 
+    /** Cas de chaque fiche d'après son titre ; vide pour les fiches qui n'en distinguent pas. */
+    private val casDesFiches = HashMap<String, Set<Cas>>()
+
     init {
         lecteur.lignes("SELECT id, title_ar, title_fr, audience FROM procedures") { l ->
             val id = l.texte(0)!!
             titres[id] = cles(listOfNotNull(l.texte(1), l.texte(2)).joinToString(" ")).toSet()
             audiences[id] = l.texte(3)!!
+            casDuTitre(listOfNotNull(l.texte(1), l.texte(2)).joinToString(" ")).takeIf { it.isNotEmpty() }
+                ?.let { casDesFiches[id] = it }
         }
     }
 
@@ -57,8 +74,11 @@ class Recherche(private val lecteur: Lecteur) {
             .filter { it.second.isNotEmpty() }
             .groupBy({ it.first }, { it.second })
 
-    /** @param lieu si connu, seules les fiches de ce public et celles pour tous sont gardées. */
-    fun chercher(question: String, lieu: Lieu? = null, maximum: Int = 5): Resultat {
+    /**
+     * @param lieu si connu, seules les fiches de ce public et celles pour tous sont gardées.
+     * @param cas si connu, les fiches d'un autre cas sont écartées (celles sans cas restent).
+     */
+    fun chercher(question: String, lieu: Lieu? = null, cas: Cas? = null, maximum: Int = 5): Resultat {
         val scores = HashMap<String, Candidat>()
         for (variante in Normalisation.variantesQuestion(question)) {
             for (candidat in classer(variante)) {
@@ -69,17 +89,27 @@ class Recherche(private val lecteur: Lecteur) {
         // À score égal, une fiche pour la Tunisie passe avant une fiche pour l'étranger.
         val tries = scores.values
             .filter { lieu == null || audiences[it.id] == lieu.code || audiences[it.id] == "tous" }
+            .filter { cas == null || casDesFiches[it.id].let { c -> c == null || cas in c } }
             .sortedWith(compareByDescending<Candidat> { it.score }.thenBy { AUDIENCES.indexOf(audiences[it.id]) }.thenBy { it.id })
         val premiers = tries.take(maximum)
         val tete = premiers.firstOrNull() ?: return Resultat(emptyList(), evident = false)
-        val proches = premiers.filter { it.score >= PROCHE * tete.score }.map { audiences[it.id] }
-        val lieuAPreciser = lieu == null && "tunisie" in proches && "etranger" in proches
-        val evident = !lieuAPreciser && tete.parTitreOuAlias && (
+        val proches = premiers.filter { it.score >= PROCHE * tete.score }
+        val publics = proches.map { audiences[it.id] }
+        val lieuAPreciser = lieu == null && "tunisie" in publics && "etranger" in publics
+        val enTete = tete.parTitreOuAlias && (
             tries.size == 1 ||
                 tete.score >= ECART_EVIDENT * tries[1].score ||
                 (tete.aliasEntier && tries.drop(1).none { it.aliasEntier })
             )
-        return Resultat(premiers, evident, lieuAPreciser)
+        // Le cas n'est demandé que si aucune fiche ne se détache : « ضاعتلي لاكارط » ouvre la perte sans question.
+        val casProches = proches.mapNotNull { casDesFiches[it.id] }
+        val casAPreciser = if (cas == null && !enTete && casProches.distinct().size >= 2) {
+            Cas.entries.filter { c -> casProches.any { c in it } }
+        } else {
+            emptyList()
+        }
+        val evident = !lieuAPreciser && enTete
+        return Resultat(premiers, evident, lieuAPreciser, casAPreciser)
     }
 
     private fun classer(variante: String): List<Candidat> {
@@ -143,6 +173,29 @@ class Recherche(private val lecteur: Lecteur) {
         /** Mots normalisés pour la comparaison : texte FTS, puis sans l'article `ال`. */
         internal fun cles(texte: String): List<String> =
             Normalisation.texteFts(texte).split(' ').filter { it.isNotEmpty() }.map(::cle)
+
+        private val MOTS_PERTE = setOf(
+            "ضياع", "سرقه", "تلف", "اتلاف", "نظير", "perte", "vol", "deterioration", "duplicata",
+        )
+        private val MOTS_RENOUVELLEMENT = setOf(
+            "تجديد", "تجديده", "تغيير", "تعديل", "renouvellement", "changement", "modification",
+        )
+        private val PHRASES_PREMIERE_FOIS = listOf("اول مره", "لاول مره", "premiere fois")
+
+        /**
+         * Cas d'une fiche d'après son titre. Une perte (vol, détérioration, duplicata) l'emporte : « تغيير بطاقة
+         * التعريف على اثر سرقة أو ضياع » est une perte, pas un renouvellement. Une fiche peut être à la fois
+         * « première fois » et « renouvellement » (« لأوّل مرّة أو تجديده »).
+         */
+        internal fun casDuTitre(titre: String): Set<Cas> {
+            val mots = cles(titre)
+            if (mots.any { it in MOTS_PERTE }) return setOf(Cas.PERTE)
+            val texte = mots.joinToString(" ", prefix = " ", postfix = " ")
+            return buildSet {
+                if (PHRASES_PREMIERE_FOIS.any { " $it " in texte }) add(Cas.PREMIERE_FOIS)
+                if (mots.any { it in MOTS_RENOUVELLEMENT }) add(Cas.RENOUVELLEMENT)
+            }
+        }
 
         internal fun cle(mot: String): String =
             if (mot.length >= 4 && mot.startsWith("ال")) mot.substring(2) else mot

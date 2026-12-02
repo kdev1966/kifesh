@@ -1,5 +1,7 @@
 package com.kdev66.kifesh.ui
 
+import com.kdev66.kifesh.recherche.Cas
+
 /**
  * Libellés d'une fiche, dans la langue de son contenu (pas celle du téléphone) : une fiche en arabe garde des titres
  * de section en arabe, même si le téléphone est en français.
@@ -22,7 +24,16 @@ data class Libelles(
     val audienceTunisie: String,
     val audienceEtranger: String,
     val audienceTous: String,
+    val casPremiereFois: String,
+    val casRenouvellement: String,
+    val casPerte: String,
 ) {
+    fun cas(cas: Cas) = when (cas) {
+        Cas.PREMIERE_FOIS -> casPremiereFois
+        Cas.RENOUVELLEMENT -> casRenouvellement
+        Cas.PERTE -> casPerte
+    }
+
     fun audience(code: String) = when (code) {
         "tunisie" -> audienceTunisie
         "etranger" -> audienceEtranger
@@ -48,6 +59,9 @@ data class Libelles(
             audienceTunisie = "داخل تونس",
             audienceEtranger = "بالخارج",
             audienceTous = "للجميع",
+            casPremiereFois = "لأول مرة",
+            casRenouvellement = "تجديد أو تغيير",
+            casPerte = "ضياع أو سرقة أو تلف",
         )
 
         val FR = Libelles(
@@ -69,6 +83,9 @@ data class Libelles(
             audienceTunisie = "En Tunisie",
             audienceEtranger = "À l'étranger",
             audienceTous = "Tous publics",
+            casPremiereFois = "Première fois",
+            casRenouvellement = "Renouvellement ou changement",
+            casPerte = "Perte, vol ou détérioration",
         )
     }
 }

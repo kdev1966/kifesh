@@ -34,9 +34,12 @@ class MainActivity : ComponentActivity() {
                             resultats = vm.resultats,
                             lieu = vm.lieu,
                             lieuAPreciser = vm.lieuAPreciser,
+                            cas = vm.cas,
+                            casProposes = vm.casProposes,
                             telephoneEnFrancais = enFrancais,
                             changerQuestion = { vm.question = it },
                             choisirLieu = vm::choisirLieu,
+                            choisirCas = vm::choisirCas,
                             chercher = vm::chercher,
                             ouvrir = vm::ouvrir,
                         )

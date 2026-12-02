@@ -10,5 +10,6 @@
     <string name="aucun_resultat">لم نجد أي بطاقة. جرّب كلمات أخرى.</string>
     <string name="propositions">بطاقات قريبة من سؤالك:</string>
     <string name="lieu_question">أين تقوم بالإجراء؟</string>
+    <string name="cas_question">هل هي أول مرة، تجديد، أم ضياع؟</string>
     <string name="retour">رجوع</string>
 </resources>

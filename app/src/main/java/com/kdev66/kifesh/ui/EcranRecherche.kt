@@ -3,6 +3,8 @@ package com.kdev66.kifesh.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,6 +33,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.kdev66.kifesh.R
 import com.kdev66.kifesh.donnees.Apercu
+import com.kdev66.kifesh.recherche.Cas
 import com.kdev66.kifesh.recherche.Lieu
 
 @Composable
@@ -41,9 +44,12 @@ fun EcranRecherche(
     resultats: List<Apercu>?,
     lieu: Lieu?,
     lieuAPreciser: Boolean,
+    cas: Cas?,
+    casProposes: List<Cas>,
     telephoneEnFrancais: Boolean,
     changerQuestion: (String) -> Unit,
     choisirLieu: (Lieu?) -> Unit,
+    choisirCas: (Cas?) -> Unit,
     chercher: () -> Unit,
     ouvrir: (String) -> Unit,
 ) {
@@ -82,10 +88,12 @@ fun EcranRecherche(
             resultats.isEmpty() -> {
                 // Le lieu choisi a peut-être tout écarté : garder les boutons pour l'effacer.
                 ChoixDuLieu(lieu, lieuAPreciser, telephoneEnFrancais, choisirLieu)
+                ChoixDuCas(cas, casProposes, telephoneEnFrancais, choisirCas)
                 Text(stringResource(R.string.aucun_resultat))
             }
             else -> {
                 ChoixDuLieu(lieu, lieuAPreciser, telephoneEnFrancais, choisirLieu)
+                ChoixDuCas(cas, casProposes, telephoneEnFrancais, choisirCas)
                 Text(stringResource(R.string.propositions), style = MaterialTheme.typography.titleSmall)
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(resultats, key = { it.id }) { apercu ->
@@ -125,6 +133,38 @@ private fun ChoixDuLieu(lieu: Lieu?, aPreciser: Boolean, telephoneEnFrancais: Bo
             }
         }
     } else if (lieu != null) {
+        boutons()
+    }
+}
+
+/**
+ * Clarification « première fois / renouvellement / perte » (PRD § 5.2), proposée seulement quand les fiches proches
+ * couvrent des cas différents. Toucher le cas choisi l'efface.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ChoixDuCas(cas: Cas?, proposes: List<Cas>, telephoneEnFrancais: Boolean, choisir: (Cas?) -> Unit) {
+    if (proposes.isEmpty()) return
+    val libelles = if (telephoneEnFrancais) Libelles.FR else Libelles.AR
+    val boutons = @Composable {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            proposes.forEach { choix ->
+                FilterChip(
+                    selected = cas == choix,
+                    onClick = { choisir(if (cas == choix) null else choix) },
+                    label = { Text(libelles.cas(choix)) },
+                )
+            }
+        }
+    }
+    if (cas == null) {
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.cas_question), style = MaterialTheme.typography.titleSmall)
+                boutons()
+            }
+        }
+    } else {
         boutons()
     }
 }

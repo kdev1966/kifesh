@@ -53,8 +53,8 @@ class RechercheTest {
         fun fermer() = connexion.close()
     }
 
-    private fun premier(question: String, lieu: Lieu? = Lieu.TUNISIE): Resultat {
-        val r = recherche.chercher(question, lieu)
+    private fun premier(question: String, lieu: Lieu? = Lieu.TUNISIE, cas: Cas? = null): Resultat {
+        val r = recherche.chercher(question, lieu, cas)
         assertTrue("aucun résultat pour « $question »", r.candidats.isNotEmpty())
         return r
     }
@@ -65,8 +65,8 @@ class RechercheTest {
     }
 
     /** La fiche est en tête, et l'app l'ouvre directement (lieu connu : en Tunisie, sauf mention contraire). */
-    private fun ouvre(question: String, id: String, lieu: Lieu? = Lieu.TUNISIE) {
-        val r = premier(question, lieu)
+    private fun ouvre(question: String, id: String, lieu: Lieu? = Lieu.TUNISIE, cas: Cas? = null) {
+        val r = premier(question, lieu, cas)
         val titres = depot.apercus(r.candidats.map { it.id })
         val detail = r.candidats.joinToString("\n") { "  ${it.id} %.2f ${titres[it.id]?.titreAr}".format(it.score) }
         assertEquals("« $question » :\n$detail", id, r.candidats.first().id)
@@ -83,6 +83,25 @@ class RechercheTest {
         val r = premier("نحب نجدد لاكارط")
         assertTrue(detail(r), r.candidats.take(2).map { it.id }.toSet() == setOf("interieur:01-3", "interieur:01-4"))
         assertTrue(detail(r), !r.evident)
+        assertTrue(detail(r), r.casAPreciser.containsAll(listOf(Cas.RENOUVELLEMENT, Cas.PERTE)))
+    }
+
+    @Test fun `renouveler la carte, cas renouvellement`() =
+        ouvre("نحب نجدد لاكارط", "interieur:01-3", cas = Cas.RENOUVELLEMENT)
+
+    @Test fun `renouveler la carte, cas perte`() = ouvre("نحب نجدد لاكارط", "interieur:01-4", cas = Cas.PERTE)
+
+    @Test
+    fun `cas tirés des titres`() {
+        assertEquals(setOf(Cas.PREMIERE_FOIS), Recherche.casDuTitre("الحصول على بطاقة التعريف الوطنية لأول مرة"))
+        assertEquals(
+            setOf(Cas.PREMIERE_FOIS, Cas.RENOUVELLEMENT),
+            Recherche.casDuTitre("الحصول على جواز سفر لأوّل مرّة أو تجديده بالنسبة للتونسيّين المقيمين بالتراب التونسي"),
+        )
+        assertEquals(setOf(Cas.RENOUVELLEMENT), Recherche.casDuTitre("تغيير بطاقة التعريف الوطنية لتعديل البيانات"))
+        assertEquals(setOf(Cas.PERTE), Recherche.casDuTitre("تغيير بطاقة التعريف الوطنية على اثر سرقة أو ضياع أو تلف"))
+        assertEquals(setOf(Cas.PERTE), Recherche.casDuTitre("استخراج نظير من جواز سفر (من أجل السرقة أو الضياع أو الإتلاف)"))
+        assertEquals(emptySet<Cas>(), Recherche.casDuTitre("مضمون ولادة"))
     }
 
     @Test fun `ancienne carte nationale`() = ouvre("نبدل بطاقة التعريف القومية", "interieur:01-2")
