@@ -13,11 +13,16 @@ data class Candidat(
     val aliasEntier: Boolean,
 )
 
+/** Où est la personne : sert à écarter les fiches de l'autre public (PRD § 5.2, clarification). */
+enum class Lieu(val code: String) { TUNISIE("tunisie"), ETRANGER("etranger") }
+
 /**
  * @property evident une fiche est nettement en tête, ou elle seule a un alias contenu en entier dans la question :
  *   l'app l'ouvre directement (PRD § 5.2, décision). Sinon elle montre les candidates.
+ * @property lieuAPreciser le lieu n'est pas connu et les candidates proches mêlent fiches « en Tunisie » et
+ *   « à l'étranger » : l'app demande d'abord où est la personne, et n'ouvre rien d'elle-même.
  */
-data class Resultat(val candidats: List<Candidat>, val evident: Boolean)
+data class Resultat(val candidats: List<Candidat>, val evident: Boolean, val lieuAPreciser: Boolean = false)
 
 /**
  * Recherche par les mots (PRD § 5.2, étape 2) : FTS4 pour trouver les candidates, puis un classement fait ici.
@@ -36,14 +41,14 @@ class Recherche(private val lecteur: Lecteur) {
 
     private val titres = HashMap<String, Set<String>>()
 
-    /** À score égal, une fiche pour la Tunisie passe avant une fiche pour l'étranger. */
-    private val ordreAudience = HashMap<String, Int>()
+    /** Public de chaque fiche : `tunisie`, `etranger` ou `tous`. */
+    private val audiences = HashMap<String, String>()
 
     init {
         lecteur.lignes("SELECT id, title_ar, title_fr, audience FROM procedures") { l ->
             val id = l.texte(0)!!
             titres[id] = cles(listOfNotNull(l.texte(1), l.texte(2)).joinToString(" ")).toSet()
-            ordreAudience[id] = AUDIENCES.indexOf(l.texte(3)).let { if (it < 0) AUDIENCES.size else it }
+            audiences[id] = l.texte(3)!!
         }
     }
 
@@ -52,7 +57,8 @@ class Recherche(private val lecteur: Lecteur) {
             .filter { it.second.isNotEmpty() }
             .groupBy({ it.first }, { it.second })
 
-    fun chercher(question: String, maximum: Int = 5): Resultat {
+    /** @param lieu si connu, seules les fiches de ce public et celles pour tous sont gardées. */
+    fun chercher(question: String, lieu: Lieu? = null, maximum: Int = 5): Resultat {
         val scores = HashMap<String, Candidat>()
         for (variante in Normalisation.variantesQuestion(question)) {
             for (candidat in classer(variante)) {
@@ -60,17 +66,20 @@ class Recherche(private val lecteur: Lecteur) {
                 if (ancien == null || candidat.score > ancien.score) scores[candidat.id] = candidat
             }
         }
-        val tries = scores.values.sortedWith(
-            compareByDescending<Candidat> { it.score }.thenBy { ordreAudience[it.id] }.thenBy { it.id },
-        )
+        // À score égal, une fiche pour la Tunisie passe avant une fiche pour l'étranger.
+        val tries = scores.values
+            .filter { lieu == null || audiences[it.id] == lieu.code || audiences[it.id] == "tous" }
+            .sortedWith(compareByDescending<Candidat> { it.score }.thenBy { AUDIENCES.indexOf(audiences[it.id]) }.thenBy { it.id })
         val premiers = tries.take(maximum)
-        val tete = premiers.firstOrNull()
-        val evident = tete != null && tete.parTitreOuAlias && (
+        val tete = premiers.firstOrNull() ?: return Resultat(emptyList(), evident = false)
+        val proches = premiers.filter { it.score >= PROCHE * tete.score }.map { audiences[it.id] }
+        val lieuAPreciser = lieu == null && "tunisie" in proches && "etranger" in proches
+        val evident = !lieuAPreciser && tete.parTitreOuAlias && (
             tries.size == 1 ||
                 tete.score >= ECART_EVIDENT * tries[1].score ||
                 (tete.aliasEntier && tries.drop(1).none { it.aliasEntier })
             )
-        return Resultat(premiers, evident)
+        return Resultat(premiers, evident, lieuAPreciser)
     }
 
     private fun classer(variante: String): List<Candidat> {
@@ -114,6 +123,9 @@ class Recherche(private val lecteur: Lecteur) {
         private const val POIDS_ALIAS = 3.0
         private const val BONUS_ALIAS_ENTIER = 2.0
         private const val ECART_EVIDENT = 1.5
+
+        /** Une candidate « proche » de la première : au moins cette part de son score. */
+        private const val PROCHE = 0.4
         private val AUDIENCES = listOf("tunisie", "tous", "etranger")
 
         /** Mots-outils, déjà normalisés : ils n'aident pas à choisir une fiche. */

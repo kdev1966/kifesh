@@ -1,6 +1,6 @@
 # Rapport de collecte
 
-Collecte du 02/12/2026 à 23:06 UTC, 0 appels réseau (les autres réponses viennent du cache local).
+Collecte du 02/12/2026 à 23:08 UTC, 0 appels réseau (les autres réponses viennent du cache local).
 
 | Source | Fiches |
 |---|---|
@@ -10,7 +10,7 @@ Collecte du 02/12/2026 à 23:06 UTC, 0 appels réseau (les autres réponses vien
 | **total** | **2546** |
 
 - Dalil : 2532 fiches annoncées par la liste des ministères, 0 doublons écartés, 0 fiches refusées.
-- Alias : 122.
+- Alias : 167.
 - Écarts avec la collecte précédente : 0 ajoutées, 0 retirées, 0 modifiées.
 
 ### Fiches sans pièces à fournir (52)

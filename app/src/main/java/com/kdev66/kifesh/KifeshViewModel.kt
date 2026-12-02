@@ -1,6 +1,7 @@
 package com.kdev66.kifesh
 
 import android.app.Application
+import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.util.Log
 import androidx.compose.runtime.getValue
@@ -13,6 +14,7 @@ import com.kdev66.kifesh.donnees.BaseLivree
 import com.kdev66.kifesh.donnees.DepotFiches
 import com.kdev66.kifesh.donnees.Fiche
 import com.kdev66.kifesh.donnees.LecteurAndroid
+import com.kdev66.kifesh.recherche.Lieu
 import com.kdev66.kifesh.recherche.Recherche
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -32,6 +34,16 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
     var resultats by mutableStateOf<List<Apercu>?>(null)
         private set
     var fiche by mutableStateOf<Fiche?>(null)
+        private set
+
+    private val preferences = application.getSharedPreferences("kifesh", Context.MODE_PRIVATE)
+
+    /** Où est la personne ; `null` = pas encore dit. Gardé d'une session à l'autre. */
+    var lieu by mutableStateOf(preferences.getString(CLE_LIEU, null)?.let { code -> Lieu.entries.find { it.code == code } })
+        private set
+
+    /** Les candidates mêlent fiches « en Tunisie » et « à l'étranger » : demander le lieu (PRD § 5.2). */
+    var lieuAPreciser by mutableStateOf(false)
         private set
 
     private var base: SQLiteDatabase? = null
@@ -65,9 +77,9 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
         if (texte.isEmpty()) return
         tache?.cancel()
         tache = viewModelScope.launch {
-            val (apercus, aOuvrir) = withContext(Dispatchers.Default) {
+            val (apercus, aPreciser, aOuvrir) = withContext(Dispatchers.Default) {
                 val debut = System.nanoTime()
-                val resultat = r.chercher(texte)
+                val resultat = r.chercher(texte, lieu)
                 val ids = resultat.candidats.map { it.id }
                 val parId = d.apercus(ids)
                 if (BuildConfig.DEBUG) {
@@ -75,11 +87,19 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
                     Log.d(TAG, "« $texte » ${ms} ms, évident=${resultat.evident} " +
                         resultat.candidats.joinToString { "${it.id}=%.1f".format(it.score) })
                 }
-                ids.mapNotNull(parId::get) to (if (resultat.evident) d.fiche(ids.first()) else null)
+                Triple(ids.mapNotNull(parId::get), resultat.lieuAPreciser, if (resultat.evident) d.fiche(ids.first()) else null)
             }
+            lieuAPreciser = aPreciser
             resultats = apercus
             if (aOuvrir != null) fiche = aOuvrir
         }
+    }
+
+    /** Choisit le lieu (ou l'efface avec `null`), le garde, et relance la recherche en cours. */
+    fun choisirLieu(choix: Lieu?) {
+        lieu = choix
+        preferences.edit().putString(CLE_LIEU, choix?.code).apply()
+        if (resultats != null) chercher()
     }
 
     fun ouvrir(id: String) {
@@ -97,5 +117,6 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
 
     private companion object {
         const val TAG = "Kifesh"
+        const val CLE_LIEU = "lieu"
     }
 }

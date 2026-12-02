@@ -9,5 +9,6 @@
     <string name="erreur_base">تعذّر فتح قاعدة البيانات: %1$s</string>
     <string name="aucun_resultat">لم نجد أي بطاقة. جرّب كلمات أخرى.</string>
     <string name="propositions">بطاقات قريبة من سؤالك:</string>
+    <string name="lieu_question">أين تقوم بالإجراء؟</string>
     <string name="retour">رجوع</string>
 </resources>

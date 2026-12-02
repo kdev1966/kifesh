@@ -53,8 +53,8 @@ class RechercheTest {
         fun fermer() = connexion.close()
     }
 
-    private fun premier(question: String): Resultat {
-        val r = recherche.chercher(question)
+    private fun premier(question: String, lieu: Lieu? = Lieu.TUNISIE): Resultat {
+        val r = recherche.chercher(question, lieu)
         assertTrue("aucun résultat pour « $question »", r.candidats.isNotEmpty())
         return r
     }
@@ -64,9 +64,9 @@ class RechercheTest {
         return r.candidats.joinToString("\n") { "  ${it.id} %.2f ${titres[it.id]?.titreAr}".format(it.score) }
     }
 
-    /** La fiche est en tête, et l'app l'ouvre directement. */
-    private fun ouvre(question: String, id: String) {
-        val r = premier(question)
+    /** La fiche est en tête, et l'app l'ouvre directement (lieu connu : en Tunisie, sauf mention contraire). */
+    private fun ouvre(question: String, id: String, lieu: Lieu? = Lieu.TUNISIE) {
+        val r = premier(question, lieu)
         val titres = depot.apercus(r.candidats.map { it.id })
         val detail = r.candidats.joinToString("\n") { "  ${it.id} %.2f ${titres[it.id]?.titreAr}".format(it.score) }
         assertEquals("« $question » :\n$detail", id, r.candidats.first().id)
@@ -90,10 +90,33 @@ class RechercheTest {
     @Test fun `arabe carte d'identité`() = ouvre("بطاقة التعريف الوطنية", "interieur:01-1")
 
     @Test
-    fun `extrait de naissance, Tunisie ouverte et fiches consulaires proposées`() {
-        // Dalil a deux fiches consulaires au même titre ; les alias font passer la fiche Tunisie nettement devant.
-        ouvre("مضمون ولادة", "manuel:extrait-de-naissance")
-        assertTrue(recherche.chercher("مضمون ولادة").candidats.drop(1).any { it.id.startsWith("dalil:") })
+    fun `extrait de naissance sans lieu, la question est posée`() {
+        // Dalil a deux fiches consulaires au même titre que la fiche Tunisie.
+        val r = premier("مضمون ولادة", lieu = null)
+        assertTrue(detail(r), r.lieuAPreciser)
+        assertTrue(detail(r), !r.evident)
+        assertEquals(detail(r), "manuel:extrait-de-naissance", r.candidats.first().id)
+    }
+
+    @Test fun `extrait de naissance en Tunisie`() = ouvre("مضمون ولادة", "manuel:extrait-de-naissance")
+
+    @Test
+    fun `extrait de naissance à l'étranger, fiches consulaires seulement`() {
+        val r = premier("مضمون ولادة", Lieu.ETRANGER)
+        assertTrue(detail(r), r.candidats.none { it.id.startsWith("manuel:") || it.id.startsWith("interieur:01") })
+        assertTrue(detail(r), r.candidats.first().id.startsWith("dalil:"))
+        assertTrue(detail(r), !r.lieuAPreciser)
+    }
+
+    @Test fun `passeport à l'étranger`() = ouvre("كيفاش نخرج الباسبور", "interieur:02-2", Lieu.ETRANGER)
+
+    @Test fun `bulletin numéro 3, lieu demandé`() = assertTrue(recherche.chercher("البطاقة عدد 3").lieuAPreciser)
+
+    @Test
+    fun `passeport sans lieu`() {
+        val r = premier("كيفاش نخرج الباسبور", lieu = null)
+        assertTrue(detail(r), r.lieuAPreciser && !r.evident)
+        assertEquals(detail(r), setOf("interieur:02-1", "interieur:02-2"), r.candidats.take(2).map { it.id }.toSet())
     }
 
     @Test fun `extrait de naissance en ligne`() = ouvre("extrait de naissance en ligne", "manuel:extrait-de-naissance")
@@ -113,7 +136,7 @@ class RechercheTest {
 
     @Test
     fun `question sans mot utile`() {
-        val r = recherche.chercher("كيفاش ؟")
+        val r = recherche.chercher("كيفاش ؟", Lieu.TUNISIE)
         assertTrue(r.candidats.isEmpty())
         assertTrue(!r.evident)
     }

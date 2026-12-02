@@ -23,26 +23,32 @@ interieur:01-4:
   arabizi: [dha3etli la carte, sar9ouli la carte, njadded la carte, renouvellement la carte]
   fr: [perte carte d'identité, vol carte d'identité, CIN perdue, carte d'identité abîmée, renouvellement carte d'identité, renouveler CIN]
 
-# Passeport
-interieur:02-1:
+# Passeport. Chaque fiche « en Tunisie » a sa jumelle « à l'étranger » (02-2, 02-4, 02-6) avec les mêmes alias :
+# les gens nomment la démarche de la même façon, et c'est le lieu choisi dans l'app qui départage.
+interieur:02-1: &passeport
   darija: [باسبور, الباسبور, نخرج باسبور, نجدد الباسبور]
   arabizi: [passpor, basbor, passport]
   fr: [passeport, renouvellement passeport, premier passeport]
   ar: [جواز السفر, جواز سفر]
-interieur:02-3:
+interieur:02-2: *passeport
+interieur:02-3: &changer_passeport
   darija: [نبدل الباسبور]
   fr: [modification passeport, changement passeport]
-interieur:02-5:
+interieur:02-4: *changer_passeport
+interieur:02-5: &passeport_perdu
   darija: [ضاعلي الباسبور, سرقولي الباسبور]
   arabizi: [dha3li el passpor]
   fr: [perte passeport, vol passeport, duplicata passeport]
+interieur:02-6: *passeport_perdu
 
-# Bulletin n° 3
-interieur:03-1:
+# Bulletin n° 3 : 03-1 en Tunisie, 03-2 et 03-3 pour les Tunisiens de l'étranger, mêmes alias.
+interieur:03-1: &b3
   darija: [البطاقة عدد 3, بولتان 3, بطاقة عدد ثلاثة, السوابق العدلية]
   arabizi: [b3, bulletin 3, bultan 3]
   fr: [bulletin n° 3, bulletin numéro 3, casier judiciaire, extrait de casier judiciaire]
   ar: [بطاقة السوابق العدلية]
+interieur:03-2: *b3
+interieur:03-3: *b3
 
 # Sécurité
 interieur:05-1:
@@ -69,8 +75,7 @@ interieur:07-2:
   fr: [copie conforme, certifier conforme]
 
 # Extrait de naissance en Tunisie (fiche manuelle). Pas de « مضمون ولادة » seul : Dalil a deux fiches consulaires
-# du même nom pour l'étranger. Ces alias suffisent pourtant à ouvrir directement la fiche Tunisie pour « مضمون ولادة »
-# (les fiches consulaires restent dans la liste) ; à revoir avec les boutons de clarification Tunisie / étranger.
+# du même nom pour l'étranger ; sans lieu choisi, l'app demande « en Tunisie / à l'étranger » avant d'ouvrir.
 manuel:extrait-de-naissance:
   darija: [مضمون ولادة من البلدية, نخرج مضمون ولادة من البلدية, مضمون ولادة بالانترنات, مضمون ولادة عن بعد, اي بوابة]
   arabizi: [madhmoun, madhmoun wled, mathmoun, e-bawaba]

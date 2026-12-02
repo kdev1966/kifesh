@@ -7,5 +7,6 @@
     <string name="erreur_base">Impossible d\'ouvrir la base : %1$s</string>
     <string name="aucun_resultat">Aucune fiche trouvée. Essayez d\'autres mots.</string>
     <string name="propositions">Fiches proches de votre question :</string>
+    <string name="lieu_question">Où faites-vous la démarche ?</string>
     <string name="retour">Retour</string>
 </resources>
