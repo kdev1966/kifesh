@@ -238,8 +238,9 @@ relu_le: 2026-11-27
 ## 8. Évaluation
 
 Un jeu de **≥ 100 questions** (darija, arabe, français, arabizi, voix transcrite), chacune avec la ou les fiches
-attendues, dans `seeder/evaluation.yaml`. Les questions sont rédigées par Claude, passées au classifieur de dialecte
-de darija-core, puis **corrigées par un locuteur tunisien**. Les corpus de darija-lab ne sont pas copiés (sujets sans
+attendues, dans `seeder/evaluation.yaml`. Les questions sont rédigées par Claude, passées aux marqueurs de dialecte
+de darija-core (son classifieur contrastif exige 25 mots et un modèle entraîné : inutilisable sur une question), puis
+**corrigées par un locuteur tunisien**. Les corpus de darija-lab ne sont pas copiés (sujets sans
 rapport, licences parfois absentes). Le seeder et l'app jouent ce jeu :
 
 - mesures : bonne fiche en 1re place, dans les 3 premières, taux de « aucune réponse » ;
