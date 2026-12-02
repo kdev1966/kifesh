@@ -5,6 +5,8 @@ note:
 sources:
   - { url: "https://legislation-securite.tn/wp-content/uploads/sites/5/2024/03/Loi-organique-n°-2024-22-du-11-mars-2024.pdf", titre: "Loi organique n° 2024-22 du 11 mars 2024 (modifiant la loi n° 93-27 relative à la carte d'identité nationale)", consulte_le: 2026-12-02 }
   - { url: "https://services.interieur.gov.tn/wap/fr/docs/demarches/01.html", titre: "Ministère de l'Intérieur, guide « Vos démarches » : carte d'identité nationale (contenu de 2013)", consulte_le: 2026-12-02 }
+relu_par: kdev1966
+relu_le: 2026-12-02
 # A VERIFIER :
 # - Le PDF de la loi n'a pas pu être lu en direct (texte compressé, aucun outil d'extraction disponible) ; "15 ans obligatoire" vient de la demande de recherche et de la mention du JORT n° 37 du 12 mars 2024 relevée dans les résultats. Relire l'article modifié avant publication.
 # - Possibilité d'obtenir la CIN de façon facultative et exceptionnelle entre 12 et 15 ans : relevée dans un résumé de recherche, non lue dans le texte ; non incluse.

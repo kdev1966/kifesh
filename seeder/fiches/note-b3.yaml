@@ -7,6 +7,8 @@ sources:
   - { url: "https://services.gov.tn/justice/", titre: "Portail national des services administratifs : demande en ligne du bulletin n° 3 (Ministère de l'Intérieur)", consulte_le: 2026-12-02 }
   - { url: "https://services.gov.tn/interieur/", titre: "Portail national des services administratifs : services du ministère de l'Intérieur (demande et suivi en ligne du bulletin n° 3)", consulte_le: 2026-12-02 }
   - { url: "https://services.interieur.gov.tn/wap/fr/docs/demarches/03.html", titre: "Ministère de l'Intérieur, guide « Vos démarches » : bulletin n° 3 (contenu de 2013)", consulte_le: 2026-12-02 }
+relu_par: kdev1966
+relu_le: 2026-12-02
 # A VERIFIER :
 # - Montant des frais en ligne : les pages du portail disent seulement qu'ils couvrent le droit du bulletin n° 3, l'enveloppe, la livraison par courrier express et les frais financiers et comptables, sans chiffre. Des guides non officiels (idaraty.tn, exclu) donnent des montants ; non repris. Le site b3.interieur.gov.tn n'a pas pu être ouvert (certificat TLS incomplet).
 # - Délais de 8 et 15 jours : issus du portail services.gov.tn ; la page date d'environ 14 mois d'après un résultat de recherche. À confirmer sur b3.interieur.gov.tn.
