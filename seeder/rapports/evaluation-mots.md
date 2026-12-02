@@ -5,12 +5,12 @@ Produit par `EvaluationTest` (app, recherche FTS + alias). Le lieu de chaque que
 
 | Langue | Questions | 1re place | 3 premières | Aucune réponse | Ouverture juste | Ouverture fausse | Clarification |
 |---|---|---|---|---|---|---|---|
-| **toutes** | 117 | 55 % | 66 % | 3 % | 42 % | 15 % | 9 % |
-| ar | 12 | 83 % | 92 % | 0 % | 58 % | 8 % | 8 % |
-| arabizi | 7 | 86 % | 86 % | 0 % | 86 % | 14 % | 0 % |
-| darija | 51 | 51 % | 71 % | 2 % | 35 % | 14 % | 10 % |
-| fr | 40 | 45 % | 48 % | 8 % | 35 % | 15 % | 10 % |
-| voix | 7 | 57 % | 71 % | 0 % | 57 % | 29 % | 14 % |
+| **toutes** | 117 | 55 % | 66 % | 3 % | 24 % | 1 % | 24 % |
+| ar | 12 | 83 % | 92 % | 0 % | 50 % | 0 % | 17 % |
+| arabizi | 7 | 86 % | 86 % | 0 % | 29 % | 0 % | 43 % |
+| darija | 51 | 51 % | 71 % | 2 % | 20 % | 0 % | 20 % |
+| fr | 40 | 45 % | 48 % | 8 % | 25 % | 3 % | 25 % |
+| voix | 7 | 57 % | 71 % | 0 % | 0 % | 0 % | 43 % |
 
 Hors sujet : 0 fiche(s) ouverte(s) à tort sur 3 questions, 1 avec des candidates proposées.
 
@@ -21,22 +21,22 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 - q8 [darija, tunisie] « تزوجت ونحب نبدل الحالة المدنية في لاكارط »
   - attendu : Changement de la carte d’identité nationale pour modification de données
   - obtenu : Renouvellement de la carte d’identité par une carte d’identité nationale ; Changement de la carte d’identité nationale pour modification de données ; Obtention de la carte d’identité nationale pour la première fois
-- q10 [fr, tunisie] « j'ai perdu ma carte d'identité » — **ouverte à tort**
+- q10 [fr, tunisie] « j'ai perdu ma carte d'identité »
   - attendu : Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
   - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale ; Changement de la carte d’identité nationale pour modification de données
-- q13 [voix, tunisie] « انا ضاعت بطاقة التعريف متاعي البارح » — **ouverte à tort**
+- q13 [voix, tunisie] « انا ضاعت بطاقة التعريف متاعي البارح »
   - attendu : Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
   - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale ; Changement de la carte d’identité nationale pour modification de données
-- q14 [ar, tunisie] « تعويض بطاقة التعريف الوطنية المفقودة » — **ouverte à tort**
+- q14 [ar, tunisie] « تعويض بطاقة التعريف الوطنية المفقودة »
   - attendu : Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
   - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale ; Changement de la carte d’identité nationale pour modification de données
-- q24 [darija, tunisie] « ضاع الباسبور متاعي » — **ouverte à tort**
+- q24 [darija, tunisie] « ضاع الباسبور متاعي »
   - attendu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
   - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Changement d’un passeport ordinaire pour les Tunisiens résidents sur le territoire Tunisien ; Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
-- q25 [fr, tunisie] « passeport volé » — **ouverte à tort**
+- q25 [fr, tunisie] « passeport volé »
   - attendu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
   - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Changement d’un passeport ordinaire pour les Tunisiens résidents sur le territoire Tunisien ; Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
-- q27 [darija, tunisie] « الباسبور مقطع نحب نبدلو » — **ouverte à tort**
+- q27 [darija, tunisie] « الباسبور مقطع نحب نبدلو »
   - attendu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien ; Changement d’un passeport ordinaire pour les Tunisiens résidents sur le territoire Tunisien
   - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Changement d’un passeport ordinaire pour les Tunisiens résidents sur le territoire Tunisien ; Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
 - q28 [darija, tunisie] « نحب نمشي للحج »
@@ -60,7 +60,7 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 - q59 [darija, tunisie] « البطاقة المهنية متاع سواق اللواج »
   - attendu : Octroi de la carte professionnelle pour la conduite des véhicules de transport public de personnes et de transport touristique
   - obtenu : ترخيص تعاطي نشاط النّقل العمومي غير المنتظم للأشخاص على الطرقات بواسطة سيارة "لواج" منطقة جولانها تتجاوز حدود الولاية ; الترخيص المتعلق بالقيام بعمليات نقل دولي بواسطة سيارات اللواج ; تغيير منطقة جولان سيارة "لواج" تتجاوز منطقة جولانها حدود الولاية
-- q67 [darija, etranger] « تولد ولدي في فرنسا كيفاش نسجلو » — **ouverte à tort**
+- q67 [darija, etranger] « تولد ولدي في فرنسا كيفاش نسجلو »
   - attendu : إدراج ولادة
   - obtenu : التّـــأهيل الوظيفيّ لدى المراكز الإستشفائية الخاصة ولدى المركز الإستشفائي العمومي بجبل الوسط ( AP4 ) ; التسجيل بالمعلوم القار للنقل الأول لمقاسم أو لبناءات مهيأة لتعاطي الأنشطة الاقتصادية طبق مخططات التهيئة العمرانية
 - q68 [fr, etranger] « inscrire la naissance de mon enfant au consulat »
@@ -87,19 +87,19 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 - q76 [fr, tunisie] « renouvellement du permis de conduire »
   - attendu : تجديد رخصة السياقة
   - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Octroi d'un permis de transport public de personnes par voitures de Taxi (personnes physiques) ; Changement de la carte d’identité nationale pour modification de données
-- q77 [darija, tunisie] « ضاعلي البرمي » — **ouverte à tort**
+- q77 [darija, tunisie] « ضاعلي البرمي »
   - attendu : الحصول على نظير من رخصة سياقة
   - obtenu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
 - q78 [fr, tunisie] « duplicata du permis de conduire »
   - attendu : الحصول على نظير من رخصة سياقة
   - obtenu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien ; Octroi d'un permis de transport public de personnes par voitures de Taxi (personnes physiques) ; Octroi de la carte professionnelle pour la conduite des véhicules de transport public de personnes et de transport touristique
-- q80 [darija, tunisie] « ضاعتلي الكارت ڨريز متاع الكرهبة » — **ouverte à tort**
+- q80 [darija, tunisie] « ضاعتلي الكارت ڨريز متاع الكرهبة »
   - attendu : نظير من شهادة تسجيل عربة
   - obtenu : Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
-- q81 [fr, tunisie] « duplicata carte grise » — **ouverte à tort**
+- q81 [fr, tunisie] « duplicata carte grise »
   - attendu : نظير من شهادة تسجيل عربة
   - obtenu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien ; Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale
-- q82 [arabizi, tunisie] « permis renouvellement » — **ouverte à tort**
+- q82 [arabizi, tunisie] « permis renouvellement »
   - attendu : تجديد رخصة السياقة
   - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Changement de la carte d’identité nationale pour modification de données ; Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
 - q83 [darija, tunisie] « نحب نخرج للتقاعد شنية الأوراق »
@@ -108,13 +108,13 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 - q84 [fr, tunisie] « dossier de pension de retraite »
   - attendu : ملف جراية تقاعد ; جراية الشيخوخة
   - obtenu : Octroi de la carte de séjour pour Etrangers ; ترخيص استثنائي للبناء داخل المناطق الموظفة عليها حقوق ارتفاق جوية للإخلاء
-- q85 [darija, tunisie] « بابا متقاعد ويسكن في فرنسا نحب نحولو الجراية » — **ouverte à tort**
+- q85 [darija, tunisie] « بابا متقاعد ويسكن في فرنسا نحب نحولو الجراية »
   - attendu : ملف تحويل جراية إلى الخارج ; تحويل جراية إلى الخارج
   - obtenu : إسناد بطاقة عسكري متقاعد ; جراية الشيخوخة ; ملف جراية تقاعد
 - q86 [fr, tunisie] « transfert de pension à l'étranger » — **ouverte à tort**
   - attendu : ملف تحويل جراية إلى الخارج ; تحويل جراية إلى الخارج
   - obtenu : Octroi de la carte de séjour pour Etrangers ; Obtention de la carte d’identité nationale pour la première fois
-- q87 [darija, tunisie] « مات راجلي نحب جراية الأرملة » — **ouverte à tort**
+- q87 [darija, tunisie] « مات راجلي نحب جراية الأرملة »
   - attendu : ملف جراية القرين الباقي على قيد الحياة (وفاة منتفع بجراية تقاعد أو منحة شيخوخة)
   - obtenu : تأجيل من أداء الخدمة الوطنية لكفالة أم أرملة أومطلقة ; جراية الشيخوخة ; ملف جراية تقاعد
 - q90 [darija, tunisie] « نحب نسجل ولدي في معهد خاص »
@@ -123,7 +123,7 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 - q91 [darija, tunisie] « المنحة الجامعية كيفاش نجددها »
   - attendu : تجديد المنحة الجامعية
   - obtenu : المنحة الجامعية المسندة في إطار الشهادات المزدوجة في الهندسة ; تجديد المنحة الجامعية ; المنح الجامعية للمتفوقين من طلبة المعهد التحضيري للدراسات العلمية والتقنية الموفدين للدراسة بالخارج
-- q92 [fr, tunisie] « renouvellement de la bourse universitaire » — **ouverte à tort**
+- q92 [fr, tunisie] « renouvellement de la bourse universitaire »
   - attendu : تجديد المنحة الجامعية
   - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Changement de la carte d’identité nationale pour modification de données ; Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
 - q94 [fr, tunisie] « équivalence d'un diplôme étranger de formation professionnelle »
@@ -168,12 +168,12 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 - q109 [fr, tunisie] « exonération voiture pour personne handicapée »
   - attendu : منح قرار إعفاء على سيارة لفائدة شخص من ذوي الإحتياجات الخصوصية
   - obtenu : aucune candidate
-- q111 [fr, tunisie] « permis de pêche maritime » — **ouverte à tort**
+- q111 [fr, tunisie] « permis de pêche maritime »
   - attendu : رخصة صيد بحري
   - obtenu : Octroi d'un permis de transport public de personnes par voitures de Taxi (personnes physiques) ; Octroi de la carte professionnelle pour la conduite des véhicules de transport public de personnes et de transport touristique
 - q115 [voix, tunisie] « je veux renouveler mon permis de conduire »
   - attendu : تجديد رخصة السياقة
   - obtenu : Octroi d'un permis de transport public de personnes par voitures de Taxi (personnes physiques) ; Changement de la carte d’identité nationale pour modification de données ; Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
-- q117 [voix, tunisie] « نحب نعرف الأوراق متاع بطاقة التعريف لولدي » — **ouverte à tort**
+- q117 [voix, tunisie] « نحب نعرف الأوراق متاع بطاقة التعريف لولدي »
   - attendu : Obtention de la carte d’identité nationale pour la première fois
   - obtenu : Légalisation de signature ; Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale

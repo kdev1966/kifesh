@@ -79,6 +79,16 @@ class EvaluationTest {
             File(dossier, "evaluation-mots.md").writeText(markdown(issues, relu, seed, depot))
             File(dossier, "evaluation-mots.json").writeText(resume(issues, relu, seed))
             println(File(dossier, "evaluation-mots.md").readText().lines().take(16).joinToString("\n"))
+
+            // Balayage du seuil de couverture, pour le réglage (sortie de test seulement, rien n'est écrit).
+            val avecFiche = questions.filter { it.attendu.isNotEmpty() }
+            for (seuil in listOf(0.0, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)) {
+                val r = Recherche(lecteur, couvertureMinimale = seuil)
+                val res = avecFiche.map { q -> q to r.chercher(q.q, q.lieu) }
+                val juste = res.count { (q, x) -> x.evident && x.candidats.first().id in q.attendu }
+                val fausse = res.count { (q, x) -> x.evident && x.candidats.first().id !in q.attendu }
+                println("couverture ≥ $seuil : ouverture juste ${pourcent(juste, avecFiche.size)}, fausse ${pourcent(fausse, avecFiche.size)}")
+            }
         }
     }
 
