@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Langue par défaut : arabe. Le français est dans values-fr. -->
 <resources>
     <string name="app_name">Kifesh</string>
+    <string name="recherche_titre">كيفاش ؟</string>
+    <string name="recherche_indice">مثال: كيفاش نخرج الباسبور</string>
+    <string name="recherche_bouton">ابحث</string>
+    <string name="chargement">تحضير قاعدة البيانات…</string>
+    <string name="erreur_base">تعذّر فتح قاعدة البيانات: %1$s</string>
+    <string name="aucun_resultat">لم نجد أي بطاقة. جرّب كلمات أخرى.</string>
+    <string name="propositions">بطاقات قريبة من سؤالك:</string>
+    <string name="retour">رجوع</string>
 </resources>

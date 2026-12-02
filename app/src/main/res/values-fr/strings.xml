@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recherche_titre">Kifesh ?</string>
+    <string name="recherche_indice">Exemple : renouveler mon passeport</string>
+    <string name="recherche_bouton">Chercher</string>
+    <string name="chargement">Préparation de la base…</string>
+    <string name="erreur_base">Impossible d\'ouvrir la base : %1$s</string>
+    <string name="aucun_resultat">Aucune fiche trouvée. Essayez d\'autres mots.</string>
+    <string name="propositions">Fiches proches de votre question :</string>
+    <string name="retour">Retour</string>
+</resources>

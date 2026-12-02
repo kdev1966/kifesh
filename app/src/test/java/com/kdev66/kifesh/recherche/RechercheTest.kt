@@ -1,0 +1,130 @@
+package com.kdev66.kifesh.recherche
+
+import com.kdev66.kifesh.donnees.DepotFiches
+import com.kdev66.kifesh.donnees.Lecteur
+import com.kdev66.kifesh.donnees.Ligne
+import org.junit.AfterClass
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.BeforeClass
+import org.junit.Test
+import java.io.File
+import java.sql.Connection
+import java.sql.DriverManager
+
+/** Lecteur JDBC (sqlite-jdbc) : la même base que l'app, lue sur la JVM. */
+class LecteurJdbc(private val connexion: Connection) : Lecteur {
+    override fun <T> lignes(sql: String, args: List<String>, lire: (Ligne) -> T): List<T> =
+        connexion.prepareStatement(sql).use { requete ->
+            args.forEachIndexed { i, a -> requete.setString(i + 1, a) }
+            requete.executeQuery().use { r ->
+                val ligne = object : Ligne {
+                    override fun texte(colonne: Int): String? = r.getString(colonne + 1)
+                    override fun entier(colonne: Int): Long? = r.getLong(colonne + 1).takeUnless { r.wasNull() }
+                }
+                buildList { while (r.next()) add(lire(ligne)) }
+            }
+        }
+}
+
+/**
+ * Fin de l'étape 2 (PRD § 12) : une question en arabe ou en darija ouvre la bonne fiche, sur la vraie base.
+ * La base vient du seeder (`seeder/out/kifesh.db`) ; ces cas ne remplacent pas le jeu d'évaluation de l'étape 3.
+ */
+class RechercheTest {
+
+    companion object {
+        private lateinit var connexion: Connection
+        private lateinit var recherche: Recherche
+        private lateinit var depot: DepotFiches
+
+        @BeforeClass @JvmStatic
+        fun ouvrir() {
+            val chemin = System.getProperty("kifesh.db") ?: error("propriété kifesh.db absente")
+            check(File(chemin).exists()) { "$chemin absent : lancer le seeder (kifesh-seeder) d'abord" }
+            connexion = DriverManager.getConnection("jdbc:sqlite:file:$chemin?mode=ro")
+            val lecteur = LecteurJdbc(connexion)
+            recherche = Recherche(lecteur)
+            depot = DepotFiches(lecteur)
+        }
+
+        @AfterClass @JvmStatic
+        fun fermer() = connexion.close()
+    }
+
+    private fun premier(question: String): Resultat {
+        val r = recherche.chercher(question)
+        assertTrue("aucun résultat pour « $question »", r.candidats.isNotEmpty())
+        return r
+    }
+
+    private fun detail(r: Resultat): String {
+        val titres = depot.apercus(r.candidats.map { it.id })
+        return r.candidats.joinToString("\n") { "  ${it.id} %.2f ${titres[it.id]?.titreAr}".format(it.score) }
+    }
+
+    /** La fiche est en tête, et l'app l'ouvre directement. */
+    private fun ouvre(question: String, id: String) {
+        val r = premier(question)
+        val titres = depot.apercus(r.candidats.map { it.id })
+        val detail = r.candidats.joinToString("\n") { "  ${it.id} %.2f ${titres[it.id]?.titreAr}".format(it.score) }
+        assertEquals("« $question » :\n$detail", id, r.candidats.first().id)
+        assertTrue("« $question » devrait ouvrir la fiche directement :\n$detail", r.evident)
+    }
+
+    @Test fun `darija passeport`() = ouvre("كيفاش نخرج الباسبور", "interieur:02-1")
+
+    @Test fun `darija carte perdue`() = ouvre("ضاعتلي بطاقة التعريف", "interieur:01-4")
+
+    @Test
+    fun `darija renouveler la carte, proposée en tête`() {
+        val r = premier("نحب نجدد لاكارط")
+        assertEquals(detail(r), "interieur:01-2", r.candidats.first().id)
+    }
+
+    @Test fun `arabe carte d'identité`() = ouvre("بطاقة التعريف الوطنية", "interieur:01-1")
+
+    @Test
+    fun `extrait de naissance, Tunisie d'abord et étranger proposé aussi`() {
+        // Dalil a deux fiches consulaires au même titre : l'app propose le choix au lieu d'en ouvrir une.
+        val r = premier("مضمون ولادة")
+        assertEquals(detail(r), "manuel:extrait-de-naissance", r.candidats.first().id)
+        assertTrue(detail(r), r.candidats.drop(1).any { it.id.startsWith("dalil:") })
+        assertTrue(detail(r), !r.evident)
+    }
+
+    @Test fun `français passeport`() = ouvre("passeport", "interieur:02-1")
+
+    @Test fun `arabizi carte perdue`() = ouvre("dha3etli la carte", "interieur:01-4")
+
+    @Test
+    fun `bulletin numéro 3 parmi les premiers`() {
+        val ids = premier("البطاقة عدد 3").candidats.map { it.id }
+        assertTrue(ids.toString(), ids.any { it.startsWith("interieur:03-") })
+    }
+
+    @Test
+    fun `question sans mot utile`() {
+        val r = recherche.chercher("كيفاش ؟")
+        assertTrue(r.candidats.isEmpty())
+        assertTrue(!r.evident)
+    }
+
+    @Test
+    fun `fiche complète lue depuis la base`() {
+        val fiche = depot.fiche("interieur:02-1")!!
+        assertEquals("tunisie", fiche.audience)
+        assertTrue(fiche.sectionsAr.documents.isNotEmpty())
+        assertTrue(fiche.sectionsFr!!.documents.isNotEmpty())
+        assertNotNull(fiche.noteAr) // note de mise à jour du passeport (fiches manuelles relues)
+        assertEquals(1356998400L, fiche.dateContenu)
+    }
+
+    @Test
+    fun `fiche manuelle avec service en ligne`() {
+        val fiche = depot.fiche("manuel:extrait-de-naissance")!!
+        assertEquals("https://e-bawaba.tn/auth/login", fiche.serviceEnLigne)
+        assertTrue(fiche.sources.size >= 2)
+    }
+}
