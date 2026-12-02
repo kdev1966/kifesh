@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -58,44 +59,49 @@ fun EcranRecherche(
         clavier?.hide()
         chercher()
     }
-    Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
+    // Un seul défilement pour tout l'écran : titre, champ, questions de clarification et résultats.
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(stringResource(R.string.recherche_titre), style = MaterialTheme.typography.headlineMedium)
-        OutlinedTextField(
-            value = question,
-            onValueChange = changerQuestion,
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.recherche_indice)) },
-            singleLine = true,
-            enabled = !chargement && erreur == null,
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { lancer() }),
-            trailingIcon = {
-                IconButton(onClick = lancer, enabled = question.isNotBlank()) {
-                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.recherche_bouton))
-                }
-            },
-        )
+        item { Text(stringResource(R.string.recherche_titre), style = MaterialTheme.typography.headlineMedium) }
+        item {
+            OutlinedTextField(
+                value = question,
+                onValueChange = changerQuestion,
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text(stringResource(R.string.recherche_indice)) },
+                singleLine = true,
+                enabled = !chargement && erreur == null,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { lancer() }),
+                trailingIcon = {
+                    IconButton(onClick = lancer, enabled = question.isNotBlank()) {
+                        Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.recherche_bouton))
+                    }
+                },
+            )
+        }
         when {
-            chargement -> Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                CircularProgressIndicator()
-                Text(stringResource(R.string.chargement), modifier = Modifier.padding(top = 8.dp))
+            chargement -> item {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    CircularProgressIndicator()
+                    Text(stringResource(R.string.chargement), modifier = Modifier.padding(top = 8.dp))
+                }
             }
-            erreur != null -> Text(stringResource(R.string.erreur_base, erreur), color = MaterialTheme.colorScheme.error)
+            erreur != null -> item {
+                Text(stringResource(R.string.erreur_base, erreur), color = MaterialTheme.colorScheme.error)
+            }
             resultats == null -> Unit
-            resultats.isEmpty() -> {
-                // Le lieu choisi a peut-être tout écarté : garder les boutons pour l'effacer.
-                ChoixDuLieu(lieu, lieuAPreciser, telephoneEnFrancais, choisirLieu)
-                ChoixDuCas(cas, casProposes, telephoneEnFrancais, choisirCas)
-                Text(stringResource(R.string.aucun_resultat))
-            }
             else -> {
-                ChoixDuLieu(lieu, lieuAPreciser, telephoneEnFrancais, choisirLieu)
-                ChoixDuCas(cas, casProposes, telephoneEnFrancais, choisirCas)
-                Text(stringResource(R.string.propositions), style = MaterialTheme.typography.titleSmall)
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Si le lieu choisi a tout écarté, les boutons restent là pour l'effacer.
+                item { ChoixDuLieu(lieu, lieuAPreciser, telephoneEnFrancais, choisirLieu) }
+                item { ChoixDuCas(cas, casProposes, telephoneEnFrancais, choisirCas) }
+                if (resultats.isEmpty()) {
+                    item { Text(stringResource(R.string.aucun_resultat)) }
+                } else {
+                    item { Text(stringResource(R.string.propositions), style = MaterialTheme.typography.titleSmall) }
                     items(resultats, key = { it.id }) { apercu ->
                         CarteResultat(apercu, telephoneEnFrancais) { ouvrir(apercu.id) }
                     }
