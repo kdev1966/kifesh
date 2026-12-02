@@ -1,0 +1,33 @@
+# Gradle / Android Studio
+.gradle/
+build/
+.idea/
+*.iml
+.kotlin/
+.cxx/
+captures/
+.externalNativeBuild/
+
+# Propre à la machine (chemin du SDK, clés de signature)
+local.properties
+*.jks
+*.keystore
+*.p12
+
+# Modèles (téléchargés, jamais dans git)
+*.gguf
+
+# Seeder
+seeder/.venv/
+seeder/out/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Notes privées et mémoire des assistants
+claudedocs/archive/
+.handoff/
+
+# macOS
+.DS_Store
