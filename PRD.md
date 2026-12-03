@@ -96,7 +96,7 @@ Mac (build)
 | Modèle d'arbitrage | **Gemma 3 1B it QAT Q4_0 GGUF** (≈ 720 Mo), **facultatif** |
 | Base | SQLite livrée dans les assets, copiée au premier lancement ; plein texte **FTS4**, lu avec `SQLiteDatabase` d'Android (pas Room, dont la validation de schéma gère mal une base FTS livrée toute faite), sur un texte déjà normalisé par l'app |
 | Réseau | OkHttp ; WorkManager pour les tâches de fond (contrainte `UNMETERED`) |
-| Voix | `SpeechRecognizer` Android (`ar-TN`, `ar`, `fr-FR`), transcription modifiable avant envoi |
+| Voix | `SpeechRecognizer` Android (`ar-TN`, `ar`, `fr-FR`) ; la recherche part dès la fin de la dictée (décision du 03/12/2026), la question reste modifiable |
 | Seeder | Python 3.12 ; `llama-cpp-python` avec **le même fichier GGUF** que le téléphone, pour des vecteurs identiques ; **darija-core** ([darija-lab](https://github.com/kdev1966/darija-lab), Apache-2.0) pour la normalisation et l'arabizi |
 | Construction | AGP 8.13, JDK 17, NDK 27 (pages de 16 Ko) — mêmes réglages qu'AuraNote |
 
@@ -153,7 +153,7 @@ dépôt : la moindre différence entre seeder et app fait échouer les tests.
 
 ### 5.2 Étapes
 
-1. **Entrée** : texte, ou voix transcrite et modifiable.
+1. **Entrée** : texte, ou voix transcrite (recherche lancée dès la fin de la dictée, question modifiable ensuite).
 2. **Candidats par les mots** : FTS4 sur titres, alias et pièces + correspondance exacte d'alias.
 3. **Candidats par le sens** (si EmbeddingGemma est là) : vecteur de la question, cosinus contre toutes les fiches
    (≈ 2 500 vecteurs, calcul direct sans index).

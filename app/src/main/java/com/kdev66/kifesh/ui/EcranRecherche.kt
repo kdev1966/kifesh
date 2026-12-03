@@ -81,8 +81,11 @@ fun EcranRecherche(
         clavier?.hide()
         chercher()
     }
-    // La dictée écrit dans le champ ; la personne relit, corrige, puis cherche (PRD § 5.2, entrée).
-    val dictee = rememberDictee { texte, _ -> changerQuestion(texte) }
+    // La dictée écrit dans le champ et, au texte définitif, lance la recherche ; la question reste modifiable.
+    val dictee = rememberDictee { texte, definitif ->
+        changerQuestion(texte)
+        if (definitif) lancer()
+    }
     val contexte = LocalContext.current
     val permissionMicro = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { accordee ->
         if (accordee) dictee.demarrer() else dictee.signalerMicroRefuse()

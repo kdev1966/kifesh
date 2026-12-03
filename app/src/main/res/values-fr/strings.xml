@@ -31,7 +31,7 @@
     <string name="dalil_gardee">Hors ligne : votre question est gardée. Elle sera cherchée sur Dalil au prochain Wi-Fi, et les fiches trouvées apparaîtront dans vos résultats.</string>
     <string name="dalil_reessayer">Réessayer</string>
     <string name="voix_bouton">Dicter la question</string>
-    <string name="voix_ecoute">Parlez… votre question s\'écrit dans le champ, vous pourrez la corriger avant de chercher.</string>
+    <string name="voix_ecoute">Parlez… votre question s\'écrit dans le champ et la recherche part dès que vous vous arrêtez.</string>
     <string name="voix_arabe">Darija / arabe</string>
     <string name="voix_francais">Français</string>
     <string name="voix_arreter">J\'ai fini</string>

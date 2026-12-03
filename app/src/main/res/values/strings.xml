@@ -33,7 +33,7 @@
     <string name="dalil_gardee">لا يوجد اتصال: سؤالك محفوظ. سنبحث عنه في دليل الإجراءات عند الاتصال بالواي فاي، وستظهر البطاقات التي نجدها في نتائجك.</string>
     <string name="dalil_reessayer">إعادة المحاولة</string>
     <string name="voix_bouton">الإملاء الصوتي</string>
-    <string name="voix_ecoute">تكلّم… سيظهر سؤالك في الخانة ويمكنك تعديله قبل البحث.</string>
+    <string name="voix_ecoute">تكلّم… سيظهر سؤالك في الخانة ويبدأ البحث حين تتوقّف.</string>
     <string name="voix_arabe">دارجة / عربية</string>
     <string name="voix_francais">Français</string>
     <string name="voix_arreter">انتهيت</string>
