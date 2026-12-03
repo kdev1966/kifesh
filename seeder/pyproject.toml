@@ -21,6 +21,7 @@ kifesh-cas-normalisation = "kifesh_seeder.cas_normalisation:main"
 kifesh-evaluation = "kifesh_seeder.evaluation:main"
 kifesh-vecteurs = "kifesh_seeder.vecteurs:main"
 kifesh-arbitrage = "kifesh_seeder.arbitrage:main"
+kifesh-services-gov = "kifesh_seeder.services_gov:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]

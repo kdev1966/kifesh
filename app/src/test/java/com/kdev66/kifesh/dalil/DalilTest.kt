@@ -164,6 +164,48 @@ class DalilTest {
     }
 
     @Test
+    fun `le rafraîchissement garde le titre français, le service en ligne et les sources de services gov tn`() {
+        val base = copie("complements.db")
+        val f = trouvees.first()
+        val sources = "[\"${f.lien}\",\"https://services.gov.tn/test/\"]"
+        base.executer(
+            "UPDATE procedures SET title_fr = ?, online_service_url = ?, sources = ? WHERE id = ?",
+            listOf("Abeilles des oasis", "https://khadamet.gov.tn/test", sources, f.id),
+        )
+        CacheFiches(base).enregistrer(f, maintenant = 2_000_000_000)
+
+        val ligne = base.lignes("SELECT title_fr, online_service_url, sources FROM procedures WHERE id = ?", listOf(f.id)) {
+            listOf(it.texte(0), it.texte(1), it.texte(2))
+        }.single()
+        assertEquals(listOf("Abeilles des oasis", "https://khadamet.gov.tn/test", sources), ligne)
+        val texte = base.lignes("SELECT text_norm FROM procedures_fts WHERE procedure_id = ?", listOf(f.id)) { it.texte(0)!! }.single()
+        assertTrue(texte, texte.contains("abeilles des oasis"))
+    }
+
+    @Test
+    fun `la fusion reprend les compléments de la nouvelle base pour une fiche gardée`() {
+        val f = trouvees.first()
+        val ancienne = copie("ancienne-c.db")
+        CacheFiches(ancienne).enregistrer(f, maintenant = 2_000_000_000) // copie plus récente : gardée
+
+        val nouvelle = copie("nouvelle-c.db")
+        nouvelle.executer(
+            "UPDATE procedures SET title_fr = ?, online_service_url = ? WHERE id = ?",
+            listOf("Abeilles des oasis", "https://khadamet.gov.tn/test", f.id),
+        )
+        nouvelle.executer("ATTACH DATABASE ? AS ${FusionCache.ANCIENNE}", listOf(File(dossier, "ancienne-c.db").path))
+        assertEquals(1, FusionCache.fusionner(nouvelle))
+        nouvelle.executer("DETACH DATABASE ${FusionCache.ANCIENNE}")
+
+        val ligne = nouvelle.lignes("SELECT title_fr, online_service_url, fetched_at FROM procedures WHERE id = ?", listOf(f.id)) {
+            listOf(it.texte(0), it.texte(1), it.texte(2))
+        }.single()
+        assertEquals(listOf("Abeilles des oasis", "https://khadamet.gov.tn/test", "2000000000"), ligne)
+        val texte = nouvelle.lignes("SELECT text_norm FROM procedures_fts WHERE procedure_id = ?", listOf(f.id)) { it.texte(0)!! }.single()
+        assertTrue(texte, texte.contains("abeilles des oasis"))
+    }
+
+    @Test
     fun `texte envoyé à Dalil`() {
         assertEquals("نطلع شهاده احتياج العماده", Recherche.requeteDalil("نحب نطلع شهادة احتياج من العمادة"))
         assertNull("Dalil ne cherche qu'en arabe", Recherche.requeteDalil("passeport volé"))

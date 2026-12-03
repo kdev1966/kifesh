@@ -5,7 +5,8 @@ package com.kdev66.kifesh.donnees
  * l'ancienne (`is_preseeded = 0`) sont gardées si elles manquent à la nouvelle ou si leur copie est plus récente,
  * avec leur vecteur s'il vient du même modèle et de la même dimension. Leur texte plein texte est recalculé avec la
  * normalisation de l'app, celle de la nouvelle base (l'ancien a pu suivre une normalisation antérieure). Les fiches
- * consultées et les questions en attente suivent.
+ * consultées et les questions en attente suivent. Une fiche gardée reprend le titre français, le service en ligne et
+ * les sources de la nouvelle base, s'il y en a : ils viennent de la relecture de services.gov.tn, pas de Dalil.
  */
 object FusionCache {
     const val ANCIENNE = "ancienne"
@@ -29,8 +30,20 @@ object FusionCache {
                     "WHERE a.is_preseeded = 0 AND (m.id IS NULL OR a.fetched_at > m.fetched_at)",
             )
             val n = base.lignes("SELECT count(*) FROM temp.gardees") { it.entier(0)!!.toInt() }.single()
+            base.executer("DROP TABLE IF EXISTS temp.complements")
+            base.executer(
+                "CREATE TEMP TABLE complements AS SELECT id, title_fr, online_service_url, sources FROM main.procedures " +
+                    "WHERE id IN (SELECT id FROM temp.gardees)",
+            )
             base.executer("DELETE FROM main.procedures WHERE id IN (SELECT id FROM temp.gardees)")
             base.executer("INSERT INTO main.procedures SELECT * FROM $ANCIENNE.procedures WHERE id IN (SELECT id FROM temp.gardees)")
+            base.executer(
+                "UPDATE main.procedures SET " +
+                    "title_fr = coalesce((SELECT c.title_fr FROM temp.complements c WHERE c.id = procedures.id), title_fr), " +
+                    "online_service_url = coalesce((SELECT c.online_service_url FROM temp.complements c WHERE c.id = procedures.id), online_service_url), " +
+                    "sources = coalesce((SELECT c.sources FROM temp.complements c WHERE c.id = procedures.id), sources) " +
+                    "WHERE id IN (SELECT id FROM temp.complements)",
+            )
             base.executer("DELETE FROM main.procedures_fts WHERE procedure_id IN (SELECT id FROM temp.gardees)")
             reindexer(base)
             base.executer("DELETE FROM main.embeddings WHERE procedure_id IN (SELECT id FROM temp.gardees)")
@@ -51,6 +64,7 @@ object FusionCache {
                 base.executer("INSERT OR REPLACE INTO main.consultations SELECT * FROM $ANCIENNE.consultations")
             }
             base.executer("DROP TABLE temp.gardees")
+            base.executer("DROP TABLE temp.complements")
             n
         }
     }

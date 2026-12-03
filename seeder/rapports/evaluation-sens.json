@@ -1,14 +1,14 @@
 {
  "mode": "sens",
- "seed_date": "2026-12-03T21:58:36+00:00",
+ "seed_date": "2026-12-03T23:09:31+00:00",
  "jeu_relu": false,
  "questions": 117,
  "hors_sujet": 3,
  "premiere_place": 0.7265,
- "trois_premieres": 0.8120,
+ "trois_premieres": 0.8205,
  "aucune_reponse": 0.0000,
- "ouverture_juste": 0.4786,
- "ouverture_fausse": 0.0085,
- "clarification": 0.1795,
+ "ouverture_juste": 0.4701,
+ "ouverture_fausse": 0.0171,
+ "clarification": 0.1709,
  "hors_sujet_ouverts": 0
 }

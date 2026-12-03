@@ -60,9 +60,12 @@ class CacheFiches(private val base: Base) {
         )
         base.transaction {
             // Pas d'INSERT OR REPLACE : il supprimerait la ligne, donc ses alias et son vecteur (ON DELETE CASCADE).
+            // Dalil ne donne ni titre français, ni service en ligne, ni autre source : ceux de la base livrée (relus
+            // sur services.gov.tn, voir seeder/services_gov.py) sont gardés.
             val modifiees = base.executer(
-                "UPDATE procedures SET source = ?, source_url = ?, sources = ?, online_service_url = ?, title_ar = ?, " +
-                    "title_fr = ?, ministry_ar = ?, ministry_fr = ?, structure_ar = ?, audience = ?, sections_ar = ?, " +
+                "UPDATE procedures SET source = ?, source_url = ?, sources = coalesce(sources, ?), " +
+                    "online_service_url = coalesce(online_service_url, ?), title_ar = ?, " +
+                    "title_fr = coalesce(title_fr, ?), ministry_ar = ?, ministry_fr = ?, structure_ar = ?, audience = ?, sections_ar = ?, " +
                     "sections_fr = ?, fee_amount = ?, update_note_ar = ?, update_note_fr = ?, content_date = ?, " +
                     "fetched_at = ?, content_hash = ?, is_preseeded = ? WHERE id = ?",
                 valeurs + fiche.id,
@@ -75,10 +78,11 @@ class CacheFiches(private val base: Base) {
             }
             // Alias écrits à la main : gardés dans le texte indexé d'une fiche livrée rafraîchie.
             val alias = base.lignes("SELECT alias_text FROM procedure_aliases WHERE procedure_id = ?", listOf(fiche.id)) { it.texte(0)!! }
+            val titreFr = base.lignes("SELECT title_fr FROM procedures WHERE id = ?", listOf(fiche.id)) { it.texte(0) }.single()
             base.executer("DELETE FROM procedures_fts WHERE procedure_id = ?", listOf(fiche.id))
             base.executer(
                 "INSERT INTO procedures_fts (procedure_id, text_norm) VALUES (?, ?)",
-                listOf(fiche.id, texteIndexe(fiche.titreAr, null, alias, fiche.sections.documents)),
+                listOf(fiche.id, texteIndexe(fiche.titreAr, titreFr, alias, fiche.sections.documents)),
             )
             if (vecteur != null && modele != null) enregistrerVecteur(fiche.id, vecteur, modele)
         }
