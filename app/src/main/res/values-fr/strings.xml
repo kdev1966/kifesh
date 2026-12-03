@@ -30,4 +30,15 @@
     <string name="dalil_erreur">Dalil ne répond pas : %1$s</string>
     <string name="dalil_gardee">Hors ligne : votre question est gardée. Elle sera cherchée sur Dalil au prochain Wi-Fi, et les fiches trouvées apparaîtront dans vos résultats.</string>
     <string name="dalil_reessayer">Réessayer</string>
+    <string name="voix_bouton">Dicter la question</string>
+    <string name="voix_ecoute">Parlez… votre question s\'écrit dans le champ et la recherche part dès que vous vous arrêtez.</string>
+    <string name="voix_arabe">Darija / arabe</string>
+    <string name="voix_francais">Français</string>
+    <string name="voix_arreter">J\'ai fini</string>
+    <string name="voix_annuler">Annuler</string>
+    <string name="voix_vie_privee">La dictée passe par le service vocal du téléphone (Google), qui peut l\'envoyer en ligne.</string>
+    <string name="voix_rien">Je n\'ai rien compris, réessayez.</string>
+    <string name="voix_reseau">La dictée de ce téléphone a besoin d\'Internet.</string>
+    <string name="voix_micro_refuse">L\'accès au micro a été refusé.</string>
+    <string name="voix_erreur">La dictée a échoué (code %1$d).</string>
 </resources>

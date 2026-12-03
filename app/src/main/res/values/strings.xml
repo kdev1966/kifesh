@@ -32,4 +32,15 @@
     <string name="dalil_erreur">دليل الإجراءات لا يجيب: %1$s</string>
     <string name="dalil_gardee">لا يوجد اتصال: سؤالك محفوظ. سنبحث عنه في دليل الإجراءات عند الاتصال بالواي فاي، وستظهر البطاقات التي نجدها في نتائجك.</string>
     <string name="dalil_reessayer">إعادة المحاولة</string>
+    <string name="voix_bouton">الإملاء الصوتي</string>
+    <string name="voix_ecoute">تكلّم… سيظهر سؤالك في الخانة ويبدأ البحث حين تتوقّف.</string>
+    <string name="voix_arabe">دارجة / عربية</string>
+    <string name="voix_francais">Français</string>
+    <string name="voix_arreter">انتهيت</string>
+    <string name="voix_annuler">إلغاء</string>
+    <string name="voix_vie_privee">يمرّ الإملاء عبر خدمة الصوت في هاتفك (Google)، وقد تُرسله عبر الإنترنت.</string>
+    <string name="voix_rien">لم أفهم شيئًا، أعد المحاولة.</string>
+    <string name="voix_reseau">الإملاء في هذا الهاتف يحتاج إلى الإنترنت.</string>
+    <string name="voix_micro_refuse">لم يُسمح باستعمال الميكروفون.</string>
+    <string name="voix_erreur">تعذّر الإملاء (رمز %1$d).</string>
 </resources>
