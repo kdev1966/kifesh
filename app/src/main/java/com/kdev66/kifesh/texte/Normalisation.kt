@@ -14,7 +14,7 @@ import java.text.Normalizer
  */
 object Normalisation {
 
-    /** Arabe et darija : niveau STANDARD de darija-core, sans toucher au lexique dialectal. */
+    /** Arabe et darija : niveau STANDARD de darija-core, sans toucher au lexique dialectal, puis ڨ → ق (propre à Kifesh). */
     fun normaliserArabe(texte: String): String {
         val nfkc = Normalizer.normalize(texte, Normalizer.Form.NFKC)
         val sortie = StringBuilder(nfkc.length)
@@ -106,8 +106,12 @@ object Normalisation {
     /** `[ً-ٰٟۖ-ۭ]` de darija-core : U+064B..U+065F, alef suscrit U+0670, signes coraniques. */
     private fun estDiacritique(cp: Int) = cp in 0x064B..0x065F || cp == 0x0670 || cp in 0x06D6..0x06ED
 
-    /** `أ إ آ ٱ` → `ا`, `ى` → `ي`, `ة` → `ه`, `ؤ` → `و`, `ئ` → `ي`. */
+    /**
+     * `أ إ آ ٱ` → `ا`, `ى` → `ي`, `ة` → `ه`, `ؤ` → `و`, `ئ` → `ي` (darija-core), et `ڨ` → `ق` : le « g » tunisien
+     * s'écrit des deux façons (`_UNIFICATIONS_KIFESH` du seeder, appliquée après darija-core).
+     */
     private fun unifier(cp: Int): Int = when (cp) {
+        0x06A8 -> 0x0642
         0x0625, 0x0623, 0x0622, 0x0671 -> 0x0627
         0x0649 -> 0x064A
         0x0629 -> 0x0647
