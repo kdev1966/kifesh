@@ -1,0 +1,11 @@
+note_pour: ["interieur:02-1", "interieur:02-2", "interieur:02-3", "interieur:02-4", "interieur:02-5", "interieur:02-6"]
+note:
+  ar: "تنبيه: المعلومات الواردة في هذه البطاقة منقولة من دليل وزارة الداخلية (محتوى يعود إلى سنة 2013) وقد تكون المعاليم والإجراءات تغيّرت. يُرجى التثبت لدى مركز الشرطة أو الحرس الوطني أو القنصلية قبل التنقل."
+  fr: "Attention : cette fiche reprend le guide du ministère de l'Intérieur (contenu de 2013) ; les montants et les modalités ont pu changer. Vérifier auprès du poste de police, de la garde nationale ou du consulat avant de vous déplacer."
+sources:
+  - { url: "https://services.interieur.gov.tn/wap/fr/docs/demarches/02.html", titre: "Ministère de l'Intérieur, guide « Vos démarches » : passeport (contenu de 2013)", consulte_le: 2026-12-02 }
+# A VERIFIER : aucune source officielle exploitable n'a été trouvée pour les trois points demandés ; la note ne contient donc qu'un avertissement général.
+# - Passeport biométrique : seulement la presse (lapresse.tn, webdo.tn, allafrica, tuniscope 13/11/2026) ; pas de date officielle de délivrance au public. Non inclus.
+# - Montants actuels : la presse cite 60 DT (passeport actuel, adulte) et 120 à 240 DT estimés pour le biométrique (commission parlementaire) ; aucun tarif officiel lu. Des pages SICAD (ancien) citeraient 150 DT (duplicata) ; non ouvrables. Non inclus.
+# - Rendez-vous : annoncés « à partir de 2027 » par un responsable du ministère (presse : tuniscope.com, 13/11/2026, https://www.tuniscope.com/article/444638/actualites/societe/passeport-et-carte-d-identite-et-b3-des-rendez-vous-en-ligne-des-2027-en-tunisie-3120411), sans plateforme ni URL ; non inclus. Pas de service_en_ligne.
+# - La page du guide n'a pas été relue ce jour (certificat TLS incomplet) ; « contenu de 2013 » vient de spike-interieur.md.

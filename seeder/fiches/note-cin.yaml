@@ -1,0 +1,15 @@
+note_pour: ["interieur:01-1", "interieur:01-2", "interieur:01-3", "interieur:01-4"]
+note:
+  ar: "تنبيه: المعلومات الواردة في هذه البطاقة منقولة من دليل وزارة الداخلية (محتوى يعود إلى سنة 2013). بمقتضى القانون الأساسي عدد 22 لسنة 2024 المؤرخ في 11 مارس 2024، أصبحت بطاقة التعريف الوطنية وجوبية للتونسيين عند بلوغ سن 15 سنة، وليس 18 سنة كما ورد في الدليل. يُرجى التثبت من الشروط والمعاليم لدى مركز الشرطة أو الحرس الوطني."
+  fr: "Attention : cette fiche reprend le guide du ministère de l'Intérieur (contenu de 2013). Depuis la loi organique n° 2024-22 du 11 mars 2024, la carte d'identité nationale est obligatoire dès 15 ans, et non 18 ans comme l'indique le guide. Vérifier les conditions et les montants auprès du poste de police ou de la garde nationale."
+sources:
+  - { url: "https://legislation-securite.tn/wp-content/uploads/sites/5/2024/03/Loi-organique-n°-2024-22-du-11-mars-2024.pdf", titre: "Loi organique n° 2024-22 du 11 mars 2024 (modifiant la loi n° 93-27 relative à la carte d'identité nationale)", consulte_le: 2026-12-02 }
+  - { url: "https://services.interieur.gov.tn/wap/fr/docs/demarches/01.html", titre: "Ministère de l'Intérieur, guide « Vos démarches » : carte d'identité nationale (contenu de 2013)", consulte_le: 2026-12-02 }
+# A VERIFIER :
+# - Le PDF de la loi n'a pas pu être lu en direct (texte compressé, aucun outil d'extraction disponible) ; "15 ans obligatoire" vient de la demande de recherche et de la mention du JORT n° 37 du 12 mars 2024 relevée dans les résultats. Relire l'article modifié avant publication.
+# - Possibilité d'obtenir la CIN de façon facultative et exceptionnelle entre 12 et 15 ans : relevée dans un résumé de recherche, non lue dans le texte ; non incluse.
+# - Titre exact de la loi modifiée (93-27 vs 27 de 1993) à confirmer sur le texte.
+# - Montants actuels : aucune source officielle lue. Des pages SICAD (sicad.gov.tn, ancien) indiqueraient 3 DT (première fois) et 25 DT (perte, vol, détérioration) ; non ouvrables le 2026-12-02, non incluses.
+# - CIN biométrique : la presse (tuniscope.com, 13/11/2026, d'après un responsable du ministère à la radio) parle d'une « avancée » des projets de CIN et passeport biométriques, sans date de lancement. Aucune source officielle ; non incluse.
+# - Rendez-vous numériques pour CIN, passeport et B3 « à partir de 2027 » : même article de presse (https://www.tuniscope.com/article/444638/actualites/societe/passeport-et-carte-d-identite-et-b3-des-rendez-vous-en-ligne-des-2027-en-tunisie-3120411), pas de plateforme ni d'URL citée ; non incluse. Aucun service en ligne confirmé pour la CIN, donc pas de service_en_ligne.
+# - services.interieur.gov.tn : la page n'a pas été relue ce jour (certificat TLS incomplet, voir spike-interieur.md) ; la mention « contenu de 2013 » vient du spike du 2026-11-27.

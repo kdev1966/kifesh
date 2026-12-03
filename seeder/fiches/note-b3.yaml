@@ -1,0 +1,16 @@
+note_pour: ["interieur:03-1", "interieur:03-2", "interieur:03-3"]
+note:
+  ar: "تنبيه: المعلومات الواردة في هذه البطاقة منقولة من دليل وزارة الداخلية (محتوى يعود إلى سنة 2013). يمكن اليوم طلب البطاقة عدد 3 عن بعد عبر موقع وزارة الداخلية (b3.interieur.gov.tn): تعمير الاستمارة ثم دفع معاليم الخدمة إلكترونيا وطباعة وصل الدفع، ثم تُرسل البطاقة عبر البريد السريع إلى العنوان المصرّح به في الطلب. الأجل: 8 أيام داخل تونس و15 يوما خارجها. لا تُسلَّم عن بعد إلا البطاقة الخالية من السوابق؛ وإن لم تكن خالية يُستدعى المعني بالأمر إلى مركز الأمن أو الحرس الوطني (داخل تونس) أو إلى أقرب قنصلية (خارجها). لا تُسلَّم البطاقة إلا لصاحبها، والمعاليم المدفوعة غير قابلة للاسترجاع."
+  fr: "Attention : cette fiche reprend le guide du ministère de l'Intérieur (contenu de 2013). Le bulletin n° 3 peut aujourd'hui être demandé en ligne sur le site du ministère de l'Intérieur (b3.interieur.gov.tn) : remplir le formulaire, payer les frais de service en ligne, imprimer le reçu de paiement ; le bulletin est ensuite envoyé par courrier express à l'adresse indiquée dans la demande. Délai : 8 jours en Tunisie, 15 jours à l'étranger. Seul un bulletin vierge est délivré en ligne ; sinon, l'intéressé est convoqué au poste de sécurité ou de la garde nationale (en Tunisie) ou au consulat le plus proche (à l'étranger). Le bulletin n'est remis qu'à son titulaire ; les frais payés ne sont pas remboursables."
+service_en_ligne: https://b3.interieur.gov.tn
+sources:
+  - { url: "https://services.gov.tn/justice/", titre: "Portail national des services administratifs : demande en ligne du bulletin n° 3 (Ministère de l'Intérieur)", consulte_le: 2026-12-02 }
+  - { url: "https://services.gov.tn/interieur/", titre: "Portail national des services administratifs : services du ministère de l'Intérieur (demande et suivi en ligne du bulletin n° 3)", consulte_le: 2026-12-02 }
+  - { url: "https://services.interieur.gov.tn/wap/fr/docs/demarches/03.html", titre: "Ministère de l'Intérieur, guide « Vos démarches » : bulletin n° 3 (contenu de 2013)", consulte_le: 2026-12-02 }
+# A VERIFIER :
+# - Montant des frais en ligne : les pages du portail disent seulement qu'ils couvrent le droit du bulletin n° 3, l'enveloppe, la livraison par courrier express et les frais financiers et comptables, sans chiffre. Des guides non officiels (idaraty.tn, exclu) donnent des montants ; non repris. Le site b3.interieur.gov.tn n'a pas pu être ouvert (certificat TLS incomplet).
+# - Délais de 8 et 15 jours : issus du portail services.gov.tn ; la page date d'environ 14 mois d'après un résultat de recherche. À confirmer sur b3.interieur.gov.tn.
+# - La note s'applique-t-elle aux trois fiches (03-1, 03-2, 03-3) ? Le portail liste tous les profils (Tunisiens en Tunisie ou à l'étranger, Tunisiens de l'étranger de passage, étrangers nés, résidant ou ayant séjourné en Tunisie). À confirmer pour 03-2 et 03-3.
+# - Suivi de la demande : https://b3.interieur.gov.tn/suivi (cité par services.gov.tn/interieur/) ; non ajouté en champ.
+# - Rendez-vous numériques B3 « à partir de 2027 » : presse seulement (tuniscope.com, 13/11/2026) ; non inclus.
+# - Le guide de 2013 est lu depuis le spike du 2026-11-27 ; la page n'a pas été relue ce jour.

@@ -121,7 +121,8 @@ Script Python dans `seeder/`, lancé avant chaque version.
    `User-Agent` explicite. Garder les champs utiles (§ 7), écarter les bureaux et coordonnées (hors MVP).
 2. **Intérieur** : lire les 12 pages du guide, avec la chaîne de certificats complétée (intermédiaire Sectigo) ;
    extraire les sections ; apparier les fiches arabes et françaises.
-3. **Manuelles** : lire `seeder/fiches/*.yaml` (format en § 7.3), refuser toute fiche sans source.
+3. **Manuelles** : lire `seeder/fiches/*.yaml` (format en § 7.3), refuser toute fiche sans source https. Une fiche
+   ou une note sans `relu_par` et `relu_le` n'est pas livrée ; `seeder/fiches/brouillons/` n'est pas lu.
 4. **Normaliser** chaque texte (§ 5.1) et calculer `content_hash` (SHA-256 du contenu normalisé).
 5. **Alias** : lire `seeder/alias.yaml` (darija, arabizi, français → fiches), écrit et relu à la main.
 6. **Vecteurs** : EmbeddingGemma sur « titre + ministère + pièces principales », avec la consigne de document
@@ -140,6 +141,9 @@ Référence : `darija.normalize(texte, Level.STANDARD)` de darija-core. Elle ret
 أ إ آ ٱ → ا, ى → ي, ة → ه, chiffres arabes → latins, **sans toucher au lexique** : `برشا`, `علاش` et les lettres
 maghrébines `ڨ ڥ پ چ` sont conservés. L'arabizi passe d'abord par `darija.to_arabic`. Français : minuscules, sans
 accents.
+
+Index plein texte : `texte_fts` (seeder) normalise chaque mot selon son écriture et retire toute ponctuation, car
+FTS4 utilise le tokenizer `simple`, identique sur toutes les versions d'Android.
 
 Le portage Kotlin est testé sur un fichier de cas `entrée → sortie` **généré par darija-core** et versionné dans le
 dépôt : la moindre différence entre seeder et app fait échouer les tests.
@@ -188,6 +192,7 @@ présent. Il ne reste dans l'app que s'il améliore les résultats de l'évaluat
   - `id` TEXT PK — `dalil:<uuid>`, `interieur:<page>-<n>`, `manuel:<slug>`
   - `source` TEXT NOT NULL — `dalil` | `interieur` | `manuel`
   - `source_url` TEXT NOT NULL — page officielle à ouvrir
+  - `sources` TEXT NOT NULL — JSON, toutes les URL officielles citées (plusieurs pour une fiche manuelle)
   - `online_service_url` TEXT — démarche en ligne, s'il y en a une (b3.interieur.gov.tn, e-bawaba.tn…)
   - `title_ar` TEXT NOT NULL, `title_fr` TEXT
   - `ministry_ar`, `ministry_fr`, `structure_ar` TEXT

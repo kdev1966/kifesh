@@ -6,6 +6,7 @@ fiches indexées. La référence est darija-core ; l'app en aura un portage Kotl
 
 from __future__ import annotations
 
+import re
 import unicodedata
 
 from darija import Level, normalize, script_ratio, to_arabic
@@ -36,3 +37,20 @@ def variantes_question(texte: str) -> list[str]:
     francais = normaliser_francais(texte)
     arabe = normaliser_arabe(to_arabic(texte))
     return [francais, arabe] if arabe and arabe != francais else [francais]
+
+
+_LATIN = re.compile(r"[A-Za-zÀ-ÿ]")
+_PONCTUATION = re.compile(r"[^\w]+")
+
+
+def texte_fts(texte: str) -> str:
+    """Texte indexé par FTS4 (tokenizer `simple`) : chaque mot normalisé selon son écriture, ponctuation retirée.
+
+    Le tokenizer `simple` ne découpe que sur la ponctuation ASCII : on retire nous-mêmes « ، » « ؟ » etc. pour que
+    l'index soit identique sur toutes les versions de SQLite d'Android.
+    """
+    mots = []
+    for mot in normaliser_arabe(texte).split():
+        mot = normaliser_francais(mot) if _LATIN.search(mot) else mot
+        mots.extend(_PONCTUATION.sub(" ", mot).split())
+    return " ".join(mots)

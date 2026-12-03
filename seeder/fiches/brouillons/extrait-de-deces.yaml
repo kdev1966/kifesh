@@ -1,0 +1,18 @@
+id: extrait-de-deces
+titre: { ar: "مضمون وفاة", fr: "Extrait de décès" }
+audience: tunisie
+sections:
+  ar:
+    lieu: "مكتب الحالة المدنية بالبلدية (الدائرة البلدية) المعنية"
+  fr:
+    lieu: "Bureau de l'état civil de la commune (arrondissement municipal) concernée"
+sources:
+  - { url: "http://www.commune-tunis.gov.tn/publish/content/article.asp?ID=18540", titre: "Municipalité de Tunis : « مضمون وفاة » (page non ouvrable en direct, certificat TLS expiré ; vue par extraits de recherche)", consulte_le: 2026-12-02 }
+  - { url: "https://opendata.interieur.gov.tn/ar/catalog/bureaux-de-l-administration-rapide", titre: "Ministère de l'Intérieur, données ouvertes : bureaux de l'administration rapide (non ouvrable en direct ; extrait de recherche)", consulte_le: 2026-12-02 }
+# A VERIFIER : cette fiche est quasi vide volontairement ; presque rien n'a pu être confirmé par une page officielle lue en entier.
+# - Pièces à fournir : la page de la municipalité de Tunis ne donnerait pas de liste.
+# - Délai : cette même page indiquerait 24 heures ; non confirmé.
+# - Frais : le jeu de données du ministère de l'Intérieur affiche 0,150 DT, mais il date d'environ 13 ans.
+# - Qui peut demander l'extrait : non confirmé.
+# - Demande en ligne via e-bawaba.tn pour l'extrait de décès : aucune source officielle trouvée ; ne pas indiquer de service_en_ligne.
+# - Ne pas confondre avec la déclaration de décès (délai de 3 jours d'après la version française de la page de Tunis ; passé ce délai, autorisation du tribunal) ni avec la « حجة وفاة » (acte adoulaire, tribunal de canton) : non incluses, non vérifiées.

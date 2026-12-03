@@ -1,0 +1,44 @@
+id: extrait-de-naissance
+titre: { ar: "مضمون ولادة", fr: "Extrait de naissance" }
+audience: tunisie
+sections:
+  ar:
+    conditions:
+      - "الحصول على المضمون عن بعد يتطلب امتلاك هوية رقمية"
+      - "المضمون المسلّم عبر بوابة e-bawaba.tn (وعليه رمز QR) مقبول لدى الإدارات بنفس قيمة المضمون الذي تسلمه البلديات"
+    documents:
+      - "عن بعد: لا وثائق مطلوبة"
+    etapes:
+      - "الدخول إلى بوابة e-bawaba.tn بالهوية الرقمية"
+      - "اختيار الشخص المعني (المستفيد نفسه أو ابنه)"
+      - "تحميل مضمون الولادة الإلكتروني"
+    lieu: "عن بعد عبر بوابة e-bawaba.tn، أو لدى مكتب الحالة المدنية بالبلدية (الدائرة البلدية) المعنية"
+    delai: "فوري (عن بعد)"
+    textes_de_loi:
+      - "قرار مشترك لوزراء الداخلية والعدل وتكنولوجيات الاتصال مؤرخ في 16 أوت 2022 يتعلق بنموذج مضمون الولادة الممضى إلكترونيا"
+  fr:
+    conditions:
+      - "La demande en ligne exige une identité numérique"
+      - "L'extrait délivré via le portail e-bawaba.tn (avec code QR) est accepté par les administrations avec la même valeur que celui délivré par les municipalités"
+    documents:
+      - "En ligne : aucun document exigé"
+    etapes:
+      - "Se connecter au portail e-bawaba.tn avec son identité numérique"
+      - "Choisir la personne concernée (soi-même ou son enfant)"
+      - "Télécharger l'extrait de naissance électronique"
+    lieu: "En ligne sur le portail e-bawaba.tn, ou au bureau de l'état civil de la commune (arrondissement municipal) concernée"
+    delai: "Immédiat (en ligne)"
+    textes_de_loi:
+      - "Arrêté conjoint des ministres de l'Intérieur, de la Justice et des Technologies de la communication du 16 août 2022 relatif au modèle de l'extrait de naissance signé électroniquement"
+service_en_ligne: https://e-bawaba.tn/auth/login
+sources:
+  - { url: "https://services.gov.tn/technologies-de-linformation-et-de-la-communication/", titre: "Portail national des services administratifs : « Extrait de naissance obtenu en ligne » (Ministère de l'Intérieur)", consulte_le: 2026-12-02 }
+  - { url: "https://pm.gov.tn/en/node/2091", titre: "Présidence du Gouvernement : avis du 28 mars 2024 (extraits de naissance e-Bawaba acceptés)", consulte_le: 2026-12-02 }
+# A VERIFIER (non confirmé par une source officielle lue en entier) :
+# - Gratuité de l'extrait en ligne : un communiqué relayé par https://www.commune-kelibia.gov.tn/fr/news/51 l'affirmerait (page en erreur 500 le 2026-12-02) ; la page services.gov.tn ne donne aucun montant.
+# - Frais au guichet de la commune : le jeu de données du ministère de l'Intérieur (opendata.interieur.gov.tn, « bureaux de l'administration rapide ») affiche 0,150 DT, mais il date d'environ 13 ans.
+# - Pièces à fournir au guichet de la commune (identité, renseignements sur l'acte : nom, prénom, date et lieu de naissance ?) : aucune liste officielle lue.
+# - Délai au guichet de la commune.
+# - Demande de traduction française à distance (annoncée fin août 2026) : seulement dans la presse (businessnews.com.tn, lapresse.tn, 31/08/2026), aucune source officielle trouvée ; non incluse.
+# - Naissances avant 1965 : la municipalité de Tunis indique un bureau central d'état civil ; non confirmé, non inclus.
+# - L'accès en ligne se fait par identité numérique ; modalités d'obtention de cette identité non documentées ici.

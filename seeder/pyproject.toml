@@ -10,13 +10,22 @@ requires-python = ">=3.12"
 dependencies = [
     # Normalisation et arabizi : darija-core de darija-lab, épinglé sur un commit publié (PRD § 5.1).
     "darija-core @ git+https://github.com/kdev1966/darija-lab.git@dc5a842f7ed480f25177068f5c00fa0f47a9c4e0#subdirectory=packages/darija-core",
+    "beautifulsoup4>=4.12",  # guide de l'Intérieur (HTML statique)
+    "certifi>=2024.2",  # racines TLS fixes, indépendantes de la machine
+    "pyyaml>=6",  # fiches manuelles et alias
 ]
+
+[project.scripts]
+kifesh-seeder = "kifesh_seeder.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+kifesh_seeder = ["certs/*.pem"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

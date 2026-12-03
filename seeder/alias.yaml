@@ -1,0 +1,66 @@
+# Comment les gens nomment une démarche → identifiant de fiche (PRD § 4, point 5 ; format dans alias.py).
+# Première version proposée le 02/12/2026, à relire et compléter par un locuteur tunisien.
+# Langues : darija (lettres arabes), arabizi (lettres latines), fr, ar (arabe standard).
+
+# Carte d'identité nationale
+interieur:01-1:
+  darija: [بطاقة التعريف, لاكارط, الكارطة, نخرج بطاقة التعريف, كارط ديدونتيتي]
+  arabizi: [la carte, karta, carte d'identite, cin]
+  fr: [carte d'identité, carte d'identité nationale, CIN, première carte d'identité]
+  ar: [بطاقة التعريف الوطنية]
+interieur:01-2:
+  darija: [نجدد بطاقة التعريف, تجديد لاكارط]
+  arabizi: [njadded la carte, renouvellement la carte]
+  fr: [renouvellement carte d'identité, renouveler CIN]
+interieur:01-3:
+  darija: [نبدل العنوان في بطاقة التعريف, نبدل الخدمة في لاكارط]
+  fr: [changement d'adresse CIN, modification carte d'identité]
+interieur:01-4:
+  darija: [ضاعتلي بطاقة التعريف, سرقولي لاكارط, لاكارط ضايعة]
+  arabizi: [dha3etli la carte, sar9ouli la carte]
+  fr: [perte carte d'identité, vol carte d'identité, CIN perdue]
+
+# Passeport
+interieur:02-1:
+  darija: [باسبور, الباسبور, نخرج باسبور, نجدد الباسبور]
+  arabizi: [passpor, basbor, passport]
+  fr: [passeport, renouvellement passeport, premier passeport]
+  ar: [جواز السفر, جواز سفر]
+interieur:02-3:
+  darija: [نبدل الباسبور]
+  fr: [modification passeport, changement passeport]
+interieur:02-5:
+  darija: [ضاعلي الباسبور, سرقولي الباسبور]
+  arabizi: [dha3li el passpor]
+  fr: [perte passeport, vol passeport, duplicata passeport]
+
+# Bulletin n° 3
+interieur:03-1:
+  darija: [البطاقة عدد 3, بولتان 3, بطاقة عدد ثلاثة, السوابق العدلية]
+  arabizi: [b3, bulletin 3, bultan 3]
+  fr: [bulletin n° 3, bulletin numéro 3, casier judiciaire, extrait de casier judiciaire]
+  ar: [بطاقة السوابق العدلية]
+
+# Sécurité
+interieur:05-1:
+  darija: [شهادة سكنى, شهادة إقامة]
+  arabizi: [chhedet sokna]
+  fr: [certificat de résidence, attestation de résidence]
+interieur:05-2:
+  darija: [شهادة ضياع, تصريح بالضياع]
+  fr: [déclaration de perte, attestation de perte]
+interieur:05-3:
+  darija: [شهادة سرقة, نشكي بسرقة]
+  fr: [déclaration de vol, plainte vol]
+interieur:05-6:
+  fr: [carte de séjour, titre de séjour étranger]
+  ar: [بطاقة إقامة للأجانب]
+
+# Administratif (municipalité)
+interieur:07-1:
+  darija: [تعريف بالإمضاء, نعرف بالإمضاء, نصحح الإمضاء]
+  arabizi: [ta3rif bel imdha, légalisation]
+  fr: [légalisation de signature, légaliser une signature]
+interieur:07-2:
+  darija: [نسخة مطابقة للأصل, نطابق نسخة]
+  fr: [copie conforme, certifier conforme]
