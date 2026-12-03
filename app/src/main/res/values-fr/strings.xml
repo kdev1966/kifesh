@@ -21,4 +21,13 @@
     <string name="modele_progression">Téléchargement du modèle : %1$d / %2$d Mo</string>
     <string name="modele_annuler">Annuler</string>
     <string name="modele_lien">Télécharger le modèle de sens (%1$d Mo)</string>
+    <string name="dalil_chercher">Chercher aussi sur Dalil (dalil.gov.tn)</string>
+    <string name="dalil_chercher_mobile">Chercher sur Dalil (données mobiles, environ 2 Mo)</string>
+    <string name="dalil_garder">Chercher sur Dalil au prochain Wi-Fi</string>
+    <string name="dalil_en_cours">Recherche sur Dalil…</string>
+    <string name="dalil_titre">Sur Dalil (dalil.gov.tn) :</string>
+    <string name="dalil_aucun">Dalil n\'a rien trouvé pour cette question.</string>
+    <string name="dalil_erreur">Dalil ne répond pas : %1$s</string>
+    <string name="dalil_gardee">Hors ligne : votre question est gardée. Elle sera cherchée sur Dalil au prochain Wi-Fi, et les fiches trouvées apparaîtront dans vos résultats.</string>
+    <string name="dalil_reessayer">Réessayer</string>
 </resources>

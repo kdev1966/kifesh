@@ -1,0 +1,20 @@
+[
+ {
+  "version_label": "1.0",
+  "code": "10-08-0077",
+  "procedure_processing_deadline": "في الحين",
+  "procedure_validity_duration": "دائمة",
+  "procedure_fee": false,
+  "fee_type": "جدول التعريفات",
+  "payment_proof_method": "وصل, طابع جبائي",
+  "uuid": "6081d3af-8af2-40f7-b9db-70deb9b0aec6",
+  "target_people": "مواطن",
+  "fee_amount": null,
+  "tariff_table_link": "حسب قيمة الحمولة النافعة لخلاص المعلوم الوحيد التعويضي على النقل بالطرقات صنف نقل فلاحي بالإضافة إلى معلوم قدره 3 د قيمة رخصة الجولان.",
+  "follow_up_action": null,
+  "follow_up_notification_method": "حضوري",
+  "legal_name_ar": "الحصول على رخصة جولان للعربات التي تكون حمولتها النافعة بين 2 طن و 5 طن (نقل فلاحي)",
+  "publication_date": "2026-10-23T08:58:50.820Z",
+  "tariff_table": null
+ }
+]

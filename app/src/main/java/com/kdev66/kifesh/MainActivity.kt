@@ -46,11 +46,15 @@ class MainActivity : ComponentActivity() {
                                 annuler = vm::annulerTelechargement,
                                 masquer = vm::masquerPropositionModele,
                             ),
+                            dalil = vm.dalil,
                             changerQuestion = vm::changerQuestion,
                             choisirLieu = vm::choisirLieu,
                             choisirCas = vm::choisirCas,
                             chercher = vm::chercher,
                             ouvrir = vm::ouvrir,
+                            chercherDalil = vm::chercherSurDalil,
+                            garderDalil = vm::garderPourLeWifi,
+                            ouvrirDalil = vm::ouvrirDalil,
                         )
                     }
                 }

@@ -1,5 +1,6 @@
 package com.kdev66.kifesh.recherche
 
+import com.kdev66.kifesh.donnees.Base
 import com.kdev66.kifesh.donnees.DepotFiches
 import com.kdev66.kifesh.donnees.Lecteur
 import com.kdev66.kifesh.donnees.Ligne
@@ -14,7 +15,7 @@ import java.sql.Connection
 import java.sql.DriverManager
 
 /** Lecteur JDBC (sqlite-jdbc) : la même base que l'app, lue sur la JVM. */
-class LecteurJdbc(private val connexion: Connection) : Lecteur {
+class LecteurJdbc(private val connexion: Connection) : Base {
     override fun <T> lignes(sql: String, args: List<String>, lire: (Ligne) -> T): List<T> =
         connexion.prepareStatement(sql).use { requete ->
             args.forEachIndexed { i, a -> requete.setString(i + 1, a) }
@@ -27,6 +28,24 @@ class LecteurJdbc(private val connexion: Connection) : Lecteur {
                 buildList { while (r.next()) add(lire(ligne)) }
             }
         }
+
+    override fun executer(sql: String, args: List<Any?>): Int = connexion.prepareStatement(sql).use { requete ->
+        args.forEachIndexed { i, a -> requete.setObject(i + 1, a) }
+        requete.executeUpdate()
+    }
+
+    override fun <T> transaction(bloc: () -> T): T {
+        val auto = connexion.autoCommit
+        connexion.autoCommit = false
+        try {
+            return bloc().also { connexion.commit() }
+        } catch (e: Throwable) {
+            connexion.rollback()
+            throw e
+        } finally {
+            connexion.autoCommit = auto
+        }
+    }
 }
 
 /**

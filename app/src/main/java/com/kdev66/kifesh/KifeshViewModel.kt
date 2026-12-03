@@ -2,37 +2,57 @@ package com.kdev66.kifesh
 
 import android.app.Application
 import android.content.Context
-import android.database.sqlite.SQLiteDatabase
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.kdev66.kifesh.dalil.FicheDalil
+import com.kdev66.kifesh.dalil.RafraichissementDalil
+import com.kdev66.kifesh.dalil.RechercheEnAttente
+import com.kdev66.kifesh.dalil.Reseau
 import com.kdev66.kifesh.donnees.Apercu
-import com.kdev66.kifesh.donnees.BaseLivree
-import com.kdev66.kifesh.donnees.DepotFiches
+import com.kdev66.kifesh.donnees.Entrepot
 import com.kdev66.kifesh.donnees.Fiche
-import com.kdev66.kifesh.donnees.LecteurAndroid
-import com.kdev66.kifesh.llm.EmbeddingService
 import com.kdev66.kifesh.llm.EtatTelechargement
 import com.kdev66.kifesh.llm.ModeleSens
 import com.kdev66.kifesh.llm.TelechargementModele
 import com.kdev66.kifesh.recherche.Cas
 import com.kdev66.kifesh.recherche.Lieu
 import com.kdev66.kifesh.recherche.Recherche
-import com.kdev66.kifesh.recherche.Sens
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** Ce que l'écran propose pour Dalil après une recherche locale (PRD § 6). */
+sealed interface EtatDalil {
+    data object Rien : EtatDalil
+
+    /** Bouton « chercher sur Dalil » ; [donneesMobiles] : la personne doit accepter d'utiliser ses données. */
+    data class Proposer(val donneesMobiles: Boolean) : EtatDalil
+
+    /** Hors ligne : bouton pour garder la question jusqu'au prochain Wi-Fi. */
+    data object ProposerGarder : EtatDalil
+    data object EnCours : EtatDalil
+    /** Fiches trouvées sur Dalil, chacune avec son public (`tunisie`, `etranger` ou `tous`). */
+    data class Resultats(val fiches: List<Pair<FicheDalil, String>>) : EtatDalil
+    data object Aucun : EtatDalil
+    data class Erreur(val message: String) : EtatDalil
+
+    /** La question est gardée : elle sera cherchée au prochain Wi-Fi. */
+    data object Gardee : EtatDalil
+}
+
 /**
- * État de l'app : base, recherche, fiche ouverte, modèle de sens. SQLite, la recherche et le calcul des vecteurs tournent
- * hors du fil principal.
+ * État de l'écran : question, résultats, fiche ouverte, modèle de sens, Dalil. La base, la recherche et le cache sont
+ * dans l'[Entrepot], partagé avec les tâches de fond. Rien de lourd sur le fil principal.
  */
 class KifeshViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val entrepot = Entrepot.obtenir(application)
 
     var chargement by mutableStateOf(true)
         private set
@@ -65,6 +85,9 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
     var casProposes by mutableStateOf<List<Cas>>(emptyList())
         private set
 
+    var dalil by mutableStateOf<EtatDalil>(EtatDalil.Rien)
+        private set
+
     /** Le fichier d'EmbeddingGemma est là (téléchargé et vérifié). */
     var modelePresent by mutableStateOf(ModeleSens.fichier(application).isFile)
         private set
@@ -75,29 +98,20 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
     var propositionModeleMasquee by mutableStateOf(preferences.getBoolean(CLE_MODELE_PLUS_TARD, false))
         private set
 
-    private val embeddings = EmbeddingService({ ModeleSens.fichier(application) }, viewModelScope)
-
-    /** La base livrée a des vecteurs du même modèle que celui du téléphone. */
-    private var sensUtilisable = false
-
-    private var base: SQLiteDatabase? = null
-    private var recherche: Recherche? = null
-    private var depot: DepotFiches? = null
     private var tache: Job? = null
+    private var tacheDalil: Job? = null
+
+    /** Texte de la dernière question cherchée (pour Dalil et pour relancer après un ajout au cache). */
+    private var derniere = ""
 
     init {
         viewModelScope.launch {
             try {
-                withContext(Dispatchers.IO) {
-                    val ouverte = BaseLivree.ouvrir(getApplication())
-                    val lecteur = LecteurAndroid(ouverte)
-                    base = ouverte
-                    depot = DepotFiches(lecteur)
-                    val sens = Sens(lecteur)
-                    sensUtilisable = sens.modele == ModeleSens.IDENTIFIANT
-                    if (!sensUtilisable) Log.w(TAG, "vecteurs de la base : ${sens.modele}, modèle attendu ${ModeleSens.IDENTIFIANT}")
-                    recherche = Recherche(lecteur, sens = sens.takeIf { sensUtilisable })
-                }
+                entrepot.ouvrir()
+                RafraichissementDalil.programmer(application)
+                if (modelePresent) entrepot.vectoriserManquants()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "ouverture de la base", e)
                 erreur = e.message ?: e.javaClass.simpleName
@@ -108,7 +122,11 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch {
             TelechargementModele.etat(application).collect { etat ->
                 telechargement = etat
-                if (!etat.enCours) modelePresent = ModeleSens.fichier(application).isFile
+                if (!etat.enCours) {
+                    val avant = modelePresent
+                    modelePresent = ModeleSens.fichier(application).isFile
+                    if (modelePresent && !avant) entrepot.vectoriserManquants()
+                }
             }
         }
     }
@@ -116,10 +134,10 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
     fun changerQuestion(texte: String) {
         question = texte
         // Le modèle se charge pendant que la personne écrit (≈ 2 s sur le Redmi Note 8).
-        if (sensUtilisable && modelePresent && !embeddings.estCharge && texte.isNotBlank()) {
+        if (entrepot.sensUtilisable && modelePresent && !entrepot.embeddings.estCharge && texte.isNotBlank()) {
             viewModelScope.launch {
                 try {
-                    embeddings.prechauffer()
+                    entrepot.embeddings.prechauffer()
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -143,18 +161,20 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
         preferences.edit().putBoolean(CLE_MODELE_PLUS_TARD, true).apply()
     }
 
-    /** Nouvelle question : le cas choisi pour la précédente ne vaut plus. */
+    /** Nouvelle question : le cas choisi et la recherche Dalil de la précédente ne valent plus. */
     fun chercher() {
         cas = null
         casProposes = emptyList()
-        relancer()
+        tacheDalil?.cancel()
+        dalil = EtatDalil.Rien
+        relancer(nouvelleQuestion = true)
     }
 
-    private fun relancer() {
-        val r = recherche ?: return
-        val d = depot ?: return
+    private fun relancer(nouvelleQuestion: Boolean = false) {
+        val r = entrepot.recherche ?: return
         val texte = question.trim()
         if (texte.isEmpty()) return
+        derniere = texte
         tache?.cancel()
         tache = viewModelScope.launch {
             val choisi = cas
@@ -163,26 +183,93 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
                 val debut = System.nanoTime()
                 val resultat = r.chercher(texte, lieu, cas, vecteur = vecteur)
                 val ids = resultat.candidats.map { it.id }
-                val parId = d.apercus(ids)
+                val parId = entrepot.depot.apercus(ids)
                 if (BuildConfig.DEBUG) {
                     val ms = (System.nanoTime() - debut) / 1_000_000
                     Log.d(TAG, "« $texte » ${ms} ms, sens=${vecteur != null}, évident=${resultat.evident} " +
                         resultat.candidats.joinToString { c -> "${c.id}=%.1f".format(c.score) + (c.sens?.let { " (%.2f)".format(it) } ?: "") })
                 }
-                Triple(ids.mapNotNull(parId::get), resultat, if (resultat.evident) d.fiche(ids.first()) else null)
+                Triple(ids.mapNotNull(parId::get), resultat, if (resultat.evident) entrepot.depot.fiche(ids.first()) else null)
             }
             lieuAPreciser = resultatBrut.lieuAPreciser
             if (choisi == null) casProposes = resultatBrut.casAPreciser
             resultats = apercus
-            if (aOuvrir != null) fiche = aOuvrir
+            if (nouvelleQuestion) deciderDalil(texte, apercus.isEmpty(), resultatBrut.evident)
+            if (aOuvrir != null) ouvrirFiche(aOuvrir)
+        }
+    }
+
+    /**
+     * Recherche manquée (PRD § 6) : en Wi-Fi, Dalil est interrogé tout de suite si rien n'est trouvé, proposé sinon ;
+     * sur données mobiles, seulement sur demande ; hors ligne, la question est gardée pour le prochain Wi-Fi.
+     */
+    private fun deciderDalil(texte: String, aucunResultat: Boolean, evident: Boolean) {
+        if (evident || Recherche.requeteDalil(texte) == null) {
+            dalil = EtatDalil.Rien
+            return
+        }
+        dalil = when (Reseau.actuel(getApplication())) {
+            Reseau.LIBRE -> if (aucunResultat) {
+                chercherSurDalil()
+                return
+            } else {
+                EtatDalil.Proposer(donneesMobiles = false)
+            }
+            Reseau.FACTURE -> EtatDalil.Proposer(donneesMobiles = true)
+            Reseau.AUCUN -> if (aucunResultat) {
+                garderPourLeWifi()
+                return
+            } else {
+                EtatDalil.ProposerGarder
+            }
+        }
+    }
+
+    /** Interroge Dalil avec la question en cours (bouton, ou automatiquement en Wi-Fi). */
+    fun chercherSurDalil() {
+        val requete = Recherche.requeteDalil(derniere) ?: return
+        tacheDalil?.cancel()
+        dalil = EtatDalil.EnCours
+        tacheDalil = viewModelScope.launch {
+            dalil = try {
+                // Les fiches déjà proposées par la recherche locale ne sont pas répétées.
+                val locales = resultats?.map { it.id }.orEmpty().toSet()
+                val trouvees = entrepot.dalil.chercher(requete).filterNot { it.id in locales }.take(FICHES_DALIL)
+                Log.d(TAG, "Dalil « $requete » : ${trouvees.size} fiche(s)")
+                if (trouvees.isEmpty()) EtatDalil.Aucun else EtatDalil.Resultats(withContext(Dispatchers.IO) { trouvees.map { it to entrepot.cache.audience(it) } })
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Dalil « $requete »", e)
+                EtatDalil.Erreur(e.message ?: e.javaClass.simpleName)
+            }
+        }
+    }
+
+    /** Garde la question en cours ; la tâche de fond la cherchera sur Dalil au prochain Wi-Fi. */
+    fun garderPourLeWifi() {
+        val requete = Recherche.requeteDalil(derniere) ?: return
+        val texte = derniere
+        dalil = EtatDalil.Gardee
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { entrepot.cache.garderQuestion(texte, requete, System.currentTimeMillis() / 1000) }
+            RechercheEnAttente.lancer(getApplication())
+        }
+    }
+
+    /** Ouvre une fiche trouvée sur Dalil : elle entre d'abord dans le cache (elle se retrouvera hors ligne). */
+    fun ouvrirDalil(trouvee: FicheDalil) {
+        viewModelScope.launch {
+            if (!withContext(Dispatchers.IO) { entrepot.cache.contient(trouvee.id) }) entrepot.enregistrer(listOf(trouvee))
+            ouvrir(trouvee.id)
         }
     }
 
     /** Vecteur de la question si le modèle de sens est là ; sinon (ou en cas d'échec) la recherche se fait par les mots. */
     private suspend fun vecteurQuestion(texte: String): FloatArray? {
-        if (!sensUtilisable || !modelePresent) return null
+        if (!entrepot.sensUtilisable || !modelePresent) return null
         return try {
-            embeddings.vectoriserQuestion(texte).also { v ->
+            entrepot.embeddings.vectoriserQuestion(texte).also { v ->
                 if (BuildConfig.DEBUG) Log.d(TAG, "vecteur de la question : ${v.tokens} tokens, ${v.ms} ms")
             }.valeurs
         } catch (e: CancellationException) {
@@ -207,21 +294,25 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun ouvrir(id: String) {
-        val d = depot ?: return
-        viewModelScope.launch { fiche = withContext(Dispatchers.IO) { d.fiche(id) } }
+        viewModelScope.launch { withContext(Dispatchers.IO) { entrepot.depot.fiche(id) }?.let { ouvrirFiche(it) } }
+    }
+
+    /** Affiche la fiche ; une fiche Dalil ouverte est suivie pour le rafraîchissement (PRD § 6). */
+    private suspend fun ouvrirFiche(ouverte: Fiche) {
+        fiche = ouverte
+        if (ouverte.source == "dalil") {
+            withContext(Dispatchers.IO) { entrepot.cache.marquerConsultee(ouverte.id, System.currentTimeMillis() / 1000) }
+        }
     }
 
     fun fermerFiche() {
         fiche = null
     }
 
-    override fun onCleared() {
-        base?.close()
-    }
-
     private companion object {
         const val TAG = "Kifesh"
         const val CLE_LIEU = "lieu"
         const val CLE_MODELE_PLUS_TARD = "modele_plus_tard"
+        const val FICHES_DALIL = 10
     }
 }

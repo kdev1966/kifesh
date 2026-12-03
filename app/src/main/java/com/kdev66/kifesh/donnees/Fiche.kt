@@ -3,6 +3,8 @@ package com.kdev66.kifesh.donnees
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -17,6 +19,17 @@ data class Sections(
     val frais: String = "",
     val textesDeLoi: List<String> = emptyList(),
 ) {
+    /** Même forme que le seeder (`Sections.en_json`, clés triées) : la colonne `sections_ar` d'une fiche en cache. */
+    fun enJson(): String = buildJsonObject {
+        put("conditions", JsonArray(conditions.map(::JsonPrimitive)))
+        put("delai", delai)
+        put("documents", JsonArray(documents.map(::JsonPrimitive)))
+        put("etapes", JsonArray(etapes.map(::JsonPrimitive)))
+        put("frais", frais)
+        put("lieu", lieu)
+        put("textes_de_loi", JsonArray(textesDeLoi.map(::JsonPrimitive)))
+    }.toString()
+
     companion object {
         fun depuisJson(json: String): Sections {
             val objet = Json.parseToJsonElement(json).jsonObject

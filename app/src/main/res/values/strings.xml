@@ -23,4 +23,13 @@
     <string name="modele_progression">تنزيل النموذج: %1$d / %2$d م.ب</string>
     <string name="modele_annuler">إلغاء</string>
     <string name="modele_lien">تنزيل نموذج البحث بالمعنى (%1$d م.ب)</string>
+    <string name="dalil_chercher">ابحث أيضًا في دليل الإجراءات (dalil.gov.tn)</string>
+    <string name="dalil_chercher_mobile">ابحث في دليل الإجراءات (بيانات الهاتف، حوالي 2 م.ب)</string>
+    <string name="dalil_garder">ابحث في دليل الإجراءات عند الاتصال بالواي فاي</string>
+    <string name="dalil_en_cours">البحث في دليل الإجراءات…</string>
+    <string name="dalil_titre">في دليل الإجراءات (dalil.gov.tn):</string>
+    <string name="dalil_aucun">لم يجد دليل الإجراءات شيئًا لهذا السؤال.</string>
+    <string name="dalil_erreur">دليل الإجراءات لا يجيب: %1$s</string>
+    <string name="dalil_gardee">لا يوجد اتصال: سؤالك محفوظ. سنبحث عنه في دليل الإجراءات عند الاتصال بالواي فاي، وستظهر البطاقات التي نجدها في نتائجك.</string>
+    <string name="dalil_reessayer">إعادة المحاولة</string>
 </resources>
