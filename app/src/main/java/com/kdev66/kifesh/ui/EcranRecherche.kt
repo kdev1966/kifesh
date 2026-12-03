@@ -110,7 +110,7 @@ fun EcranRecherche(etat: EtatRecherche, actions: ActionsRecherche, langue: Langu
         actions.chercher()
     }
     // La dictée écrit dans le champ et, au texte définitif, lance la recherche ; la question reste modifiable.
-    val dictee = rememberDictee { texte, definitif ->
+    val dictee = rememberDictee(langue) { texte, definitif ->
         actions.changerQuestion(texte)
         if (definitif) lancer()
     }

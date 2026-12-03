@@ -152,6 +152,15 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
         private const val PREFERENCES = "dictee"
         private const val CLE_LANGUE = "langue"
 
+        /**
+         * La langue de l'interface vient de changer : la dictée la suit (darija/arabe ou français). Les pastilles sous
+         * le micro restent pour dicter dans l'autre langue.
+         */
+        fun suivreInterface(context: Context, langue: LangueApp) {
+            val dictee = if (langue == LangueApp.FR) LangueDictee.FRANCAIS else LangueDictee.ARABE
+            context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).edit().putString(CLE_LANGUE, dictee.name).apply()
+        }
+
         private fun langueGardee(context: Context): LangueDictee {
             val gardee = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).getString(CLE_LANGUE, null)
             return LangueDictee.entries.firstOrNull { it.name == gardee }
@@ -163,12 +172,15 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
     }
 }
 
-/** Une [Dictee] liée à l'écran : libérée quand il disparaît. [surTexte] reçoit le texte et s'il est définitif. */
+/**
+ * Une [Dictee] liée à l'écran : libérée quand il disparaît. [surTexte] reçoit le texte et s'il est définitif.
+ * Recréée quand la langue de l'interface change, pour reprendre la langue de dictée qui la suit.
+ */
 @Composable
-fun rememberDictee(surTexte: (String, Boolean) -> Unit): Dictee {
+fun rememberDictee(langue: LangueApp, surTexte: (String, Boolean) -> Unit): Dictee {
     val contexte = LocalContext.current
     val rappel by rememberUpdatedState(surTexte)
-    val dictee = remember { Dictee(contexte) { t, fin -> rappel(t, fin) } }
+    val dictee = remember(langue) { Dictee(contexte) { t, fin -> rappel(t, fin) } }
     DisposableEffect(dictee) { onDispose { dictee.liberer() } }
     return dictee
 }
