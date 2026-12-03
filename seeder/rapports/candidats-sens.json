@@ -119,7 +119,7 @@
                 "interieur:01-2",
                 "dalil:590afefb-478d-421e-8361-0d5cdb0c9c85"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -138,13 +138,9 @@
                 "interieur:01-2",
                 "interieur:01-4"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
-            "cas_a_preciser": [
-                "PREMIERE_FOIS",
-                "RENOUVELLEMENT",
-                "PERTE"
-            ]
+            "cas_a_preciser": []
         },
         {
             "numero": 8,
@@ -382,13 +378,9 @@
                 "interieur:01-2",
                 "interieur:01-3"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
-            "cas_a_preciser": [
-                "PREMIERE_FOIS",
-                "RENOUVELLEMENT",
-                "PERTE"
-            ]
+            "cas_a_preciser": []
         },
         {
             "numero": 19,
@@ -405,13 +397,9 @@
                 "dalil:5309816a-d0f9-4092-8d6f-c8d0e1de6d4c",
                 "interieur:05-6"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
-            "cas_a_preciser": [
-                "PREMIERE_FOIS",
-                "RENOUVELLEMENT",
-                "PERTE"
-            ]
+            "cas_a_preciser": []
         },
         {
             "numero": 20,
@@ -447,7 +435,7 @@
                 "dalil:d1f80123-cb44-4bbe-9b83-f94502827c2b",
                 "dalil:bd0945c0-f1c1-4597-b518-7751af85c526"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -466,7 +454,7 @@
                 "dalil:7f7254bf-8c46-4816-b94e-5cf23b6abd87",
                 "dalil:469008b8-c8b8-4567-b686-2b2dbd9ec76e"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -485,7 +473,7 @@
                 "dalil:81512f32-6c38-4aae-b620-d9af1eddba15",
                 "dalil:f63f2b4d-4e48-425f-b59c-a490c029423c"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -861,7 +849,7 @@
                 "interieur:02-5",
                 "dalil:e38d868d-3bf3-492a-a392-bf88d232417a"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -1032,7 +1020,7 @@
                 "interieur:01-3",
                 "interieur:05-6"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -1089,7 +1077,7 @@
                 "dalil:45228cab-0979-4a39-b7b3-dd0b8fe30c43",
                 "dalil:de153d3e-7923-478b-9cd2-da48777407f5"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -1108,7 +1096,7 @@
                 "dalil:def7b6de-6728-446b-9501-e0d9331624b6",
                 "dalil:c4cb17ca-4a44-4a56-9ec4-7628eab8fd85"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -1379,7 +1367,7 @@
                 "dalil:97aebf2f-b831-45c7-9d12-ace5bc666883",
                 "dalil:a1405b9b-7aa3-49c0-9903-fb94471daca9"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -1574,12 +1562,9 @@
                 "dalil:e520c27d-f369-49a4-990b-ab6927e1bbbf",
                 "dalil:3afb33c6-00c9-40eb-bacf-34a770cbb439"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
-            "cas_a_preciser": [
-                "RENOUVELLEMENT",
-                "PERTE"
-            ]
+            "cas_a_preciser": []
         },
         {
             "numero": 80,
@@ -1763,7 +1748,7 @@
                 "dalil:4d14fcef-0599-4a3b-8202-a2ccb111ef41",
                 "dalil:0df08254-fcfb-441c-935c-1023f572e575"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -1782,7 +1767,7 @@
                 "dalil:b8b8fac2-643b-4f18-b5b8-a259ce03f38a",
                 "dalil:88d3b3ce-60e4-4e88-b4bf-257a17c12d6e"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -1862,7 +1847,7 @@
                 "dalil:36fbdb7b-f0b4-4f55-a679-3d7ffb0a8aeb",
                 "dalil:08e7644d-81a0-45d0-a4e4-4b1b48ac2d9e"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -2225,7 +2210,7 @@
                 "interieur:02-5",
                 "interieur:01-4"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -2244,7 +2229,7 @@
                 "dalil:cfffd0d7-52fd-42d3-8fe9-98076da02e4b",
                 "dalil:f96fb196-8425-48c8-82cf-db35af33cc1a"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -2304,7 +2289,7 @@
                 "dalil:08e7644d-81a0-45d0-a4e4-4b1b48ac2d9e",
                 "dalil:09a098dc-fe3a-4542-ac0d-013e2c7869fa"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },

@@ -62,6 +62,13 @@ class Recherche(
     /** Poids de la liste « sens » dans la fusion (RRF), et cosinus minimal pour qu'une fiche y entre. */
     private val poidsSens: Double = POIDS_SENS,
     private val seuilSens: Double = SEUIL_SENS,
+    /**
+     * Le sens peut confirmer la fiche en tête des mots : quand elle est aussi la plus proche par le sens (cosinus ≥
+     * [seuilSens]), cet accord de deux signaux indépendants tient lieu de l'écart de score et de la couverture des
+     * mots. Mesuré sur le jeu d'évaluation le 03/12/2026 : ouvertures justes de 26 à 45 sur 117, aucune fausse de
+     * plus, aucune question hors sujet ouverte, avec ou sans lieu connu.
+     */
+    private val sensDecide: Boolean = true,
 ) {
 
     private val nombreDeFiches: Int =
@@ -121,17 +128,18 @@ class Recherche(
             emptyList()
         }
         val classement = if (parSens.isEmpty()) tries.take(maximum) else fusionner(tries, parSens).take(maximum)
-        // La décision (ouvrir, demander le lieu ou le cas) reste celle des mots : le sens classe et complète la liste.
+        // La décision (ouvrir, demander le lieu ou le cas) part des mots : le sens classe, complète la liste, et peut
+        // confirmer la fiche en tête des mots ([sensDecide]).
         val premiers = tries.take(maximum)
         val tete = premiers.firstOrNull() ?: return Resultat(classement, evident = false)
         val proches = premiers.filter { it.score >= PROCHE * tete.score }
         val publics = proches.map { audiences[it.id] }
         val lieuAPreciser = lieu == null && "tunisie" in publics && "etranger" in publics
-        val enTete = tete.parTitreOuAlias && (
-            tries.size == 1 ||
-                tete.score >= ECART_EVIDENT * tries[1].score ||
-                (tete.aliasEntier && tries.drop(1).none { it.aliasEntier })
-            )
+        val ecartDeMots = tries.size == 1 ||
+            tete.score >= ECART_EVIDENT * tries[1].score ||
+            (tete.aliasEntier && tries.drop(1).none { it.aliasEntier })
+        val sensConfirme = sensDecide && parSens.firstOrNull()?.first == tete.id
+        val enTete = tete.parTitreOuAlias && (ecartDeMots || sensConfirme)
         // Le cas n'est demandé que si aucune fiche ne se détache : « ضاعتلي لاكارط » ouvre la perte sans question.
         val casProches = proches.mapNotNull { casDesFiches[it.id] }
         // Ouvrir directement est l'erreur la plus coûteuse quand la fiche est fausse : il faut aussi que la fiche en
@@ -139,7 +147,7 @@ class Recherche(
         // Quand la personne a choisi le cas et que la fiche en tête est de ce cas, sa réponse tient lieu des mots
         // manquants (« perdu ») : l'écart de score suffit.
         val casConfirme = cas != null && casDesFiches[tete.id]?.contains(cas) == true
-        val sur = enTete && (casConfirme || tete.couverture >= couvertureMinimale)
+        val sur = enTete && (casConfirme || tete.couverture >= couvertureMinimale || sensConfirme)
         val casAPreciser = if (cas == null && !sur && casProches.distinct().size >= 2) {
             Cas.entries.filter { c -> casProches.any { c in it } }
         } else {

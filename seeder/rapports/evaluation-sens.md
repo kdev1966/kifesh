@@ -5,12 +5,12 @@ Produit par `EvaluationTest` (app, FTS + alias, EmbeddingGemma 2, fusion RRF). L
 
 | Langue | Questions | 1re place | 3 premières | Aucune réponse | Ouverture juste | Ouverture fausse | Clarification |
 |---|---|---|---|---|---|---|---|
-| **toutes** | 117 | 62 % | 73 % | 1 % | 22 % | 1 % | 24 % |
-| ar | 12 | 92 % | 92 % | 0 % | 42 % | 0 % | 17 % |
+| **toutes** | 117 | 62 % | 73 % | 1 % | 38 % | 1 % | 21 % |
+| ar | 12 | 92 % | 92 % | 0 % | 75 % | 0 % | 8 % |
 | arabizi | 7 | 71 % | 100 % | 0 % | 29 % | 0 % | 43 % |
-| darija | 51 | 61 % | 69 % | 0 % | 18 % | 0 % | 20 % |
-| fr | 40 | 50 % | 63 % | 3 % | 25 % | 3 % | 25 % |
-| voix | 7 | 71 % | 100 % | 0 % | 0 % | 0 % | 43 % |
+| darija | 51 | 61 % | 69 % | 0 % | 27 % | 0 % | 20 % |
+| fr | 40 | 50 % | 63 % | 3 % | 43 % | 3 % | 18 % |
+| voix | 7 | 71 % | 100 % | 0 % | 43 % | 0 % | 43 % |
 
 Hors sujet : 0 fiche(s) ouverte(s) à tort sur 3 questions, 1 avec des candidates proposées.
 
