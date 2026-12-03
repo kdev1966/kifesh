@@ -16,8 +16,8 @@ android {
         applicationId = "com.kdev66.kifesh"
         minSdk = 26          // exigence du kdev Store (Android 8+)
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.1.3"   // dictée, recherche, darija
+        versionCode = 10
+        versionName = "0.1.4"   // mise à jour depuis dalil.gov.tn, charte « Chaux et bleu »
 
         ndk { abiFilters += "arm64-v8a" }
 
