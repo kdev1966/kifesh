@@ -1,4 +1,4 @@
-# PRD — Kifesh (كيفاش, nom de travail) : assistant des démarches administratives tunisiennes, hors ligne
+# PRD — Kifesh (كيفاش) : assistant des démarches administratives tunisiennes, hors ligne
 
 **Version :** 2.1 — 02/12/2026
 
@@ -10,8 +10,8 @@
 
 **Études préalables :** [`claudedocs/spike-dalil.md`](claudedocs/spike-dalil.md), [`claudedocs/spike-interieur.md`](claudedocs/spike-interieur.md)
 
-> **Nom de travail : « Kifesh » (كيفاش, « comment ? » en darija)**, paquet `com.kdev66.kifesh`. Le nom définitif sera
-> fixé avant la publication de l'app (§ 11).
+> **Nom : « Kifesh » (كيفاش, « comment ? » en darija)**, paquet `com.kdev66.kifesh`. Nom définitif, fixé le
+> 03/12/2026.
 
 ---
 
@@ -304,9 +304,8 @@ Les seuils d'acceptation sont fixés après la première mesure, pas avant.
 
 ## 11. Points ouverts
 
-1. **Nom définitif** de l'app, avant publication.
-2. **Conditions de réutilisation** des contenus de Dalil et du guide de l'Intérieur (rien trouvé ; demander si besoin).
-3. **Certificat de `*.interieur.gov.tn`** : expire le 18/12/2026 → faire la collecte de l'Intérieur (étape 1) avant.
+1. **Conditions de réutilisation** des contenus de Dalil et du guide de l'Intérieur (rien trouvé ; demander si besoin).
+2. **Certificat de `*.interieur.gov.tn`** : expire le 18/12/2026 → faire la collecte de l'Intérieur (étape 1) avant.
 
 Décidé le 02/12/2026 : copie du code d'AuraNote (§ 3.2) ; darija-core pour la normalisation (§ 5.1) ; questions
 d'évaluation rédigées puis corrigées (§ 8) ; fiches manuelles :
