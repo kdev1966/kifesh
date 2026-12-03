@@ -3,7 +3,7 @@
 - `fiche.json` : nom, résumé, description, icône et captures de la fiche du catalogue public (format de
   `kstore modifier`, chemins relatifs à ce dossier).
 - `kifesh.png` : icône du catalogue (512 px), dessinée par `icone.py` d'après l'icône vectorielle de l'app.
-- `captures/` : captures du Redmi Note 8, sans barre d'état ni données personnelles (accueil en arabe, résultats, fiche et pièces à cocher en français).
+- `captures/` : captures du Redmi Note 8, sans barre d'état ni données personnelles (accueil en arabe ; réponse en bref, fiche et pièces à cocher en français).
 - `confidentialite.md` : politique de confidentialité (français, arabe), liée depuis la description.
 
 ## Clé de signature
