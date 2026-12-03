@@ -6,6 +6,7 @@ build/
 .kotlin/
 .cxx/
 captures/
+!publication/captures/
 .externalNativeBuild/
 
 # Propre à la machine (chemin du SDK, clés de signature)

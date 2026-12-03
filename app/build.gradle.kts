@@ -16,8 +16,8 @@ android {
         applicationId = "com.kdev66.kifesh"
         minSdk = 26          // exigence du kdev Store (Android 8+)
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.0.5"   // étape 6 : dictée (ar-TN, fr-FR)
+        versionCode = 6
+        versionName = "0.1.0"   // étape 8 : première version du kdev Store
 
         ndk { abiFilters += "arm64-v8a" }
 
@@ -48,10 +48,32 @@ android {
         }
     }
 
+    // Clé de Kifesh : hors du dépôt, dans ~/.kdev-cles/, mot de passe dans le trousseau macOS (service
+    // « kdev-cle-kifesh »), comme les autres apps du kdev Store. Toutes les mises à jour doivent être signées par elle.
+    val cleRelease = File(System.getProperty("user.home"), ".kdev-cles/kifesh-release.p12")
+    signingConfigs {
+        if (cleRelease.isFile) create("release") {
+            val motDePasse = ProcessBuilder("security", "find-generic-password", "-s", "kdev-cle-kifesh", "-w")
+                .start().inputStream.bufferedReader().readText().trim()
+            storeFile = cleRelease
+            storeType = "PKCS12"
+            storePassword = motDePasse
+            keyAlias = "kifesh"
+            keyPassword = motDePasse
+        }
+    }
+
     buildTypes {
         // Pas de minification : R8 renommerait les méthodes natives et casserait le JNI.
-        release { isMinifyEnabled = false }
-        debug { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
+        }
+        // Paquet distinct : la version de mise au point cohabite avec celle installée depuis le store.
+        debug {
+            isMinifyEnabled = false
+            applicationIdSuffix = ".debug"
+        }
     }
 
     compileOptions {
