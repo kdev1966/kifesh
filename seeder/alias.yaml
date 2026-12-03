@@ -67,12 +67,15 @@ interieur:05-6:
 
 # Administratif (municipalité)
 interieur:07-1:
-  darija: [تعريف بالإمضاء, نعرف بالإمضاء, نصحح الإمضاء]
+  darija: [تعريف بالإمضاء, نعرف بالإمضاء, نصحح الإمضاء, ليجاليزاسيون, لاليجاليزاسيون]
   arabizi: [ta3rif bel imdha, légalisation]
   fr: [légalisation de signature, légaliser une signature]
 interieur:07-2:
-  darija: [نسخة مطابقة للأصل, نطابق نسخة]
+  darija: [نسخة مطابقة للأصل, نطابق نسخة, كوبي كونفورم, لاكوبي كونفورم]
   fr: [copie conforme, certifier conforme]
+interieur:07-3:
+  darija: [عرس, رخصة عرس, نعمل عرس, حفل عائلي, رخصة حفلة]
+  fr: [autorisation fête, autorisation de mariage fête, fête de mariage]
 
 # Extrait de naissance en Tunisie (fiche manuelle). Pas de « مضمون ولادة » seul : Dalil a deux fiches consulaires
 # du même nom pour l'étranger ; sans lieu choisi, l'app demande « en Tunisie / à l'étranger » avant d'ouvrir.
@@ -81,3 +84,41 @@ manuel:extrait-de-naissance:
   arabizi: [madhmoun, madhmoun wled, mathmoun, e-bawaba]
   fr: [extrait de naissance, extrait de naissance en ligne, acte de naissance, e-bawaba]
   ar: [مضمون ولادة إلكتروني, مضمون الولادة الممضى إلكترونيا]
+
+# Permis de conduire : « البرمي » et « permis de conduire » seuls vont au renouvellement et au duplicata (la liste
+# départage) ; sans eux, « permis de conduire » ouvrait la licence de taxi.
+dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc:
+  darija: [البرمي, نجدد البرمي, تجديد البرمي, رخصة السياقة]
+  arabizi: [permi, nejjded el permi]
+  fr: [permis de conduire, renouvellement permis de conduire, renouveler permis de conduire, renouveler son permis]
+dalil:86745ba1-e207-4747-8697-bd4a483720cf:
+  darija: [البرمي, ضاعلي البرمي, البرمي ضاع, نظير البرمي, رخصة السياقة]
+  fr: [permis de conduire, duplicata permis de conduire, perte permis de conduire, permis perdu]
+
+# Carte grise : immatriculation d'un véhicule neuf et duplicata (Transport, ATTT). « carte grise » seule va aux deux
+# (la liste départage). Pas « شهادة تسجيل عربة » (a28d2f90) : c'est la démarche de la douane pour un véhicule importé.
+# Le changement de propriétaire n'a pas de fiche dans la base. « ڨ » (g tunisien) n'est pas ramené à « ق » par la
+# normalisation : les deux graphies sont écrites.
+dalil:839c2661-416d-4dc8-9d4d-c6fb580024a7:
+  darija: [الكارت قريز, لاكارت قريز, كارت قريز, الكارت ڨريز, كارت ڨريز, البطاقة الرمادية, نسجل كرهبة جديدة]
+  arabizi: [carte grise, la carte grise]
+  fr: [carte grise, immatriculation voiture neuve, immatriculer une voiture]
+dalil:8b3249f6-674d-416a-a502-19b85eb9c277:
+  darija: [الكارت قريز, لاكارت قريز, كارت قريز, الكارت ڨريز, كارت ڨريز, البطاقة الرمادية, ضاعتلي الكارت قريز, ضاعتلي الكارت ڨريز, نظير الكارت قريز, الكارت قريز ضاعت]
+  arabizi: [carte grise, la carte grise]
+  fr: [carte grise, duplicata carte grise, perte carte grise, carte grise perdue]
+
+# Société : enregistrement au registre national des entreprises (SARL, SUARL…). « نحل » (ouvrir) est un mot-outil
+# de la recherche : seul, il désignait les ruches (« النحل »).
+dalil:04a4ed45-de4e-4453-bbf7-c9c3d0834a1a:
+  darija: [نحل شركة, نسجل شركة, الرني, سوسيتي]
+  arabizi: [société, nhel société]
+  fr: [créer une société, création de société, créer une SARL, créer une SUARL, registre de commerce, RNE, registre national des entreprises]
+
+# Matricule fiscal : personne physique (commerce, services) et société, la liste départage.
+dalil:f0323062-4fad-4cea-bf4a-8cc482c7f2fb:
+  darija: [الماتريكول فيسكال, ماتريكول فيسكال, باتيندة, الباتيندة]
+  fr: [matricule fiscal, patente, identifiant fiscal]
+dalil:d1f80123-cb44-4bbe-9b83-f94502827c2b:
+  darija: [الماتريكول فيسكال, ماتريكول فيسكال]
+  fr: [matricule fiscal, matricule fiscal société, identifiant fiscal]

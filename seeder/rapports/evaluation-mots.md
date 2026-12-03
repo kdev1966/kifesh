@@ -1,20 +1,20 @@
 # Évaluation de la recherche : mots seuls
 
-Base du 2026-12-03T00:44:13+00:00, 120 questions (3 hors sujet). **Jeu non relu par un locuteur tunisien : score provisoire.**
+Base du 2026-12-03T18:03:02+00:00, 120 questions (3 hors sujet). **Jeu non relu par un locuteur tunisien : score provisoire.**
 Produit par `EvaluationTest` (app, recherche FTS + alias). Le lieu de chaque question est celui déjà choisi dans l'app ; le cas n'est jamais fourni.
 
 | Langue | Questions | 1re place | 3 premières | Aucune réponse | Ouverture juste | Ouverture fausse | Clarification |
 |---|---|---|---|---|---|---|---|
-| **toutes** | 117 | 55 % | 66 % | 3 % | 24 % | 1 % | 24 % |
+| **toutes** | 117 | 64 % | 74 % | 2 % | 30 % | 1 % | 25 % |
 | ar | 12 | 83 % | 92 % | 0 % | 50 % | 0 % | 17 % |
-| arabizi | 7 | 86 % | 86 % | 0 % | 29 % | 0 % | 43 % |
-| darija | 51 | 51 % | 71 % | 2 % | 20 % | 0 % | 20 % |
-| fr | 40 | 45 % | 48 % | 8 % | 25 % | 3 % | 25 % |
-| voix | 7 | 57 % | 71 % | 0 % | 0 % | 0 % | 43 % |
+| arabizi | 7 | 100 % | 100 % | 0 % | 29 % | 0 % | 43 % |
+| darija | 51 | 61 % | 76 % | 2 % | 27 % | 0 % | 22 % |
+| fr | 40 | 55 % | 60 % | 3 % | 33 % | 3 % | 25 % |
+| voix | 7 | 71 % | 86 % | 0 % | 0 % | 0 % | 43 % |
 
 Hors sujet : 0 fiche(s) ouverte(s) à tort sur 3 questions, 1 avec des candidates proposées.
 
-## Questions ratées (53)
+## Questions ratées (42)
 
 Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 
@@ -26,13 +26,13 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
   - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale ; Changement de la carte d’identité nationale pour modification de données
 - q13 [voix, tunisie] « انا ضاعت بطاقة التعريف متاعي البارح »
   - attendu : Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
-  - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale ; Changement de la carte d’identité nationale pour modification de données
+  - obtenu : نظير من شهادة تسجيل عربة ; Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale
 - q14 [ar, tunisie] « تعويض بطاقة التعريف الوطنية المفقودة »
   - attendu : Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
   - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale ; Changement de la carte d’identité nationale pour modification de données
 - q24 [darija, tunisie] « ضاع الباسبور متاعي »
   - attendu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
-  - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Changement d’un passeport ordinaire pour les Tunisiens résidents sur le territoire Tunisien ; Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
+  - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; الحصول على نظير من رخصة سياقة ; Changement d’un passeport ordinaire pour les Tunisiens résidents sur le territoire Tunisien
 - q25 [fr, tunisie] « passeport volé »
   - attendu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
   - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Changement d’un passeport ordinaire pour les Tunisiens résidents sur le territoire Tunisien ; Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
@@ -51,12 +51,9 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 - q44 [ar, tunisie] « بطاقة إقامة لأجنبي »
   - attendu : Octroi de la carte de séjour pour Etrangers
   - obtenu : تصريح بتعاطي نشاط البيع لأجنبي غير مقيم ببطاقة إئتمان مع إرجاع الأداء على القيمة المضافة ; Octroi de la carte de séjour pour Etrangers ; Attestation de résidence
-- q50 [darija, tunisie] « باش نعمل عرس لازمني رخصة »
-  - attendu : Autorisation de célébration d’une cérémonie familiale
-  - obtenu : Document de voyage pour le pélerinage ; Autorisation de célébration d’une cérémonie familiale ; Autorisation pour rédacteur public
 - q56 [darija, tunisie] « نحب رخصة باش نبيع الدخان »
   - attendu : Autorisation de débit de tabac
-  - obtenu : Document de voyage pour le pélerinage ; Autorisation de célébration d’une cérémonie familiale ; Autorisation pour rédacteur public
+  - obtenu : Autorisation de célébration d’une cérémonie familiale ; الحصول على نظير من رخصة سياقة ; تجديد رخصة السياقة
 - q59 [darija, tunisie] « البطاقة المهنية متاع سواق اللواج »
   - attendu : Octroi de la carte professionnelle pour la conduite des véhicules de transport public de personnes et de transport touristique
   - obtenu : ترخيص تعاطي نشاط النّقل العمومي غير المنتظم للأشخاص على الطرقات بواسطة سيارة "لواج" منطقة جولانها تتجاوز حدود الولاية ; الترخيص المتعلق بالقيام بعمليات نقل دولي بواسطة سيارات اللواج ; تغيير منطقة جولان سيارة "لواج" تتجاوز منطقة جولانها حدود الولاية
@@ -81,27 +78,6 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 - q74 [fr, tunisie] « certificat de nationalité tunisienne »
   - attendu : شهادة في الجنسية
   - obtenu : Attestation de résidence ; Obtention de la carte d’identité nationale pour la première fois ; Certificat relatif à la nature d’un immeuble
-- q75 [darija, tunisie] « نحب نجدد البرمي »
-  - attendu : تجديد رخصة السياقة
-  - obtenu : Changement de la carte d’identité nationale pour modification de données ; Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration ; Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien
-- q76 [fr, tunisie] « renouvellement du permis de conduire »
-  - attendu : تجديد رخصة السياقة
-  - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Octroi d'un permis de transport public de personnes par voitures de Taxi (personnes physiques) ; Changement de la carte d’identité nationale pour modification de données
-- q77 [darija, tunisie] « ضاعلي البرمي »
-  - attendu : الحصول على نظير من رخصة سياقة
-  - obtenu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien
-- q78 [fr, tunisie] « duplicata du permis de conduire »
-  - attendu : الحصول على نظير من رخصة سياقة
-  - obtenu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien ; Octroi d'un permis de transport public de personnes par voitures de Taxi (personnes physiques) ; Octroi de la carte professionnelle pour la conduite des véhicules de transport public de personnes et de transport touristique
-- q80 [darija, tunisie] « ضاعتلي الكارت ڨريز متاع الكرهبة »
-  - attendu : نظير من شهادة تسجيل عربة
-  - obtenu : Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
-- q81 [fr, tunisie] « duplicata carte grise »
-  - attendu : نظير من شهادة تسجيل عربة
-  - obtenu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien ; Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale
-- q82 [arabizi, tunisie] « permis renouvellement »
-  - attendu : تجديد رخصة السياقة
-  - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Changement de la carte d’identité nationale pour modification de données ; Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
 - q83 [darija, tunisie] « نحب نخرج للتقاعد شنية الأوراق »
   - attendu : ملف جراية تقاعد ; جراية الشيخوخة
   - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Extrait de naissance
@@ -119,7 +95,7 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
   - obtenu : تأجيل من أداء الخدمة الوطنية لكفالة أم أرملة أومطلقة ; جراية الشيخوخة ; ملف جراية تقاعد
 - q90 [darija, tunisie] « نحب نسجل ولدي في معهد خاص »
   - attendu : ترسيم التلاميذ بالمدارس الإعدادية و المعاهد الخاصة
-  - obtenu : التّـــأهيل الوظيفيّ لدى المراكز الإستشفائية الخاصة ولدى المركز الإستشفائي العمومي بجبل الوسط ( AP4 ) ; المنح الجامعية للمتفوقين من طلبة المعهد التحضيري للدراسات العلمية والتقنية الموفدين للدراسة بالخارج ; خدمات الترجمة (معهد تونس للترجمة)
+  - obtenu : تسجيل شركة ذات مسؤولية محدودة / شركة الشخص الواحد ذات المسؤولية المحدودة/ شركة مفاوضة/ شركة مقارضة بسيطة/شركة مقارضة بالاسهم/ شركة مدنية ; تسجيل العربات الجديدة ; التّـــأهيل الوظيفيّ لدى المراكز الإستشفائية الخاصة ولدى المركز الإستشفائي العمومي بجبل الوسط ( AP4 )
 - q91 [darija, tunisie] « المنحة الجامعية كيفاش نجددها »
   - attendu : تجديد المنحة الجامعية
   - obtenu : المنحة الجامعية المسندة في إطار الشهادات المزدوجة في الهندسة ; تجديد المنحة الجامعية ; المنح الجامعية للمتفوقين من طلبة المعهد التحضيري للدراسات العلمية والتقنية الموفدين للدراسة بالخارج
@@ -140,40 +116,31 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
   - obtenu : Changement de la carte d’identité nationale pour modification de données ; تأجيل من أداء الخدمة الوطنية لكفالة أب غير قادر وقتيا على العمل لأسباب صحية ; تأجيل من أداء الخدمة الوطنية للمواطن العامل والمقيم بالخارج قبل سن الثامنة والعشرين
 - q98 [fr, tunisie] « report du service national pour études »
   - attendu : تأجيل من أداء الخدمة الوطنية بسبب الدراسة إلى حد سن الثامنة والعشرين ; تأجيل من أداء الخدمة الوطنية بسبب مزاولة دراسات عليا متخصصة بعد سن الثامنة والعشرين
-  - obtenu : Octroi de la carte professionnelle pour la conduite des véhicules de transport public de personnes et de transport touristique ; الحصول على شهادة كفاءة ضابط سطح من الرتبة الأولى للبحرية التجارية و الإقرار المتعلق بها ; طلب الإشهاد بالمطابقة في علامة "كفاءات"
+  - obtenu : تسجيل شركة ذات مسؤولية محدودة / شركة الشخص الواحد ذات المسؤولية المحدودة/ شركة مفاوضة/ شركة مقارضة بسيطة/شركة مقارضة بالاسهم/ شركة مدنية ; Octroi de la carte professionnelle pour la conduite des véhicules de transport public de personnes et de transport touristique ; الحصول على شهادة كفاءة ضابط سطح من الرتبة الأولى للبحرية التجارية و الإقرار المتعلق بها
 - q99 [darija, tunisie] « نخدم في الخارج نحب نأجل العسكر »
   - attendu : تأجيل من أداء الخدمة الوطنية للمواطن العامل والمقيم بالخارج قبل سن الثامنة والعشرين ; الإعفاء من أداء الخدمة الوطنية بسبب العمل والإقامة بالخارج بعد سن الثامنة والعشرين
   - obtenu : ملف تحويل جراية إلى الخارج ; التأشير على برامج الرحلات السياحية المنظمة إلى الخارج ; استلام الاموال المبعوثة من الخارج
 - q100 [fr, tunisie] « certificat de situation militaire »
   - attendu : إسناد شهادة في الحالة العسكرية لمن أدى واجب الخدمة العسكرية المباشرة ; إسناد شهادة في الحالة العسكرية لمن أدى واجب الخدمة الوطنية في نطاق التعيينات الفردية
   - obtenu : Certificat relatif à un cas social ; Octroi de certificats d’inscription militaire ; Octroi de fiches de recensement militaire
-- q101 [darija, tunisie] « نحب نعمل باتيندة »
-  - attendu : إسناد معرف جبائي لشخص طبيعي يمارس نشاطا غير تجاري ; إسناد معرف جبائي شخص طبيعي لممارسة نشاط تجاري أو صناعي أو خدماتي خاضع لترخيص مسبق أو لمؤهل علمي أو تقني
-  - obtenu : كراس شروط توريد البذور و الشتلات و الإتجار فيها ; إسناد شهادة التأهيل لاقتناء سيارة ذات 04 خيول المنتفعة بالنظام الجبائي التفاضلي ; شهادة دخول في طور النشاط الفعلي
 - q102 [fr, tunisie] « obtenir un matricule fiscal pour une personne physique »
   - attendu : إسناد معرف جبائي لشخص طبيعي يمارس نشاطا غير تجاري ; إسناد معرف جبائي شخص طبيعي لممارسة نشاط تجاري أو صناعي أو خدماتي خاضع لترخيص مسبق أو لمؤهل علمي أو تقني
-  - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Octroi de la carte professionnelle pour la conduite des véhicules de transport public de personnes et de transport touristique ; Renouvellement de la carte d’identité par une carte d’identité nationale
-- q103 [fr, tunisie] « créer une SARL »
-  - attendu : تسجيل شركة ذات مسؤولية محدودة / شركة الشخص الواحد ذات المسؤولية المحدودة/ شركة مفاوضة/ شركة مقارضة بسيطة/شركة مقارضة بالاسهم/ شركة مدنية ; إسناد معرف جبائي لشخص معنوي ( شركة الشخص الواحد ذات مسؤولية محدودة - شركة ذات مسؤولية محدودة -شركة اشخاص)
-  - obtenu : aucune candidate
+  - obtenu : إسناد معرف جبائي لشخص معنوي ( شركة الشخص الواحد ذات مسؤولية محدودة - شركة ذات مسؤولية محدودة -شركة اشخاص) ; إسناد معرف جبائي شخص طبيعي لممارسة نشاط تجاري أو صناعي أو خدماتي خاضع لترخيص مسبق أو لمؤهل علمي أو تقني ; Obtention de la carte d’identité nationale pour la première fois
 - q105 [darija, tunisie] « نحب مضمون من السجل الوطني للمؤسسات »
   - attendu : استخراج مضمون من سجل المؤسسة أو أحد فروعها باللغة العربية أو الفرنسية متضمن الختم والإمضاء الإلكتروني
   - obtenu : ترجمة مضمون من سجل المؤسسة أو أحد فروعها مع الترسيمات والإدراجات إلى لغة أجنبية ; استخراج مضمون من سجل المؤسسة أو أحد فروعها باللغة العربية أو الفرنسية متضمن الختم والإمضاء الإلكتروني ; الانخراط بالصندوق الوطني للضمان الاجتماعي
 - q107 [fr, tunisie] « matricule fiscal pour une association »
   - attendu : إسناد معرف جبائي لجمعية
-  - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale ; Changement de la carte d’identité nationale pour modification de données
+  - obtenu : إسناد معرف جبائي لشخص معنوي ( شركة الشخص الواحد ذات مسؤولية محدودة - شركة ذات مسؤولية محدودة -شركة اشخاص) ; إسناد معرف جبائي شخص طبيعي لممارسة نشاط تجاري أو صناعي أو خدماتي خاضع لترخيص مسبق أو لمؤهل علمي أو تقني ; Obtention de la carte d’identité nationale pour la première fois
 - q108 [darija, tunisie] « روحت نهائيا لتونس نحب امتياز العودة النهائية »
   - attendu : تحديد تاريخ العودة النهائية
   - obtenu : منح ترخيص لإعادة تصدير سيارة منتفعة بالإمتيازات الجبائية الممنوحة بعنوان العودة النهائية ; تحديد تاريخ العودة النهائية ; منح امتياز جبائي عند إعادة التوريد لبضاعة تم تصديرها أو إعادة تصديرها بصفة نهائية مع الاستظهار بشهادة في إبراء الذمة مسلمة من المركز أو المكتب المختص في مراقبة الأداءات
 - q109 [fr, tunisie] « exonération voiture pour personne handicapée »
   - attendu : منح قرار إعفاء على سيارة لفائدة شخص من ذوي الإحتياجات الخصوصية
-  - obtenu : aucune candidate
+  - obtenu : تسجيل العربات الجديدة
 - q111 [fr, tunisie] « permis de pêche maritime »
   - attendu : رخصة صيد بحري
-  - obtenu : Octroi d'un permis de transport public de personnes par voitures de Taxi (personnes physiques) ; Octroi de la carte professionnelle pour la conduite des véhicules de transport public de personnes et de transport touristique
-- q115 [voix, tunisie] « je veux renouveler mon permis de conduire »
-  - attendu : تجديد رخصة السياقة
-  - obtenu : Octroi d'un permis de transport public de personnes par voitures de Taxi (personnes physiques) ; Changement de la carte d’identité nationale pour modification de données ; Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
+  - obtenu : الحصول على نظير من رخصة سياقة ; تجديد رخصة السياقة ; Octroi d'un permis de transport public de personnes par voitures de Taxi (personnes physiques)
 - q117 [voix, tunisie] « نحب نعرف الأوراق متاع بطاقة التعريف لولدي »
   - attendu : Obtention de la carte d’identité nationale pour la première fois
   - obtenu : Légalisation de signature ; Obtention de la carte d’identité nationale pour la première fois ; Renouvellement de la carte d’identité par une carte d’identité nationale
