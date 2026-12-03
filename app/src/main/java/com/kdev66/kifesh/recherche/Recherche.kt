@@ -69,6 +69,11 @@ class Recherche(
      * plus, aucune question hors sujet ouverte, avec ou sans lieu connu.
      */
     private val sensDecide: Boolean = true,
+    /**
+     * Quand les mots suffisent à eux seuls (écart de score et couverture, ou cas confirmé), leur fiche reste en tête
+     * après la fusion : « carte grise » (alias entier) ne passe pas derrière la licence de taxi, plus proche par le sens.
+     */
+    private val motsPrioritaires: Boolean = true,
 ) {
 
     private val nombreDeFiches: Int =
@@ -153,9 +158,25 @@ class Recherche(
         } else {
             emptyList()
         }
-        // Avec le sens, la fiche ouverte doit aussi rester en tête après la fusion.
-        val evident = !lieuAPreciser && sur && classement.first().id == tete.id
-        return Resultat(classement, evident, lieuAPreciser, casAPreciser)
+        val surParLesMots = tete.parTitreOuAlias && ecartDeMots && (casConfirme || tete.couverture >= couvertureMinimale)
+        val classementFinal = when {
+            !motsPrioritaires -> classement
+            surParLesMots && classement.first().id != tete.id ->
+                (listOf(classement.firstOrNull { it.id == tete.id } ?: tete) + classement.filter { it.id != tete.id }).take(maximum)
+            // La question nomme la démarche et presque rien d'autre (alias entier, couverture suffisante) : ces fiches
+            // restent devant celles que le sens seul rapproche (« permis de conduire » : renouvellement et duplicata
+            // avant la licence de taxi).
+            else -> {
+                val nommees = tries.filter { it.aliasEntier && it.couverture >= couvertureMinimale }.map { it.id }.toSet()
+                if (nommees.isEmpty()) classement else {
+                    val parId = classement.associateBy { it.id }
+                    (tries.filter { it.id in nommees }.map { parId[it.id] ?: it } + classement.filter { it.id !in nommees }).take(maximum)
+                }
+            }
+        }
+        // Avec le sens, la fiche ouverte doit aussi rester en tête après la fusion (sauf si les mots suffisent seuls).
+        val evident = !lieuAPreciser && sur && classementFinal.first().id == tete.id
+        return Resultat(classementFinal, evident, lieuAPreciser, casAPreciser)
     }
 
     /**

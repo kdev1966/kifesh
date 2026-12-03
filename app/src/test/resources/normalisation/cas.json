@@ -1862,6 +1862,26 @@
   "fts": "كارت قريز"
  },
  {
+  "entree": "الكارت ڨريز",
+  "arabe": "الكارت ڨريز",
+  "francais": "الكارت ڨريز",
+  "vers_arabe": "الكارت ڨريز",
+  "variantes": [
+   "الكارت ڨريز"
+  ],
+  "fts": "الكارت ڨريز"
+ },
+ {
+  "entree": "كارت ڨريز",
+  "arabe": "كارت ڨريز",
+  "francais": "كارت ڨريز",
+  "vers_arabe": "كارت ڨريز",
+  "variantes": [
+   "كارت ڨريز"
+  ],
+  "fts": "كارت ڨريز"
+ },
+ {
   "entree": "البطاقة الرمادية",
   "arabe": "البطاقه الرماديه",
   "francais": "البطاقة الرمادية",
@@ -1870,6 +1890,16 @@
    "البطاقه الرماديه"
   ],
   "fts": "البطاقه الرماديه"
+ },
+ {
+  "entree": "نسجل كرهبة جديدة",
+  "arabe": "نسجل كرهبه جديده",
+  "francais": "نسجل كرهبة جديدة",
+  "vers_arabe": "نسجل كرهبة جديدة",
+  "variantes": [
+   "نسجل كرهبه جديده"
+  ],
+  "fts": "نسجل كرهبه جديده"
  },
  {
   "entree": "carte grise",
@@ -1894,26 +1924,26 @@
   "fts": "la carte grise"
  },
  {
-  "entree": "certificat d'immatriculation",
-  "arabe": "certificat d'immatriculation",
-  "francais": "certificat d'immatriculation",
-  "vers_arabe": "كرتيفيكت د'يممتريكولتيون",
+  "entree": "immatriculation voiture neuve",
+  "arabe": "immatriculation voiture neuve",
+  "francais": "immatriculation voiture neuve",
+  "vers_arabe": "يممتريكولتيون ڥويتور نوڥ",
   "variantes": [
-   "certificat d'immatriculation",
-   "كرتيفيكت د'يممتريكولتيون"
+   "immatriculation voiture neuve",
+   "يممتريكولتيون ڥويتور نوڥ"
   ],
-  "fts": "certificat d immatriculation"
+  "fts": "immatriculation voiture neuve"
  },
  {
-  "entree": "immatriculation voiture",
-  "arabe": "immatriculation voiture",
-  "francais": "immatriculation voiture",
-  "vers_arabe": "يممتريكولتيون ڥويتور",
+  "entree": "immatriculer une voiture",
+  "arabe": "immatriculer une voiture",
+  "francais": "immatriculer une voiture",
+  "vers_arabe": "يممتريكولر ون ڥويتور",
   "variantes": [
-   "immatriculation voiture",
-   "يممتريكولتيون ڥويتور"
+   "immatriculer une voiture",
+   "يممتريكولر ون ڥويتور"
   ],
-  "fts": "immatriculation voiture"
+  "fts": "immatriculer une voiture"
  },
  {
   "entree": "ضاعتلي الكارت قريز",
@@ -1924,6 +1954,16 @@
    "ضاعتلي الكارت قريز"
   ],
   "fts": "ضاعتلي الكارت قريز"
+ },
+ {
+  "entree": "ضاعتلي الكارت ڨريز",
+  "arabe": "ضاعتلي الكارت ڨريز",
+  "francais": "ضاعتلي الكارت ڨريز",
+  "vers_arabe": "ضاعتلي الكارت ڨريز",
+  "variantes": [
+   "ضاعتلي الكارت ڨريز"
+  ],
+  "fts": "ضاعتلي الكارت ڨريز"
  },
  {
   "entree": "نظير الكارت قريز",

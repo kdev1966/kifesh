@@ -1,20 +1,20 @@
 # Évaluation de la recherche : mots + sens
 
-Base du 2026-12-03T17:43:33+00:00, 120 questions (3 hors sujet). **Jeu non relu par un locuteur tunisien : score provisoire.**
+Base du 2026-12-03T18:03:02+00:00, 120 questions (3 hors sujet). **Jeu non relu par un locuteur tunisien : score provisoire.**
 Produit par `EvaluationTest` (app, FTS + alias, EmbeddingGemma 2, fusion RRF). Le lieu de chaque question est celui déjà choisi dans l'app ; le cas n'est jamais fourni.
 
 | Langue | Questions | 1re place | 3 premières | Aucune réponse | Ouverture juste | Ouverture fausse | Clarification |
 |---|---|---|---|---|---|---|---|
-| **toutes** | 117 | 69 % | 79 % | 0 % | 45 % | 1 % | 18 % |
-| ar | 12 | 92 % | 92 % | 0 % | 75 % | 0 % | 8 % |
+| **toutes** | 117 | 73 % | 81 % | 0 % | 48 % | 1 % | 18 % |
+| ar | 12 | 100 % | 100 % | 0 % | 83 % | 0 % | 8 % |
 | arabizi | 7 | 86 % | 100 % | 0 % | 43 % | 0 % | 29 % |
-| darija | 51 | 69 % | 76 % | 0 % | 33 % | 0 % | 20 % |
-| fr | 40 | 58 % | 73 % | 0 % | 50 % | 3 % | 15 % |
+| darija | 51 | 73 % | 78 % | 0 % | 37 % | 0 % | 20 % |
+| fr | 40 | 60 % | 73 % | 0 % | 50 % | 3 % | 15 % |
 | voix | 7 | 86 % | 100 % | 0 % | 57 % | 0 % | 29 % |
 
 Hors sujet : 0 fiche(s) ouverte(s) à tort sur 3 questions, 1 avec des candidates proposées.
 
-## Questions ratées (36)
+## Questions ratées (32)
 
 Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 
@@ -30,18 +30,12 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 - q13 [voix, tunisie] « انا ضاعت بطاقة التعريف متاعي البارح »
   - attendu : Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
   - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Changement de la carte d’identité nationale pour modification de données ; Changement de la carte d’identité nationale pour cause de vol, de perte ou de détérioration
-- q26 [darija, etranger] « سرقولي الباسبور في إيطاليا »
-  - attendu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents à l’étranger
-  - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents à l’étranger ; Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents à l’étranger ; عقد بيع
 - q27 [darija, tunisie] « الباسبور مقطع نحب نبدلو »
   - attendu : Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents sur le territoire Tunisien ; Changement d’un passeport ordinaire pour les Tunisiens résidents sur le territoire Tunisien
   - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; تجديد الإجازة ورسم جنسية السفينة عند الإقتضاء إثر تغيير ميناء الانتماء ; Changement d’un passeport ordinaire pour les Tunisiens résidents sur le territoire Tunisien
 - q29 [fr, tunisie] « autorisation pour le hajj »
   - attendu : Document de voyage pour le pélerinage
   - obtenu : Autorisation de célébration d’une cérémonie familiale ; Autorisation de débit de tabac ; Autorisation pour rédacteur public
-- q34 [ar, tunisie] « بطاقة السوابق العدلية »
-  - attendu : Obtention d’un Bulletin n° 3 pour les Tunisiens et pour les étrangers nés sur le territoire Tunisien et les étrangers y résidents
-  - obtenu : تجديد بطاقة دليل سياحي ; تسليم بطاقة دليل سياحي لأول مرة ; إسناد بطاقة عسكري متقاعد
 - q53 [darija, tunisie] « نحب نطلع شهادة احتياج من العمادة »
   - attendu : Certificat d’indigence
   - obtenu : شهادة ظرفية في توقيف العمل بالأداءات والمعاليم الموظفة على رقم المعاملات بعنوان المنتجات والخدمات الضرورية للقيام بعمليات تصدير المنجزة من قبل المؤسسات الصناعية أو الفلاحية ; شهادة في تسوية الوضعية الجبائية لاشتراء عقد تامين على الحياة أو عقد تكوين الأموال ; شهادة في الخضوع للخصم من المورد بنسبة 0,5%
@@ -56,16 +50,13 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
   - obtenu : Obtention d’un Bulletin n° 3 pour les Tunisiens résidents à l’étranger et les étrangers qui ont résidé sur le territoire Tunisien une période déterminée ; Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents à l’étranger ; مضمون ولادة
 - q70 [fr, etranger] « certificat de mariage au consulat »
   - attendu : شهادة في الزواج
-  - obtenu : شهادة تسجيل عربة ; شهادة عرف في الزواج ; رخصة رفع وقتي للمبيدات والمطهرات المستعملة في ميدان الصحة العامة
+  - obtenu : رخصة رفع وقتي للمبيدات والمطهرات المستعملة في ميدان الصحة العامة ; شهادة عرف في الزواج ; إسناد اعفاء جبائي للهياكل العمومية بعنوان إقتناء تجهيزات رياضية وتجهيزات تنشيط تربوي وإجتماعي مصنعة محليا
 - q72 [fr, etranger] « inscription consulaire »
   - attendu : بطاقة ترسيم قنصلي ; شهادة في الترسيم القنصلي
   - obtenu : تنظيم المناظرات الخصوصية للدخول الى مراحل تكوين المهندسين ; الاستفادة من خدمات الاقامة بالمعاهد العليا للرياضة و التربية البدنية ; التعريف بالإمضاء
 - q74 [fr, tunisie] « certificat de nationalité tunisienne »
   - attendu : شهادة في الجنسية
   - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Changement de la carte d’identité nationale pour modification de données ; Attestation de résidence
-- q78 [fr, tunisie] « duplicata du permis de conduire »
-  - attendu : الحصول على نظير من رخصة سياقة
-  - obtenu : تجديد رخصة السياقة ; الحصول على نظير من رخصة سياقة ; Autorisation pour rédacteur public
 - q83 [darija, tunisie] « نحب نخرج للتقاعد شنية الأوراق »
   - attendu : ملف جراية تقاعد ; جراية الشيخوخة
   - obtenu : ملف تنسيق حقوق الأشخاص المنتفعين بتغطية عدّة أنظمة بعنوان جراية التقاعد آخر صندوق انخراط الصندوق الوطني للتقاعد والحيطة الاجتماعية ; ترخيص في الاستمرار في النشاط بعد السن القانونية للاحالة على التقاعد ; Obtention de la carte d’identité nationale pour la première fois
@@ -111,18 +102,15 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
 - q102 [fr, tunisie] « obtenir un matricule fiscal pour une personne physique »
   - attendu : إسناد معرف جبائي لشخص طبيعي يمارس نشاطا غير تجاري ; إسناد معرف جبائي شخص طبيعي لممارسة نشاط تجاري أو صناعي أو خدماتي خاضع لترخيص مسبق أو لمؤهل علمي أو تقني
   - obtenu : إسناد معرف جبائي لشخص معنوي ( شركة الشخص الواحد ذات مسؤولية محدودة - شركة ذات مسؤولية محدودة -شركة اشخاص) ; Obtention de la carte d’identité nationale pour la première fois ; إسناد معرف جبائي شخص طبيعي لممارسة نشاط تجاري أو صناعي أو خدماتي خاضع لترخيص مسبق أو لمؤهل علمي أو تقني
-- q104 [darija, tunisie] « نحب نسجل شركة »
-  - attendu : تسجيل شركة ذات مسؤولية محدودة / شركة الشخص الواحد ذات المسؤولية المحدودة/ شركة مفاوضة/ شركة مقارضة بسيطة/شركة مقارضة بالاسهم/ شركة مدنية
-  - obtenu : تسجيل شــركــــــة خفيــــــــــــــــــة الإســــــــم ; تخفيض في رأس مال الشركة ذات المسؤولية المحدودة / شركات الاشخاص ; المصادقة على ممارسة نشاط الوساطة بالبورصة: شركة خفية الإسم
 - q105 [darija, tunisie] « نحب مضمون من السجل الوطني للمؤسسات »
   - attendu : استخراج مضمون من سجل المؤسسة أو أحد فروعها باللغة العربية أو الفرنسية متضمن الختم والإمضاء الإلكتروني
   - obtenu : خط اعتماد دعم إعادة الهيكلة المالية للمؤسسات الصغرى والمتوسطة ; الاعلام بالمؤسسة ; كراء ملاعب و قاعات بالحي الوطني الرياضي
 - q107 [fr, tunisie] « matricule fiscal pour une association »
   - attendu : إسناد معرف جبائي لجمعية
-  - obtenu : إسناد معرف جبائي لشخص معنوي ( شركة الشخص الواحد ذات مسؤولية محدودة - شركة ذات مسؤولية محدودة -شركة اشخاص) ; ترخيص لممارسة نشاط التمويل الصغير ; إسناد معرف جبائي شخص طبيعي لممارسة نشاط تجاري أو صناعي أو خدماتي خاضع لترخيص مسبق أو لمؤهل علمي أو تقني
+  - obtenu : إسناد معرف جبائي لشخص معنوي ( شركة الشخص الواحد ذات مسؤولية محدودة - شركة ذات مسؤولية محدودة -شركة اشخاص) ; إسناد معرف جبائي شخص طبيعي لممارسة نشاط تجاري أو صناعي أو خدماتي خاضع لترخيص مسبق أو لمؤهل علمي أو تقني ; ترخيص لممارسة نشاط التمويل الصغير
 - q109 [fr, tunisie] « exonération voiture pour personne handicapée »
   - attendu : منح قرار إعفاء على سيارة لفائدة شخص من ذوي الإحتياجات الخصوصية
-  - obtenu : شهادة تسجيل عربة ; تجديد بطاقة استغلال عربة معدة للتكوين في مجال سياقة العربات ; قرض لإقتناء سيّارة
+  - obtenu : تسجيل العربات الجديدة ; تجديد بطاقة استغلال عربة معدة للتكوين في مجال سياقة العربات ; قرض لإقتناء سيّارة
 - q111 [fr, tunisie] « permis de pêche maritime »
   - attendu : رخصة صيد بحري
   - obtenu : الحصول على نظير من رخصة سياقة ; تجديدإجازة السفينة ورسم الجنسية عند الإقتضاء إثر تغيير نوع تجهيزها ; تجديد رخصة السياقة

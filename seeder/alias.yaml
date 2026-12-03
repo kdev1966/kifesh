@@ -95,14 +95,18 @@ dalil:86745ba1-e207-4747-8697-bd4a483720cf:
   darija: [البرمي, ضاعلي البرمي, البرمي ضاع, نظير البرمي, رخصة السياقة]
   fr: [permis de conduire, duplicata permis de conduire, perte permis de conduire, permis perdu]
 
-# Carte grise (شهادة تسجيل عربة) et son duplicata.
-dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3:
-  darija: [الكارت قريز, لاكارت قريز, كارت قريز, البطاقة الرمادية]
+# Carte grise : immatriculation d'un véhicule neuf et duplicata (Transport, ATTT). « carte grise » seule va aux deux
+# (la liste départage). Pas « شهادة تسجيل عربة » (a28d2f90) : c'est la démarche de la douane pour un véhicule importé.
+# Le changement de propriétaire n'a pas de fiche dans la base. « ڨ » (g tunisien) n'est pas ramené à « ق » par la
+# normalisation : les deux graphies sont écrites.
+dalil:839c2661-416d-4dc8-9d4d-c6fb580024a7:
+  darija: [الكارت قريز, لاكارت قريز, كارت قريز, الكارت ڨريز, كارت ڨريز, البطاقة الرمادية, نسجل كرهبة جديدة]
   arabizi: [carte grise, la carte grise]
-  fr: [carte grise, certificat d'immatriculation, immatriculation voiture]
+  fr: [carte grise, immatriculation voiture neuve, immatriculer une voiture]
 dalil:8b3249f6-674d-416a-a502-19b85eb9c277:
-  darija: [ضاعتلي الكارت قريز, نظير الكارت قريز, الكارت قريز ضاعت]
-  fr: [duplicata carte grise, perte carte grise, carte grise perdue]
+  darija: [الكارت قريز, لاكارت قريز, كارت قريز, الكارت ڨريز, كارت ڨريز, البطاقة الرمادية, ضاعتلي الكارت قريز, ضاعتلي الكارت ڨريز, نظير الكارت قريز, الكارت قريز ضاعت]
+  arabizi: [carte grise, la carte grise]
+  fr: [carte grise, duplicata carte grise, perte carte grise, carte grise perdue]
 
 # Société : enregistrement au registre national des entreprises (SARL, SUARL…). « نحل » (ouvrir) est un mot-outil
 # de la recherche : seul, il désignait les ruches (« النحل »).

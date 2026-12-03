@@ -104,7 +104,7 @@ class RechercheTest {
         ouvre("ليجاليزاسيون", "interieur:07-1")
         ouvre("نجدد البرمي", "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc")
         ouvre("ضاعلي البرمي", "dalil:86745ba1-e207-4747-8697-bd4a483720cf")
-        ouvre("الكارت قريز", "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3")
+        ouvre("ضاعتلي الكارت قريز", "dalil:8b3249f6-674d-416a-a502-19b85eb9c277")
         ouvre("باش نحل شركة", "dalil:04a4ed45-de4e-4453-bbf7-c9c3d0834a1a")
         ouvre("نعمل عرس", "interieur:07-3")
     }
@@ -116,6 +116,15 @@ class RechercheTest {
         assertTrue(detail(r), !r.evident)
         assertTrue(detail(r), r.candidats.take(2).map { it.id }.toSet() == setOf(
             "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc", "dalil:86745ba1-e207-4747-8697-bd4a483720cf"))
+    }
+
+    /** « carte grise » seule : immatriculation (Transport) et duplicata en tête, sans ouvrir ; jamais la douane. */
+    @Test
+    fun `carte grise seule`() {
+        val r = premier("carte grise")
+        assertTrue(detail(r), !r.evident)
+        assertTrue(detail(r), r.candidats.take(2).map { it.id }.toSet() == setOf(
+            "dalil:839c2661-416d-4dc8-9d4d-c6fb580024a7", "dalil:8b3249f6-674d-416a-a502-19b85eb9c277"))
     }
 
     /** « est-ce obligatoire ? » ne compte pas : la question parle de la démarche, en arabe comme en français. */

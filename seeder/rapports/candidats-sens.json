@@ -1,5 +1,5 @@
 {
-    "seed_date": "2026-12-03T17:43:33+00:00",
+    "seed_date": "2026-12-03T18:03:02+00:00",
     "questions": [
         {
             "numero": 1,
@@ -532,13 +532,13 @@
                 "interieur:02-6"
             ],
             "candidats": [
-                "interieur:02-2",
                 "interieur:02-6",
+                "interieur:02-2",
                 "dalil:e54cd664-3369-4aaf-aef3-4fbcc7ab50ae",
                 "dalil:44eaa504-c71d-4287-a92d-90d5ae10d578",
                 "interieur:02-4"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -689,13 +689,13 @@
                 "interieur:03-1"
             ],
             "candidats": [
+                "interieur:03-1",
                 "dalil:334b57c9-b329-4371-a0c5-69185555b39e",
                 "dalil:ecf0d664-4559-46bc-971e-a728efde8446",
                 "dalil:190f7de9-bb3a-4eaa-a35b-bf5eafe83e26",
-                "dalil:7187e267-dd6e-4096-a9cd-166884daa62f",
-                "dalil:820d3cc7-f528-4659-a6ed-2627dfabfb38"
+                "dalil:7187e267-dd6e-4096-a9cd-166884daa62f"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -770,8 +770,8 @@
                 "interieur:05-1",
                 "interieur:08-1",
                 "interieur:08-3",
-                "interieur:01-1",
-                "interieur:08-5"
+                "interieur:08-5",
+                "interieur:01-1"
             ],
             "evident": true,
             "lieu_a_preciser": false,
@@ -1153,7 +1153,7 @@
                 "interieur:08-4",
                 "interieur:05-1",
                 "dalil:10d88e15-c56f-4116-bb42-7e2a3d893a15",
-                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3",
+                "interieur:08-1",
                 "dalil:1ed1025a-61b7-4b05-b92e-8bbb657f4e16"
             ],
             "evident": true,
@@ -1383,11 +1383,11 @@
                 "dalil:97aebf2f-b831-45c7-9d12-ace5bc666883"
             ],
             "candidats": [
-                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3",
-                "dalil:0baefea5-c774-4685-90a8-8cca484cb6c8",
                 "dalil:6273201d-cdb0-4245-86c7-83c60edbc64a",
+                "dalil:0baefea5-c774-4685-90a8-8cca484cb6c8",
+                "dalil:941cfe16-bb6c-4edf-8330-d9ce2be8c18d",
                 "dalil:97aebf2f-b831-45c7-9d12-ace5bc666883",
-                "dalil:941cfe16-bb6c-4edf-8330-d9ce2be8c18d"
+                "dalil:c6f6ea6f-7d32-4fa5-a7fa-131b977e2d07"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -1464,8 +1464,8 @@
                 "interieur:01-1",
                 "interieur:01-3",
                 "interieur:05-1",
-                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3",
-                "dalil:01a99591-3de0-45be-a49e-b65e27ab2980"
+                "dalil:01a99591-3de0-45be-a49e-b65e27ab2980",
+                "interieur:08-1"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -1536,8 +1536,8 @@
                 "dalil:86745ba1-e207-4747-8697-bd4a483720cf"
             ],
             "candidats": [
-                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
                 "dalil:86745ba1-e207-4747-8697-bd4a483720cf",
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
                 "interieur:08-6",
                 "interieur:02-5",
                 "dalil:570d45a1-496a-4c79-80c5-09f908a34dd5"
@@ -1579,9 +1579,9 @@
             "candidats": [
                 "dalil:8b3249f6-674d-416a-a502-19b85eb9c277",
                 "dalil:a6815032-582d-4187-9c65-bdf46f149258",
-                "interieur:01-4",
+                "dalil:839c2661-416d-4dc8-9d4d-c6fb580024a7",
                 "dalil:c3829600-5d85-4fd5-aa2b-0a00cebcd36c",
-                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3"
+                "interieur:01-4"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -1597,8 +1597,8 @@
             ],
             "candidats": [
                 "dalil:8b3249f6-674d-416a-a502-19b85eb9c277",
+                "dalil:839c2661-416d-4dc8-9d4d-c6fb580024a7",
                 "dalil:f15e5d4a-46fb-49de-a15e-0c303cedbeca",
-                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3",
                 "dalil:1a636565-41a7-4166-9bb1-8ee483ebbd0a",
                 "interieur:02-5"
             ],
@@ -2044,13 +2044,13 @@
                 "dalil:04a4ed45-de4e-4453-bbf7-c9c3d0834a1a"
             ],
             "candidats": [
+                "dalil:04a4ed45-de4e-4453-bbf7-c9c3d0834a1a",
                 "dalil:b962c799-9738-4316-b3bb-6807bec8c7bf",
                 "dalil:1f01648a-d832-472e-b909-397498cacc8b",
                 "dalil:fa42090e-f7ef-4c21-86d3-402ab64e8971",
-                "dalil:c0c8d65a-03ae-4366-9cb9-06bf008be320",
-                "dalil:b11bce38-53d1-4eaf-a1bc-f966b75edca7"
+                "dalil:c0c8d65a-03ae-4366-9cb9-06bf008be320"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -2102,8 +2102,8 @@
             ],
             "candidats": [
                 "dalil:d1f80123-cb44-4bbe-9b83-f94502827c2b",
-                "dalil:ffff904e-b325-4c88-8565-7e9922411327",
                 "dalil:f0323062-4fad-4cea-bf4a-8cc482c7f2fb",
+                "dalil:ffff904e-b325-4c88-8565-7e9922411327",
                 "dalil:66a7fe78-9b60-444f-b71a-84714e1a60f2",
                 "interieur:01-1"
             ],
@@ -2139,7 +2139,7 @@
                 "dalil:10b98ab5-d426-4ca5-beff-32fb0e00ea02"
             ],
             "candidats": [
-                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3",
+                "dalil:839c2661-416d-4dc8-9d4d-c6fb580024a7",
                 "dalil:e520c27d-f369-49a4-990b-ab6927e1bbbf",
                 "dalil:6bbe6b79-50e4-489b-a03b-acb13fb85a27",
                 "dalil:4424fac7-cd3e-4ae6-b39c-3c920b12e21e",

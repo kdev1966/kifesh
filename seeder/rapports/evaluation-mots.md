@@ -1,6 +1,6 @@
 # Évaluation de la recherche : mots seuls
 
-Base du 2026-12-03T17:43:33+00:00, 120 questions (3 hors sujet). **Jeu non relu par un locuteur tunisien : score provisoire.**
+Base du 2026-12-03T18:03:02+00:00, 120 questions (3 hors sujet). **Jeu non relu par un locuteur tunisien : score provisoire.**
 Produit par `EvaluationTest` (app, recherche FTS + alias). Le lieu de chaque question est celui déjà choisi dans l'app ; le cas n'est jamais fourni.
 
 | Langue | Questions | 1re place | 3 premières | Aucune réponse | Ouverture juste | Ouverture fausse | Clarification |
@@ -65,7 +65,7 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
   - obtenu : Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents à l’étranger ; Changement d’un passeport ordinaire pour les Tunisiens résidents à l’étranger ; Obtention d’un duplicata du passeport (pour cause de perte, de vol ou de détérioration) pour les Tunisiens résidents à l’étranger
 - q70 [fr, etranger] « certificat de mariage au consulat »
   - attendu : شهادة في الزواج
-  - obtenu : شهادة تسجيل عربة ; رخصة رفع وقتي للمبيدات والمطهرات المستعملة في ميدان الصحة العامة ; إسناد اعفاء جبائي للهياكل العمومية بعنوان إقتناء تجهيزات رياضية وتجهيزات تنشيط تربوي وإجتماعي مصنعة محليا
+  - obtenu : رخصة رفع وقتي للمبيدات والمطهرات المستعملة في ميدان الصحة العامة ; إسناد اعفاء جبائي للهياكل العمومية بعنوان إقتناء تجهيزات رياضية وتجهيزات تنشيط تربوي وإجتماعي مصنعة محليا ; رخصة نقل و أو استيراد و أو تصدير مواد مشعة
 - q71 [darija, etranger] « مات بابا في فرنسا نحب مضمون وفاة »
   - attendu : استخراج مضمون وفاة ; مضمون وفاة
   - obtenu : جراية الباقين بعد وفاة مضمون اجتماعي ; استخراج مضمون وفاة ; مضمون وفاة
@@ -77,7 +77,7 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
   - obtenu : شهادة في تسوية الوضعية لمزدوجي الجنسية ; شهادة في الجنسية ; شهادة نشر في تقديم مطلب للحصول على الجنسية بالتجنس أو التخلي عنها
 - q74 [fr, tunisie] « certificat de nationalité tunisienne »
   - attendu : شهادة في الجنسية
-  - obtenu : Attestation de résidence ; شهادة تسجيل عربة ; Obtention de la carte d’identité nationale pour la première fois
+  - obtenu : Attestation de résidence ; Obtention de la carte d’identité nationale pour la première fois ; Certificat relatif à la nature d’un immeuble
 - q83 [darija, tunisie] « نحب نخرج للتقاعد شنية الأوراق »
   - attendu : ملف جراية تقاعد ; جراية الشيخوخة
   - obtenu : Obtention de la carte d’identité nationale pour la première fois ; Obtention d’un passeport pour la première fois ou son renouvellement pour les Tunisiens résidents sur le territoire Tunisien ; Extrait de naissance
@@ -95,7 +95,7 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
   - obtenu : تأجيل من أداء الخدمة الوطنية لكفالة أم أرملة أومطلقة ; جراية الشيخوخة ; ملف جراية تقاعد
 - q90 [darija, tunisie] « نحب نسجل ولدي في معهد خاص »
   - attendu : ترسيم التلاميذ بالمدارس الإعدادية و المعاهد الخاصة
-  - obtenu : تسجيل شركة ذات مسؤولية محدودة / شركة الشخص الواحد ذات المسؤولية المحدودة/ شركة مفاوضة/ شركة مقارضة بسيطة/شركة مقارضة بالاسهم/ شركة مدنية ; التّـــأهيل الوظيفيّ لدى المراكز الإستشفائية الخاصة ولدى المركز الإستشفائي العمومي بجبل الوسط ( AP4 ) ; المنح الجامعية للمتفوقين من طلبة المعهد التحضيري للدراسات العلمية والتقنية الموفدين للدراسة بالخارج
+  - obtenu : تسجيل شركة ذات مسؤولية محدودة / شركة الشخص الواحد ذات المسؤولية المحدودة/ شركة مفاوضة/ شركة مقارضة بسيطة/شركة مقارضة بالاسهم/ شركة مدنية ; تسجيل العربات الجديدة ; التّـــأهيل الوظيفيّ لدى المراكز الإستشفائية الخاصة ولدى المركز الإستشفائي العمومي بجبل الوسط ( AP4 )
 - q91 [darija, tunisie] « المنحة الجامعية كيفاش نجددها »
   - attendu : تجديد المنحة الجامعية
   - obtenu : المنحة الجامعية المسندة في إطار الشهادات المزدوجة في الهندسة ; تجديد المنحة الجامعية ; المنح الجامعية للمتفوقين من طلبة المعهد التحضيري للدراسات العلمية والتقنية الموفدين للدراسة بالخارج
@@ -137,7 +137,7 @@ Bonne fiche pas en 1re place, ou fiche ouverte à tort.
   - obtenu : منح ترخيص لإعادة تصدير سيارة منتفعة بالإمتيازات الجبائية الممنوحة بعنوان العودة النهائية ; تحديد تاريخ العودة النهائية ; منح امتياز جبائي عند إعادة التوريد لبضاعة تم تصديرها أو إعادة تصديرها بصفة نهائية مع الاستظهار بشهادة في إبراء الذمة مسلمة من المركز أو المكتب المختص في مراقبة الأداءات
 - q109 [fr, tunisie] « exonération voiture pour personne handicapée »
   - attendu : منح قرار إعفاء على سيارة لفائدة شخص من ذوي الإحتياجات الخصوصية
-  - obtenu : شهادة تسجيل عربة
+  - obtenu : تسجيل العربات الجديدة
 - q111 [fr, tunisie] « permis de pêche maritime »
   - attendu : رخصة صيد بحري
   - obtenu : الحصول على نظير من رخصة سياقة ; تجديد رخصة السياقة ; Octroi d'un permis de transport public de personnes par voitures de Taxi (personnes physiques)
