@@ -2,8 +2,13 @@
   "com.kdev66.kifesh": {
     "nom": "Kifesh",
     "resume": "Les démarches administratives tunisiennes, hors ligne",
-    "description": "Posez votre question en darija, en arabe ou en français, au clavier ou à la voix : Kifesh trouve la fiche de la démarche (pièces à fournir, étapes, frais, lieu) parmi les fiches de Dalil et du ministère de l'Intérieur, livrées avec l'app et lisibles sans Internet. Le texte officiel est affiché tel quel, avec sa source et sa date. Application non gouvernementale. Sans compte ni publicité. Politique de confidentialité : https://github.com/kdev1966/kifesh/blob/main/publication/confidentialite.md",
+    "description": "Posez votre question en darija, en arabe ou en français, au clavier ou à la voix : Kifesh trouve la fiche de la démarche (pièces à fournir, étapes, délai, frais, lieu) parmi les fiches de Dalil et du ministère de l'Intérieur, livrées avec l'app et lisibles sans Internet. Cochez les pièces déjà prêtes : vos dossiers en cours restent sur le téléphone. Le texte officiel est affiché tel quel, avec sa source et sa date. Interface en arabe ou en français. Application non gouvernementale, sans compte ni publicité. Politique de confidentialité : https://github.com/kdev1966/kifesh/blob/main/publication/confidentialite.md",
     "icone": "kifesh.png",
-    "captures": ["captures/1-recherche.png", "captures/2-fiche.png"]
+    "captures": [
+      "captures/1-accueil.png",
+      "captures/2-resultats.png",
+      "captures/3-fiche.png",
+      "captures/4-pieces.png"
+    ]
   }
 }
