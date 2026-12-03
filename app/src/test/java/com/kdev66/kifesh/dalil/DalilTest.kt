@@ -146,6 +146,24 @@ class DalilTest {
     }
 
     @Test
+    fun `la fusion réindexe le cache avec la normalisation de l'app`() {
+        val ancienne = copie("ancienne.db")
+        val enCache = trouvees.first().copy(uuid = "00000000-test-gaf", titreAr = "رخصة تربية النحل في ڨبلي")
+        CacheFiches(ancienne).enregistrer(enCache, maintenant = 1_000)
+        // Index écrit par une version antérieure, qui gardait le ڨ.
+        ancienne.executer("UPDATE procedures_fts SET text_norm = ? WHERE procedure_id = ?", listOf("رخصه تربيه النحل في ڨبلي", enCache.id))
+
+        val nouvelle = copie("nouvelle.db")
+        nouvelle.executer("ATTACH DATABASE ? AS ${FusionCache.ANCIENNE}", listOf(File(dossier, "ancienne.db").path))
+        assertEquals(1, FusionCache.fusionner(nouvelle))
+        nouvelle.executer("DETACH DATABASE ${FusionCache.ANCIENNE}")
+
+        val texte = nouvelle.lignes("SELECT text_norm FROM procedures_fts WHERE procedure_id = ?", listOf(enCache.id)) { it.texte(0)!! }.single()
+        assertTrue(texte, texte.contains("قبلي") && !texte.contains("ڨ"))
+        assertEquals(enCache.id, Recherche(nouvelle).chercher("النحل في ڨبلي").candidats.first().id)
+    }
+
+    @Test
     fun `texte envoyé à Dalil`() {
         assertEquals("نطلع شهاده احتياج العماده", Recherche.requeteDalil("نحب نطلع شهادة احتياج من العمادة"))
         assertNull("Dalil ne cherche qu'en arabe", Recherche.requeteDalil("passeport volé"))

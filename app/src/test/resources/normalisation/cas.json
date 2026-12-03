@@ -71,13 +71,13 @@
  },
  {
   "entree": "ڨلب ڥيلا پاكو چاي گاز",
-  "arabe": "ڨلب ڥيلا پاكو چاي گاز",
+  "arabe": "قلب ڥيلا پاكو چاي گاز",
   "francais": "ڨلب ڥيلا پاكو چاي گاز",
   "vers_arabe": "ڨلب ڥيلا پاكو چاي گاز",
   "variantes": [
-   "ڨلب ڥيلا پاكو چاي گاز"
+   "قلب ڥيلا پاكو چاي گاز"
   ],
-  "fts": "ڨلب ڥيلا پاكو چاي گاز"
+  "fts": "قلب ڥيلا پاكو چاي گاز"
  },
  {
   "entree": "برشاااا",
@@ -268,7 +268,7 @@
   "vers_arabe": "بوللتين ن° ع : دمند ان ليڨن",
   "variantes": [
    "bulletin n° 3 : demande en ligne",
-   "بوللتين ن° ع : دمند ان ليڨن"
+   "بوللتين ن° ع : دمند ان ليقن"
   ],
   "fts": "bulletin n 3 demande en ligne"
  },
@@ -279,7 +279,7 @@
   "vers_arabe": "كرت ڨريس ات برميس",
   "variantes": [
    "carte grise et permis",
-   "كرت ڨريس ات برميس"
+   "كرت قريس ات برميس"
   ],
   "fts": "carte grise et permis"
  },
@@ -332,7 +332,7 @@
   "vers_arabe": "à ل'éترنڨر",
   "variantes": [
    "a l'etranger",
-   "à ل'éترنڨر"
+   "à ل'éترنقر"
   ],
   "fts": "a l etranger"
  },
@@ -605,7 +605,7 @@
   "vers_arabe": "شنڨمنت د'ادرس كين",
   "variantes": [
    "changement d'adresse cin",
-   "شنڨمنت د'ادرس كين"
+   "شنقمنت د'ادرس كين"
   ],
   "fts": "changement d adresse cin"
  },
@@ -912,7 +912,7 @@
   "vers_arabe": "شنڨمنت بسبرت",
   "variantes": [
    "changement passeport",
-   "شنڨمنت بسبرت"
+   "شنقمنت بسبرت"
   ],
   "fts": "changement passeport"
  },
@@ -1262,7 +1262,7 @@
   "vers_arabe": "تيتر د سéجور éترنڨر",
   "variantes": [
    "titre de sejour etranger",
-   "تيتر د سéجور éترنڨر"
+   "تيتر د سéجور éترنقر"
   ],
   "fts": "titre de sejour etranger"
  },
@@ -1344,7 +1344,7 @@
   "vers_arabe": "لéڨليستيون",
   "variantes": [
    "legalisation",
-   "لéڨليستيون"
+   "لéقليستيون"
   ],
   "fts": "legalisation"
  },
@@ -1355,7 +1355,7 @@
   "vers_arabe": "لéڨليستيون د سيڨنتور",
   "variantes": [
    "legalisation de signature",
-   "لéڨليستيون د سيڨنتور"
+   "لéقليستيون د سيقنتور"
   ],
   "fts": "legalisation de signature"
  },
@@ -1366,7 +1366,7 @@
   "vers_arabe": "لéڨليسر ون سيڨنتور",
   "variantes": [
    "legaliser une signature",
-   "لéڨليسر ون سيڨنتور"
+   "لéقليسر ون سيقنتور"
   ],
   "fts": "legaliser une signature"
  },
@@ -1500,7 +1500,7 @@
   "vers_arabe": "اوتريستيون د مرياڨ فêت",
   "variantes": [
    "autorisation de mariage fete",
-   "اوتريستيون د مرياڨ فêت"
+   "اوتريستيون د مرياق فêت"
   ],
   "fts": "autorisation de mariage fete"
  },
@@ -1511,7 +1511,7 @@
   "vers_arabe": "فêت د مرياڨ",
   "variantes": [
    "fete de mariage",
-   "فêت د مرياڨ"
+   "فêت د مرياق"
   ],
   "fts": "fete de mariage"
  },
@@ -1627,7 +1627,7 @@
   "vers_arabe": "اكسترايت د نايسنك ان ليڨن",
   "variantes": [
    "extrait de naissance en ligne",
-   "اكسترايت د نايسنك ان ليڨن"
+   "اكسترايت د نايسنك ان ليقن"
   ],
   "fts": "extrait de naissance en ligne"
  },
@@ -1862,26 +1862,6 @@
   "fts": "كارت قريز"
  },
  {
-  "entree": "الكارت ڨريز",
-  "arabe": "الكارت ڨريز",
-  "francais": "الكارت ڨريز",
-  "vers_arabe": "الكارت ڨريز",
-  "variantes": [
-   "الكارت ڨريز"
-  ],
-  "fts": "الكارت ڨريز"
- },
- {
-  "entree": "كارت ڨريز",
-  "arabe": "كارت ڨريز",
-  "francais": "كارت ڨريز",
-  "vers_arabe": "كارت ڨريز",
-  "variantes": [
-   "كارت ڨريز"
-  ],
-  "fts": "كارت ڨريز"
- },
- {
   "entree": "البطاقة الرمادية",
   "arabe": "البطاقه الرماديه",
   "francais": "البطاقة الرمادية",
@@ -1908,7 +1888,7 @@
   "vers_arabe": "كرت ڨريس",
   "variantes": [
    "carte grise",
-   "كرت ڨريس"
+   "كرت قريس"
   ],
   "fts": "carte grise"
  },
@@ -1919,7 +1899,7 @@
   "vers_arabe": "لا كرت ڨريس",
   "variantes": [
    "la carte grise",
-   "لا كرت ڨريس"
+   "لا كرت قريس"
   ],
   "fts": "la carte grise"
  },
@@ -1956,16 +1936,6 @@
   "fts": "ضاعتلي الكارت قريز"
  },
  {
-  "entree": "ضاعتلي الكارت ڨريز",
-  "arabe": "ضاعتلي الكارت ڨريز",
-  "francais": "ضاعتلي الكارت ڨريز",
-  "vers_arabe": "ضاعتلي الكارت ڨريز",
-  "variantes": [
-   "ضاعتلي الكارت ڨريز"
-  ],
-  "fts": "ضاعتلي الكارت ڨريز"
- },
- {
   "entree": "نظير الكارت قريز",
   "arabe": "نظير الكارت قريز",
   "francais": "نظير الكارت قريز",
@@ -1992,7 +1962,7 @@
   "vers_arabe": "دوبليكتا كرت ڨريس",
   "variantes": [
    "duplicata carte grise",
-   "دوبليكتا كرت ڨريس"
+   "دوبليكتا كرت قريس"
   ],
   "fts": "duplicata carte grise"
  },
@@ -2003,7 +1973,7 @@
   "vers_arabe": "برت كرت ڨريس",
   "variantes": [
    "perte carte grise",
-   "برت كرت ڨريس"
+   "برت كرت قريس"
   ],
   "fts": "perte carte grise"
  },
@@ -2014,7 +1984,7 @@
   "vers_arabe": "كرت ڨريس بردو",
   "variantes": [
    "carte grise perdue",
-   "كرت ڨريس بردو"
+   "كرت قريس بردو"
   ],
   "fts": "carte grise perdue"
  },
@@ -2131,7 +2101,7 @@
   "vers_arabe": "رڨيستر د كممرك",
   "variantes": [
    "registre de commerce",
-   "رڨيستر د كممرك"
+   "رقيستر د كممرك"
   ],
   "fts": "registre de commerce"
  },
@@ -2153,7 +2123,7 @@
   "vers_arabe": "رڨيستر نتيونل دس انتربريسس",
   "variantes": [
    "registre national des entreprises",
-   "رڨيستر نتيونل دس انتربريسس"
+   "رقيستر نتيونل دس انتربريسس"
   ],
   "fts": "registre national des entreprises"
  },

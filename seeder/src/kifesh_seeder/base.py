@@ -11,7 +11,7 @@ from kifesh_seeder.modele import Fiche
 from kifesh_seeder.normalisation import texte_fts
 
 DB_VERSION = 1
-NORMALISATION_VERSION = 1  # à incrémenter si texte_fts ou la normalisation change (l'app réindexe alors)
+NORMALISATION_VERSION = 2  # à incrémenter si texte_fts ou la normalisation change ; 2 : ڨ → ق
 
 SCHEMA = """
 CREATE TABLE procedures (

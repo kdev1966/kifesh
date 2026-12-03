@@ -78,7 +78,7 @@ class CacheFiches(private val base: Base) {
             base.executer("DELETE FROM procedures_fts WHERE procedure_id = ?", listOf(fiche.id))
             base.executer(
                 "INSERT INTO procedures_fts (procedure_id, text_norm) VALUES (?, ?)",
-                listOf(fiche.id, Normalisation.texteFts((listOf(fiche.titreAr) + alias + fiche.sections.documents).joinToString(" "))),
+                listOf(fiche.id, texteIndexe(fiche.titreAr, null, alias, fiche.sections.documents)),
             )
             if (vecteur != null && modele != null) enregistrerVecteur(fiche.id, vecteur, modele)
         }
@@ -148,6 +148,20 @@ class CacheFiches(private val base: Base) {
     }
 
     companion object {
+        /**
+         * Texte plein texte d'une fiche, comme `texte_indexe` du seeder : titres, alias et pièces à fournir, normalisés
+         * avec la normalisation de l'app.
+         */
+        fun texteIndexe(
+            titreAr: String,
+            titreFr: String?,
+            alias: List<String>,
+            documentsAr: List<String>,
+            documentsFr: List<String> = emptyList(),
+        ): String = Normalisation.texteFts(
+            (listOf(titreAr, titreFr.orEmpty()) + alias + documentsAr + documentsFr).filter { it.isNotEmpty() }.joinToString(" "),
+        )
+
         const val EN_ATTENTE = "en_attente"
         const val FAITE = "faite"
         private const val MINISTERE_ETRANGER_FR = "Ministère des Affaires étrangères"

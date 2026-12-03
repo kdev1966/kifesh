@@ -39,5 +39,7 @@ class NormalisationTest {
 
     @Test fun fts() = verifier("fts", Normalisation::texteFts)
 
-    @Test fun `le dialecte est conservé`() = assertEquals("برشا ڨلب", Normalisation.normaliserArabe("برشا ڨلب"))
+    @Test fun `le dialecte est conservé`() = assertEquals("برشا ڥيلا", Normalisation.normaliserArabe("برشا ڥيلا"))
+
+    @Test fun `le g tunisien est ramené à qaf`() = assertEquals("الكارت قريز", Normalisation.normaliserArabe("الكارت ڨريز"))
 }

@@ -1,4 +1,4 @@
-from kifesh_seeder.normalisation import normaliser_arabe, normaliser_francais, variantes_question
+from kifesh_seeder.normalisation import normaliser_arabe, normaliser_francais, texte_fts, variantes_question
 
 
 def test_arabe_unifie_les_variantes():
@@ -12,7 +12,7 @@ def test_arabe_retire_diacritiques_et_tatwil():
 
 def test_arabe_garde_le_dialecte():
     assert normaliser_arabe("قداش") == "قداش"
-    assert "ڨ" in normaliser_arabe("ڨلب")
+    assert "ڥ" in normaliser_arabe("ڥيلا")  # seul ڨ est unifié (avec ق)
 
 
 def test_francais_sans_accents():
@@ -49,3 +49,8 @@ def test_texte_fts_retire_la_ponctuation_et_normalise_chaque_ecriture():
     assert texte_fts("بطاقة التعريف، جواز السفر؟ Carte d'IDENTITÉ (CIN)") == (
         "بطاقه التعريف جواز السفر carte d identite cin"
     )
+
+
+def test_arabe_ramene_le_g_tunisien_a_qaf():
+    assert normaliser_arabe("الكارت ڨريز") == normaliser_arabe("الكارت قريز") == "الكارت قريز"
+    assert texte_fts("ڨلب") == "قلب"

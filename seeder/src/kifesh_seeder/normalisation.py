@@ -12,9 +12,13 @@ import unicodedata
 from darija import Level, normalize, script_ratio, to_arabic
 
 
+# Lettres propres à Kifesh, unifiées après darija-core : le « g » tunisien ڨ s'écrit aussi ق (« ڨريز » ou « قريز »).
+_UNIFICATIONS_KIFESH = str.maketrans({"ڨ": "ق"})
+
+
 def normaliser_arabe(texte: str) -> str:
-    """Arabe et darija : niveau STANDARD de darija-core (sans toucher au lexique dialectal)."""
-    return normalize(texte, Level.STANDARD).strip()
+    """Arabe et darija : niveau STANDARD de darija-core (sans toucher au lexique dialectal), puis ڨ → ق."""
+    return normalize(texte, Level.STANDARD).translate(_UNIFICATIONS_KIFESH).strip()
 
 
 def normaliser_francais(texte: str) -> str:

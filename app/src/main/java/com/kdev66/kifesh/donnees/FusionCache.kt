@@ -3,7 +3,8 @@ package com.kdev66.kifesh.donnees
 /**
  * Mise à jour de la base livrée (PRD § 7.2) : la nouvelle base remplace les fiches livrées ; les fiches en cache de
  * l'ancienne (`is_preseeded = 0`) sont gardées si elles manquent à la nouvelle ou si leur copie est plus récente,
- * avec leur texte plein texte, et leur vecteur s'il vient du même modèle et de la même dimension. Les fiches
+ * avec leur vecteur s'il vient du même modèle et de la même dimension. Leur texte plein texte est recalculé avec la
+ * normalisation de l'app, celle de la nouvelle base (l'ancien a pu suivre une normalisation antérieure). Les fiches
  * consultées et les questions en attente suivent.
  */
 object FusionCache {
@@ -31,10 +32,7 @@ object FusionCache {
             base.executer("DELETE FROM main.procedures WHERE id IN (SELECT id FROM temp.gardees)")
             base.executer("INSERT INTO main.procedures SELECT * FROM $ANCIENNE.procedures WHERE id IN (SELECT id FROM temp.gardees)")
             base.executer("DELETE FROM main.procedures_fts WHERE procedure_id IN (SELECT id FROM temp.gardees)")
-            base.executer(
-                "INSERT INTO main.procedures_fts (procedure_id, text_norm) SELECT procedure_id, text_norm " +
-                    "FROM $ANCIENNE.procedures_fts WHERE procedure_id IN (SELECT id FROM temp.gardees)",
-            )
+            reindexer(base)
             base.executer("DELETE FROM main.embeddings WHERE procedure_id IN (SELECT id FROM temp.gardees)")
             base.executer(
                 "INSERT INTO main.embeddings SELECT e.* FROM $ANCIENNE.embeddings e " +
@@ -54,6 +52,23 @@ object FusionCache {
             }
             base.executer("DROP TABLE temp.gardees")
             n
+        }
+    }
+
+    /** Texte plein texte des fiches gardées, recalculé avec la normalisation de l'app et les alias de la nouvelle base. */
+    private fun reindexer(base: Base) {
+        class Gardee(val id: String, val titreAr: String, val titreFr: String?, val sectionsAr: String, val sectionsFr: String?)
+        val gardees = base.lignes(
+            "SELECT id, title_ar, title_fr, sections_ar, sections_fr FROM main.procedures WHERE id IN (SELECT id FROM temp.gardees)",
+        ) { Gardee(it.texte(0)!!, it.texte(1)!!, it.texte(2), it.texte(3)!!, it.texte(4)) }
+        gardees.forEach { f ->
+            val alias = base.lignes("SELECT alias_text FROM main.procedure_aliases WHERE procedure_id = ?", listOf(f.id)) { it.texte(0)!! }
+            val texte = CacheFiches.texteIndexe(
+                f.titreAr, f.titreFr, alias,
+                Sections.depuisJson(f.sectionsAr).documents,
+                f.sectionsFr?.let { Sections.depuisJson(it).documents }.orEmpty(),
+            )
+            base.executer("INSERT INTO main.procedures_fts (procedure_id, text_norm) VALUES (?, ?)", listOf(f.id, texte))
         }
     }
 }
