@@ -30,7 +30,8 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
 
     var ecoute by mutableStateOf(false)
         private set
-    var langue by mutableStateOf(LangueDictee.ARABE)
+    /** Dernière langue choisie, gardée ; la première fois, celle du téléphone (français ou, sinon, arabe). */
+    var langue by mutableStateOf(langueGardee(context))
         private set
 
     /** Dernière erreur, à afficher ; `null` s'il n'y en a pas. */
@@ -41,11 +42,18 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
 
     private var reconnaisseur: SpeechRecognizer? = null
     private var essai = 0 // indice dans langue.codes
+    private var pret = false // le service a ouvert le micro : il a donc accepté la langue
 
     fun demarrer(choisie: LangueDictee = langue) {
         if (!disponible) return
         arreter()
-        langue = choisie
+        if (choisie != langue) {
+            // Le service de Google peut garder la langue de la session annulée : un reconnaisseur neuf.
+            reconnaisseur?.destroy()
+            reconnaisseur = null
+            langue = choisie
+            context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).edit().putString(CLE_LANGUE, choisie.name).apply()
+        }
         essai = 0
         erreur = null
         lancer()
@@ -64,7 +72,8 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
         ecoute = true
-        Log.i(TAG, "dictée en $code")
+        pret = false
+        Log.w(TAG, "dictée en $code")
         r.startListening(intention)
     }
 
@@ -103,10 +112,11 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
         }
 
         override fun onError(code: Int) {
-            Log.i(TAG, "dictée en ${langue.codes[essai]} : erreur $code")
-            // `ar-TN` refusé par le service (Android 12+ le dit ; avant, « client » ou « serveur ») : essayer `ar`.
+            Log.w(TAG, "dictée en ${langue.codes[essai]} : erreur $code")
+            // `ar-TN` refusé par le service (Android 12+ le dit ; avant, « client » ou « serveur » avant même d'ouvrir
+            // le micro) : essayer `ar`. Après l'ouverture du micro, « client » vient de « J'ai fini » sans parole.
             val langueRefusee = code == ERREUR_LANGUE_NON_GEREE || code == ERREUR_LANGUE_INDISPONIBLE ||
-                (essai == 0 && (code == SpeechRecognizer.ERROR_CLIENT || code == SpeechRecognizer.ERROR_SERVER))
+                (!pret && essai == 0 && (code == SpeechRecognizer.ERROR_CLIENT || code == SpeechRecognizer.ERROR_SERVER))
             if (langueRefusee && essai + 1 < langue.codes.size) {
                 essai++
                 lancer()
@@ -116,7 +126,9 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
             erreur = code
         }
 
-        override fun onReadyForSpeech(params: Bundle?) = Unit
+        override fun onReadyForSpeech(params: Bundle?) {
+            pret = true
+        }
         override fun onBeginningOfSpeech() = Unit
         override fun onRmsChanged(rmsdB: Float) = Unit
         override fun onBufferReceived(buffer: ByteArray?) = Unit
@@ -128,7 +140,15 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
         b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.trim()?.takeIf { it.isNotEmpty() }
 
     companion object {
-        private const val TAG = "KifeshDictee"
+        private const val TAG = "KifeshDictee" // en avertissement : MIUI masque les journaux d'information des apps
+        private const val PREFERENCES = "dictee"
+        private const val CLE_LANGUE = "langue"
+
+        private fun langueGardee(context: Context): LangueDictee {
+            val gardee = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).getString(CLE_LANGUE, null)
+            return LangueDictee.entries.firstOrNull { it.name == gardee }
+                ?: if (context.resources.configuration.locales[0].language == "fr") LangueDictee.FRANCAIS else LangueDictee.ARABE
+        }
         // SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED et ERROR_LANGUAGE_UNAVAILABLE (API 31), valeurs fixes.
         private const val ERREUR_LANGUE_NON_GEREE = 12
         private const val ERREUR_LANGUE_INDISPONIBLE = 13

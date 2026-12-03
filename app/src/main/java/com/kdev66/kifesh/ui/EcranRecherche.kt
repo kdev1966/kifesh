@@ -25,6 +25,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -378,7 +379,16 @@ private fun CarteDictee(dictee: Dictee) {
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(LangueDictee.ARABE to R.string.voix_arabe, LangueDictee.FRANCAIS to R.string.voix_francais).forEach { (l, texte) ->
-                    FilterChip(selected = dictee.langue == l, onClick = { dictee.demarrer(l) }, label = { Text(stringResource(texte)) })
+                    // Couleur principale pour la langue choisie : celle par défaut se confond avec le fond de la carte.
+                    FilterChip(
+                        selected = dictee.langue == l,
+                        onClick = { dictee.demarrer(l) },
+                        label = { Text(stringResource(texte)) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primary,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
+                    )
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
