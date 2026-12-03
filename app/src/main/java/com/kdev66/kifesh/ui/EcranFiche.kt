@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -36,6 +38,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -46,6 +49,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+import android.app.Activity
+import android.content.ContextWrapper
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -87,8 +94,11 @@ fun EcranFiche(
     val note = if (francais) fiche.noteFr ?: fiche.noteAr else fiche.noteAr ?: fiche.noteFr
     val direction = if (francais) LayoutDirection.Ltr else LayoutDirection.Rtl
     val ouvrirLien = ouvreurDeLien()
+    IconesClairesDansLaBarreDEtat()
 
     Column(Modifier.fillMaxSize().background(Couleurs.fond)) {
+        // Bande sarcelle fixe sous la barre d'état : les icônes blanches restent lisibles quand l'en-tête défile.
+        Spacer(Modifier.fillMaxWidth().background(Couleurs.sarcelle).windowInsetsTopHeight(WindowInsets.statusBars))
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item {
                 EnTeteFiche(titre, ministere, libelles.audience(fiche.audience), direction, retour) {
@@ -158,7 +168,6 @@ private fun EnTeteFiche(
         Modifier
             .fillMaxWidth()
             .background(Couleurs.sarcelle, RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
-            .statusBarsPadding()
             .padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 22.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -358,5 +367,24 @@ fun ouvreurDeLien(): (String) -> Unit {
             // Aucun navigateur : rien à faire, l'adresse reste affichée.
         } catch (_: IllegalArgumentException) {
         }
+    }
+}
+
+/**
+ * Icônes blanches dans la barre d'état tant que la fiche (en-tête sarcelle) est affichée ; les icônes sombres
+ * reviennent en la quittant. La vue garde l'activité comme contexte (LocalContext est remplacé pour la langue).
+ */
+@Composable
+private fun IconesClairesDansLaBarreDEtat() {
+    val vue = LocalView.current
+    if (vue.isInEditMode) return
+    DisposableEffect(vue) {
+        var c = vue.context
+        while (c is ContextWrapper && c !is Activity) c = c.baseContext
+        val fenetre = (c as? Activity)?.window
+        val controleur = fenetre?.let { WindowCompat.getInsetsController(it, vue) }
+        val avant = controleur?.isAppearanceLightStatusBars
+        controleur?.isAppearanceLightStatusBars = false
+        onDispose { if (avant != null) controleur.isAppearanceLightStatusBars = avant }
     }
 }
