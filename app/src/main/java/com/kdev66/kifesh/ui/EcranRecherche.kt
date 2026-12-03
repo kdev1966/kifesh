@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -79,6 +80,20 @@ fun EcranRecherche(
         clavier?.hide()
         chercher()
     }
+    // La dictée écrit dans le champ ; la personne relit, corrige, puis cherche (PRD § 5.2, entrée).
+    val dictee = rememberDictee { texte, _ -> changerQuestion(texte) }
+    val contexte = LocalContext.current
+    val permissionMicro = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { accordee ->
+        if (accordee) dictee.demarrer() else dictee.signalerMicroRefuse()
+    }
+    val dicter = {
+        clavier?.hide()
+        if (contexte.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            dictee.demarrer()
+        } else {
+            permissionMicro.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
     // Un seul défilement pour tout l'écran : titre, champ, questions de clarification et résultats.
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -97,12 +112,20 @@ fun EcranRecherche(
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { lancer() }),
                 trailingIcon = {
-                    IconButton(onClick = lancer, enabled = question.isNotBlank()) {
-                        Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.recherche_bouton))
+                    Row {
+                        if (dictee.disponible) {
+                            IconButton(onClick = dicter, enabled = !chargement && erreur == null && !dictee.ecoute) {
+                                Icon(painterResource(R.drawable.ic_micro), contentDescription = stringResource(R.string.voix_bouton))
+                            }
+                        }
+                        IconButton(onClick = lancer, enabled = question.isNotBlank()) {
+                            Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.recherche_bouton))
+                        }
                     }
                 },
             )
         }
+        if (dictee.ecoute || dictee.erreur != null) item { CarteDictee(dictee) }
         if (modele.carteVisible) item { CarteModele(modele) }
         when {
             chargement -> item {
@@ -326,6 +349,51 @@ private fun androidx.compose.foundation.lazy.LazyListScope.partieDalil(
                 val apercu = Apercu(trouvee.id, "dalil", trouvee.titreAr, null, trouvee.ministereAr.ifEmpty { null }, audience)
                 CarteResultat(apercu, telephoneEnFrancais) { ouvrir(trouvee) }
             }
+        }
+    }
+}
+
+/** Pendant la dictée : langue, fin ou annulation, et d'où passe la voix ; après un échec, pourquoi. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CarteDictee(dictee: Dictee) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val code = dictee.erreur
+            if (dictee.ecoute) {
+                Text(stringResource(R.string.voix_ecoute), style = MaterialTheme.typography.bodyMedium)
+                LinearProgressIndicator(Modifier.fillMaxWidth())
+            } else if (code != null) {
+                Text(
+                    when (code) {
+                        android.speech.SpeechRecognizer.ERROR_NO_MATCH, android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT ->
+                            stringResource(R.string.voix_rien)
+                        android.speech.SpeechRecognizer.ERROR_NETWORK, android.speech.SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
+                            stringResource(R.string.voix_reseau)
+                        android.speech.SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> stringResource(R.string.voix_micro_refuse)
+                        else -> stringResource(R.string.voix_erreur, code)
+                    },
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(LangueDictee.ARABE to R.string.voix_arabe, LangueDictee.FRANCAIS to R.string.voix_francais).forEach { (l, texte) ->
+                    FilterChip(selected = dictee.langue == l, onClick = { dictee.demarrer(l) }, label = { Text(stringResource(texte)) })
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (dictee.ecoute) {
+                    Button(onClick = dictee::finir) { Text(stringResource(R.string.voix_arreter)) }
+                    TextButton(onClick = dictee::arreter) { Text(stringResource(R.string.voix_annuler)) }
+                } else {
+                    TextButton(onClick = dictee::effacerErreur) { Text(stringResource(R.string.voix_annuler)) }
+                }
+            }
+            Text(
+                stringResource(R.string.voix_vie_privee),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

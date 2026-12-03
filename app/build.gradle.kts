@@ -16,8 +16,8 @@ android {
         applicationId = "com.kdev66.kifesh"
         minSdk = 26          // exigence du kdev Store (Android 8+)
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.0.4"   // étape 5 : cache Dalil (Wi-Fi, données mobiles, hors ligne)
+        versionCode = 5
+        versionName = "0.0.5"   // étape 6 : dictée (ar-TN, fr-FR)
 
         ndk { abiFilters += "arm64-v8a" }
 
