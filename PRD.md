@@ -94,7 +94,7 @@ Mac (build)
 | IA sur l'appareil | **llama.cpp en JNI**, repris d'AuraNote / RokyNote (pas MediaPipe) |
 | Modèle de sens | **EmbeddingGemma 2, Q8_0 GGUF** (≈ 310 Mo) |
 | Modèle d'arbitrage | **Gemma 3 1B it QAT Q4_0 GGUF** (≈ 720 Mo), **facultatif** |
-| Base | SQLite livrée dans les assets, copiée au premier lancement ; plein texte **FTS4** (Room), sur un texte déjà normalisé par l'app |
+| Base | SQLite livrée dans les assets, copiée au premier lancement ; plein texte **FTS4**, lu avec `SQLiteDatabase` d'Android (pas Room, dont la validation de schéma gère mal une base FTS livrée toute faite), sur un texte déjà normalisé par l'app |
 | Réseau | OkHttp ; WorkManager pour les tâches de fond (contrainte `UNMETERED`) |
 | Voix | `SpeechRecognizer` Android (`ar-TN`, `ar`, `fr-FR`), transcription modifiable avant envoi |
 | Seeder | Python 3.12 ; `llama-cpp-python` avec **le même fichier GGUF** que le téléphone, pour des vecteurs identiques ; **darija-core** ([darija-lab](https://github.com/kdev1966/darija-lab), Apache-2.0) pour la normalisation et l'arabizi |

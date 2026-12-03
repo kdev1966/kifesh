@@ -8,38 +8,47 @@ interieur:01-1:
   arabizi: [la carte, karta, carte d'identite, cin]
   fr: [carte d'identité, carte d'identité nationale, CIN, première carte d'identité]
   ar: [بطاقة التعريف الوطنية]
+# 01-2 ne concerne que le remplacement de l'ancienne carte « قومية ». La carte nationale n'expire pas : « renouveler »
+# veut dire changer une donnée (01-3) ou remplacer une carte perdue ou abîmée (01-4), d'où ces alias sur les deux.
 interieur:01-2:
-  darija: [نجدد بطاقة التعريف, تجديد لاكارط]
-  arabizi: [njadded la carte, renouvellement la carte]
-  fr: [renouvellement carte d'identité, renouveler CIN]
+  darija: [بطاقة التعريف القومية, لاكارط القديمة, نبدل لاكارط القديمة]
+  fr: [ancienne carte d'identité, carte d'identité ancien modèle]
+  ar: [بطاقة التعريف القومية]
 interieur:01-3:
-  darija: [نبدل العنوان في بطاقة التعريف, نبدل الخدمة في لاكارط]
-  fr: [changement d'adresse CIN, modification carte d'identité]
+  darija: [نبدل العنوان في بطاقة التعريف, نبدل الخدمة في لاكارط, نجدد بطاقة التعريف, تجديد لاكارط]
+  arabizi: [njadded la carte, renouvellement la carte]
+  fr: [changement d'adresse CIN, modification carte d'identité, renouvellement carte d'identité, renouveler CIN]
 interieur:01-4:
-  darija: [ضاعتلي بطاقة التعريف, سرقولي لاكارط, لاكارط ضايعة]
-  arabizi: [dha3etli la carte, sar9ouli la carte]
-  fr: [perte carte d'identité, vol carte d'identité, CIN perdue]
+  darija: [ضاعتلي بطاقة التعريف, سرقولي لاكارط, لاكارط ضايعة, لاكارط تقطعت, لاكارط تلفت, نجدد بطاقة التعريف, تجديد لاكارط]
+  arabizi: [dha3etli la carte, sar9ouli la carte, njadded la carte, renouvellement la carte]
+  fr: [perte carte d'identité, vol carte d'identité, CIN perdue, carte d'identité abîmée, renouvellement carte d'identité, renouveler CIN]
 
-# Passeport
-interieur:02-1:
+# Passeport. Chaque fiche « en Tunisie » a sa jumelle « à l'étranger » (02-2, 02-4, 02-6) avec les mêmes alias :
+# les gens nomment la démarche de la même façon, et c'est le lieu choisi dans l'app qui départage.
+interieur:02-1: &passeport
   darija: [باسبور, الباسبور, نخرج باسبور, نجدد الباسبور]
   arabizi: [passpor, basbor, passport]
   fr: [passeport, renouvellement passeport, premier passeport]
   ar: [جواز السفر, جواز سفر]
-interieur:02-3:
+interieur:02-2: *passeport
+interieur:02-3: &changer_passeport
   darija: [نبدل الباسبور]
   fr: [modification passeport, changement passeport]
-interieur:02-5:
+interieur:02-4: *changer_passeport
+interieur:02-5: &passeport_perdu
   darija: [ضاعلي الباسبور, سرقولي الباسبور]
   arabizi: [dha3li el passpor]
   fr: [perte passeport, vol passeport, duplicata passeport]
+interieur:02-6: *passeport_perdu
 
-# Bulletin n° 3
-interieur:03-1:
+# Bulletin n° 3 : 03-1 en Tunisie, 03-2 et 03-3 pour les Tunisiens de l'étranger, mêmes alias.
+interieur:03-1: &b3
   darija: [البطاقة عدد 3, بولتان 3, بطاقة عدد ثلاثة, السوابق العدلية]
   arabizi: [b3, bulletin 3, bultan 3]
   fr: [bulletin n° 3, bulletin numéro 3, casier judiciaire, extrait de casier judiciaire]
   ar: [بطاقة السوابق العدلية]
+interieur:03-2: *b3
+interieur:03-3: *b3
 
 # Sécurité
 interieur:05-1:
@@ -64,3 +73,11 @@ interieur:07-1:
 interieur:07-2:
   darija: [نسخة مطابقة للأصل, نطابق نسخة]
   fr: [copie conforme, certifier conforme]
+
+# Extrait de naissance en Tunisie (fiche manuelle). Pas de « مضمون ولادة » seul : Dalil a deux fiches consulaires
+# du même nom pour l'étranger ; sans lieu choisi, l'app demande « en Tunisie / à l'étranger » avant d'ouvrir.
+manuel:extrait-de-naissance:
+  darija: [مضمون ولادة من البلدية, نخرج مضمون ولادة من البلدية, مضمون ولادة بالانترنات, مضمون ولادة عن بعد, اي بوابة]
+  arabizi: [madhmoun, madhmoun wled, mathmoun, e-bawaba]
+  fr: [extrait de naissance, extrait de naissance en ligne, acte de naissance, e-bawaba]
+  ar: [مضمون ولادة إلكتروني, مضمون الولادة الممضى إلكترونيا]

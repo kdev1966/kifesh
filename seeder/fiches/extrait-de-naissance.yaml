@@ -34,6 +34,8 @@ service_en_ligne: https://e-bawaba.tn/auth/login
 sources:
   - { url: "https://services.gov.tn/technologies-de-linformation-et-de-la-communication/", titre: "Portail national des services administratifs : « Extrait de naissance obtenu en ligne » (Ministère de l'Intérieur)", consulte_le: 2026-12-02 }
   - { url: "https://pm.gov.tn/en/node/2091", titre: "Présidence du Gouvernement : avis du 28 mars 2024 (extraits de naissance e-Bawaba acceptés)", consulte_le: 2026-12-02 }
+relu_par: kdev1966
+relu_le: 2026-12-02
 # A VERIFIER (non confirmé par une source officielle lue en entier) :
 # - Gratuité de l'extrait en ligne : un communiqué relayé par https://www.commune-kelibia.gov.tn/fr/news/51 l'affirmerait (page en erreur 500 le 2026-12-02) ; la page services.gov.tn ne donne aucun montant.
 # - Frais au guichet de la commune : le jeu de données du ministère de l'Intérieur (opendata.interieur.gov.tn, « bureaux de l'administration rapide ») affiche 0,150 DT, mais il date d'environ 13 ans.

@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -14,8 +16,8 @@ android {
         applicationId = "com.kdev66.kifesh"
         minSdk = 26          // exigence du kdev Store (Android 8+)
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.0.1"   // étape 0 : squelette
+        versionCode = 2
+        versionName = "0.0.2"   // étape 2 : base livrée, recherche par les mots, écran de fiche
 
         ndk { abiFilters += "arm64-v8a" }
 
@@ -58,7 +60,15 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
 
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true   // BuildConfig.DEBUG : journal de mise au point de la recherche (PRD § 10)
+    }
+
+    testOptions {
+        // Les tests de recherche lisent la vraie base produite par le seeder.
+        unitTests.all { it.systemProperty("kifesh.db", rootProject.file("seeder/out/kifesh.db").absolutePath) }
+    }
 
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
@@ -73,7 +83,46 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.9.2")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.6")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    // Lecture du JSON des sections, sans plugin de compilation (parseToJsonElement).
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
     testImplementation("junit:junit:4.13.2")
+    // SQLite (avec FTS4) sur la JVM, pour rejouer la recherche sur la vraie kifesh.db.
+    testImplementation("org.xerial:sqlite-jdbc:3.46.1.3")
+}
+
+/**
+ * Copie `seeder/out/kifesh.db` dans les assets, avec son empreinte SHA-256 (l'app recopie la base quand elle change).
+ * La base n'est pas versionnée : lancer d'abord le seeder (`kifesh-seeder`, voir seeder/).
+ */
+abstract class CopierBaseKifesh : DefaultTask() {
+    @get:InputFile
+    abstract val base: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val sortie: DirectoryProperty
+
+    @TaskAction
+    fun copier() {
+        val source = base.get().asFile
+        val dossier = sortie.get().asFile
+        dossier.deleteRecursively()
+        dossier.mkdirs()
+        source.copyTo(File(dossier, "kifesh.db"))
+        val empreinte = MessageDigest.getInstance("SHA-256").digest(source.readBytes())
+            .joinToString("") { "%02x".format(it) }
+        File(dossier, "kifesh.db.sha256").writeText(empreinte + "\n")
+    }
+}
+
+val copierBaseKifesh = tasks.register<CopierBaseKifesh>("copierBaseKifesh") {
+    base.set(rootProject.layout.projectDirectory.file("seeder/out/kifesh.db"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(copierBaseKifesh, CopierBaseKifesh::sortie)
+    }
 }

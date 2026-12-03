@@ -2,32 +2,47 @@ package com.kdev66.kifesh
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kdev66.kifesh.ui.EcranFiche
+import com.kdev66.kifesh.ui.EcranRecherche
 
-/** Étape 0 : écran d'accueil seulement. La recherche arrive à l'étape 2 (PRD § 12). */
+/** Étape 2 : recherche par les mots et écran de fiche, hors ligne (PRD § 12). */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    Column(
-                        modifier = Modifier.padding(24.dp),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text("كيفاش ؟", style = MaterialTheme.typography.displayMedium)
-                        Text("Kifesh", style = MaterialTheme.typography.titleMedium)
+                    val vm: KifeshViewModel = viewModel()
+                    val enFrancais = LocalConfiguration.current.locales[0].language == "fr"
+                    val fiche = vm.fiche
+                    if (fiche != null) {
+                        BackHandler(onBack = vm::fermerFiche)
+                        EcranFiche(fiche, enFrancais, retour = vm::fermerFiche)
+                    } else {
+                        EcranRecherche(
+                            chargement = vm.chargement,
+                            erreur = vm.erreur,
+                            question = vm.question,
+                            resultats = vm.resultats,
+                            lieu = vm.lieu,
+                            lieuAPreciser = vm.lieuAPreciser,
+                            cas = vm.cas,
+                            casProposes = vm.casProposes,
+                            telephoneEnFrancais = enFrancais,
+                            changerQuestion = { vm.question = it },
+                            choisirLieu = vm::choisirLieu,
+                            choisirCas = vm::choisirCas,
+                            chercher = vm::chercher,
+                            ouvrir = vm::ouvrir,
+                        )
                     }
                 }
             }
