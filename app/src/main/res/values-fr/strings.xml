@@ -82,7 +82,7 @@
     <string name="donnees_suivies">Fiches Dalil suivies (ouvertes) : %1$d · venues de dalil.gov.tn : %2$d</string>
     <string name="donnees_derniere">Dernière vérification sur dalil.gov.tn : %1$s</string>
     <string name="donnees_jamais">Pas encore de vérification sur dalil.gov.tn</string>
-    <string name="donnees_verifier">Vérifier maintenant sur dalil.gov.tn</string>
+    <string name="donnees_verifier">Mise à jour</string>
     <string name="verif_en_cours">Vérification sur dalil.gov.tn…</string>
     <string name="verif_hors_ligne">Pas de connexion Internet.</string>
     <string name="verif_aucune">Aucune fiche de Dalil ouverte pour l\'instant : celles que vous ouvrez seront suivies.</string>

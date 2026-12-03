@@ -86,7 +86,7 @@
     <string name="donnees_suivies">بطاقات Dalil اللي حليتها: %1$d، و%2$d بطاقة جات من dalil.gov.tn</string>
     <string name="donnees_derniere">آخر تثبّت: %1$s</string>
     <string name="donnees_jamais">ما تثبّتناش في dalil.gov.tn مازال</string>
-    <string name="donnees_verifier">تثبّت توّا في dalil.gov.tn</string>
+    <string name="donnees_verifier">تحديث</string>
     <string name="verif_en_cours">نتثبّت في dalil.gov.tn…</string>
     <string name="verif_hors_ligne">ما فماش إنترنت.</string>
     <string name="verif_aucune">ما حليت حتى بطاقة من Dalil مازال: اللي تحلّهم يتتبّعو.</string>
