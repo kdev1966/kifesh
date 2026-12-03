@@ -172,6 +172,19 @@ dépôt : la moindre différence entre seeder et app fait échouer les tests.
 Gemma n'est jamais obligatoire : il n'est chargé que si le téléphone a au moins 4 Go de RAM et que le modèle est
 présent. Il ne reste dans l'app que s'il améliore les résultats de l'évaluation (§ 8).
 
+**Mesure du 03/12/2026 (étape 7) : Gemma 3 1B n'est pas gardé.** `kifesh-arbitrage` (seeder) rejoue l'arbitrage sur
+les 90 questions ambiguës du jeu, avec le fichier de l'app (`ggml-org/gemma-3-1b-it-qat-GGUF`, Q4_0, sans compte
+Hugging Face), une consigne qui numérote les candidates et une grammaire fermée (numéro, `NONE`, `CASE`). Résultat
+(`seeder/rapports/evaluation-gemma.md`, jeu non relu) :
+- 1re place 62 → 62 % : 3 bonnes fiches remontées, 2 bonnes fiches déplacées ;
+- Gemma répond toujours un numéro, jamais `NONE` ni `CASE`, même pour une question hors sujet ;
+- s'il **ouvre** son choix comme prévu ci-dessus, l'ouverture fausse passe de 1 à 37 % ;
+- 2,2 s par question sur l'ordinateur, pour 720 Mo à télécharger.
+
+L'app garde donc la liste des candidates et les boutons de clarification. Le gain possible est borné : la bonne fiche
+n'est dans les 5 candidates sans être 1re que pour 20 des 90 questions ambiguës. À remesurer avec le même outil sur un
+modèle plus grand ou un jeu relu.
+
 ---
 
 ## 6. Réseau et cache
@@ -321,7 +334,7 @@ d'évaluation rédigées puis corrigées (§ 8) ; fiches manuelles :
 | 4 | Téléchargement des modèles + EmbeddingGemma (seeder et app) + fusion | score « mots + sens » mesuré |
 | 5 | Cache Dalil, Wi-Fi / données mobiles / hors ligne, WorkManager | les trois cas essayés sur téléphone |
 | 6 | Voix | dictée en `ar-TN` et `fr-FR` essayée |
-| 7 | Gemma 3 1B avec grammaire fermée | gardé seulement si le score progresse |
+| 7 | Gemma 3 1B avec grammaire fermée | gardé seulement si le score progresse — mesuré le 03/12/2026 : pas gardé (§ 5.2) |
 | 8 | Publication kdev Store : clé de signature, fiche du catalogue, politique de confidentialité | `kstore verifier` passe, app installée depuis le store |
 
 Tests unitaires dès l'étape 0 : normalisation, extraction de chaque source, fusion RRF, lecture de la sortie de

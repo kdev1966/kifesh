@@ -1,0 +1,2374 @@
+{
+    "seed_date": "2026-12-03T00:44:13+00:00",
+    "questions": [
+        {
+            "numero": 1,
+            "q": "كيفاش نخرج بطاقة التعريف لأول مرة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-1"
+            ],
+            "candidats": [
+                "interieur:01-1",
+                "dalil:ecf0d664-4559-46bc-971e-a728efde8446",
+                "dalil:62bc29a9-6277-452b-b43f-db559fc0c07c",
+                "dalil:04dc8c0f-8315-4a68-bdf5-bad4955b95b9",
+                "dalil:29b079b3-6f84-4d69-b7e4-b42d4a686d04"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 2,
+            "q": "ولدي عمرو 15 سنة نحب نطلعلو لاكارط",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-1"
+            ],
+            "candidats": [
+                "dalil:04dc8c0f-8315-4a68-bdf5-bad4955b95b9",
+                "interieur:01-1",
+                "dalil:2cb6f3ec-1730-46cd-91ee-7d1288893408",
+                "dalil:3e8e011c-90c6-4416-93b7-8cf332f442f4",
+                "dalil:62bc29a9-6277-452b-b43f-db559fc0c07c"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 3,
+            "q": "carte d'identité pour la première fois",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-1"
+            ],
+            "candidats": [
+                "interieur:01-1",
+                "interieur:01-3",
+                "interieur:01-2",
+                "interieur:01-4",
+                "interieur:05-5"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 4,
+            "q": "kifech nkharej la carte d'identite",
+            "langue": "arabizi",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-1"
+            ],
+            "candidats": [
+                "interieur:01-1",
+                "interieur:01-4",
+                "interieur:01-3",
+                "interieur:01-2",
+                "interieur:03-1"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 5,
+            "q": "الوثائق المطلوبة لاستخراج بطاقة التعريف الوطنية",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-1"
+            ],
+            "candidats": [
+                "interieur:01-1",
+                "interieur:01-3",
+                "interieur:01-2",
+                "dalil:7187e267-dd6e-4096-a9cd-166884daa62f",
+                "interieur:03-1"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 6,
+            "q": "بدلت العنوان نحب نبدل بطاقة التعريف",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-3"
+            ],
+            "candidats": [
+                "interieur:01-3",
+                "interieur:01-1",
+                "dalil:96bb8fa5-2518-437a-ab7d-2195576c8c0c",
+                "interieur:01-2",
+                "dalil:590afefb-478d-421e-8361-0d5cdb0c9c85"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 7,
+            "q": "changer l'adresse sur ma carte d'identité",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-3"
+            ],
+            "candidats": [
+                "interieur:01-3",
+                "interieur:01-1",
+                "dalil:d7087524-3090-4f79-bbc0-05ead81b8587",
+                "interieur:01-2",
+                "interieur:01-4"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 8,
+            "q": "تزوجت ونحب نبدل الحالة المدنية في لاكارط",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-3"
+            ],
+            "candidats": [
+                "interieur:01-3",
+                "dalil:bae953f2-2a71-49d5-9aef-cf5dbd1904bf",
+                "dalil:570d45a1-496a-4c79-80c5-09f908a34dd5",
+                "interieur:01-2",
+                "dalil:84293455-a506-46c8-ba4a-091e756246d7"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 9,
+            "q": "ضاعتلي لاكارط شنعمل",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-4"
+            ],
+            "candidats": [
+                "interieur:01-4",
+                "dalil:4248b283-f21c-4401-88df-44a03ec4b08f",
+                "interieur:01-1",
+                "dalil:190f7de9-bb3a-4eaa-a35b-bf5eafe83e26",
+                "interieur:01-2"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 10,
+            "q": "j'ai perdu ma carte d'identité",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-4"
+            ],
+            "candidats": [
+                "interieur:01-1",
+                "interieur:01-4",
+                "interieur:01-3",
+                "interieur:02-5",
+                "interieur:01-2"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 11,
+            "q": "sar9ouli la carte chnowa na3mel",
+            "langue": "arabizi",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-4"
+            ],
+            "candidats": [
+                "interieur:08-9",
+                "interieur:01-3",
+                "interieur:01-4",
+                "dalil:4248b283-f21c-4401-88df-44a03ec4b08f",
+                "interieur:01-1"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 12,
+            "q": "لاكارط متاعي تقطعت",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-4"
+            ],
+            "candidats": [
+                "interieur:01-4",
+                "dalil:17b17000-7e6a-4993-934d-22353e809c8c",
+                "interieur:01-1",
+                "dalil:84293455-a506-46c8-ba4a-091e756246d7",
+                "interieur:01-2"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 13,
+            "q": "انا ضاعت بطاقة التعريف متاعي البارح",
+            "langue": "voix",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-4"
+            ],
+            "candidats": [
+                "interieur:01-1",
+                "interieur:01-3",
+                "interieur:01-4",
+                "dalil:190f7de9-bb3a-4eaa-a35b-bf5eafe83e26",
+                "dalil:820d3cc7-f528-4659-a6ed-2627dfabfb38"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 14,
+            "q": "تعويض بطاقة التعريف الوطنية المفقودة",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-4"
+            ],
+            "candidats": [
+                "interieur:01-4",
+                "interieur:01-2",
+                "interieur:01-3",
+                "interieur:01-1",
+                "dalil:4248b283-f21c-4401-88df-44a03ec4b08f"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 15,
+            "q": "عندي بطاقة التعريف القديمة القومية",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-2"
+            ],
+            "candidats": [
+                "interieur:01-2",
+                "interieur:01-1",
+                "interieur:01-3",
+                "interieur:01-4",
+                "dalil:190f7de9-bb3a-4eaa-a35b-bf5eafe83e26"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 16,
+            "q": "كيفاش نخرج باسبور",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-1"
+            ],
+            "candidats": [
+                "interieur:02-1",
+                "dalil:1bef4b2a-01b3-4d70-8f86-e9e22c744331",
+                "interieur:01-1",
+                "dalil:23b44d10-4116-4584-8a6b-eecc5df1df6c",
+                "manuel:extrait-de-naissance"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 17,
+            "q": "قداش يلزم باش يخرج الباسبور",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-1"
+            ],
+            "candidats": [
+                "interieur:02-1",
+                "interieur:02-5",
+                "interieur:02-3",
+                "dalil:6b890309-854b-4273-894e-1804ed13260c",
+                "dalil:a2445d2d-4feb-49c5-9448-0af192775d4d"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 18,
+            "q": "renouveler mon passeport",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-1"
+            ],
+            "candidats": [
+                "interieur:02-1",
+                "interieur:02-3",
+                "interieur:02-5",
+                "interieur:01-2",
+                "interieur:01-3"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 19,
+            "q": "demande de passeport pour mon fils",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-1"
+            ],
+            "candidats": [
+                "interieur:02-1",
+                "interieur:02-5",
+                "interieur:02-3",
+                "dalil:5309816a-d0f9-4092-8d6f-c8d0e1de6d4c",
+                "interieur:05-6"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 20,
+            "q": "nheb na3mel passport",
+            "langue": "arabizi",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-1"
+            ],
+            "candidats": [
+                "interieur:02-1",
+                "dalil:d526750a-2d7d-4bbd-92ca-e6e7b39e1ee7",
+                "dalil:42078b39-ba58-4989-8ddf-e4adae7bbc7c",
+                "interieur:02-5",
+                "dalil:f36a289e-dbc8-406e-b048-791eda212cf5"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 21,
+            "q": "الوثائق المطلوبة للحصول على جواز السفر",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-1"
+            ],
+            "candidats": [
+                "interieur:02-1",
+                "interieur:02-5",
+                "interieur:02-3",
+                "dalil:d1f80123-cb44-4bbe-9b83-f94502827c2b",
+                "dalil:bd0945c0-f1c1-4597-b518-7751af85c526"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 22,
+            "q": "نسكن في فرنسا ونحب نجدد الباسبور",
+            "langue": "darija",
+            "lieu": "etranger",
+            "attendu": [
+                "interieur:02-2"
+            ],
+            "candidats": [
+                "interieur:02-2",
+                "interieur:02-4",
+                "interieur:02-6",
+                "dalil:7f7254bf-8c46-4816-b94e-5cf23b6abd87",
+                "dalil:469008b8-c8b8-4567-b686-2b2dbd9ec76e"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 23,
+            "q": "renouvellement passeport au consulat",
+            "langue": "fr",
+            "lieu": "etranger",
+            "attendu": [
+                "interieur:02-2"
+            ],
+            "candidats": [
+                "interieur:02-2",
+                "interieur:02-4",
+                "interieur:02-6",
+                "dalil:81512f32-6c38-4aae-b620-d9af1eddba15",
+                "dalil:f63f2b4d-4e48-425f-b59c-a490c029423c"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 24,
+            "q": "ضاع الباسبور متاعي",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-5"
+            ],
+            "candidats": [
+                "interieur:02-5",
+                "interieur:02-1",
+                "dalil:42078b39-ba58-4989-8ddf-e4adae7bbc7c",
+                "interieur:02-3",
+                "dalil:26927cd7-3400-4904-a555-2697af9141fa"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 25,
+            "q": "passeport volé",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-5"
+            ],
+            "candidats": [
+                "interieur:02-5",
+                "interieur:02-1",
+                "interieur:02-3",
+                "interieur:05-3",
+                "interieur:05-6"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 26,
+            "q": "سرقولي الباسبور في إيطاليا",
+            "langue": "darija",
+            "lieu": "etranger",
+            "attendu": [
+                "interieur:02-6"
+            ],
+            "candidats": [
+                "interieur:02-2",
+                "interieur:02-6",
+                "dalil:e54cd664-3369-4aaf-aef3-4fbcc7ab50ae",
+                "dalil:44eaa504-c71d-4287-a92d-90d5ae10d578",
+                "interieur:02-4"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 27,
+            "q": "الباسبور مقطع نحب نبدلو",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-5",
+                "interieur:02-3"
+            ],
+            "candidats": [
+                "interieur:02-1",
+                "dalil:a7b117e8-227e-42ba-8e13-cec6589d0042",
+                "interieur:02-3",
+                "dalil:d526750a-2d7d-4bbd-92ca-e6e7b39e1ee7",
+                "interieur:02-5"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 28,
+            "q": "نحب نمشي للحج",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-7"
+            ],
+            "candidats": [
+                "interieur:02-7",
+                "dalil:9da36eea-fbfd-4e12-9a1f-c956bad3e4cf",
+                "dalil:a92e99a8-f731-4880-8dff-6172333fcac9"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 29,
+            "q": "autorisation pour le hajj",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-7"
+            ],
+            "candidats": [
+                "interieur:07-3",
+                "interieur:08-7",
+                "interieur:08-6",
+                "interieur:02-7",
+                "dalil:9da36eea-fbfd-4e12-9a1f-c956bad3e4cf"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 30,
+            "q": "كيفاش نخرج البطاقة عدد 3",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:03-1"
+            ],
+            "candidats": [
+                "interieur:03-1",
+                "dalil:9c019951-2225-444b-8e4d-d1360f001831",
+                "dalil:882caf17-03dd-4bf0-99e7-8b8181c17ff7",
+                "dalil:f96fb196-8425-48c8-82cf-db35af33cc1a",
+                "dalil:c5ff8913-35a5-4229-8172-de0f21ec886d"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT"
+            ]
+        },
+        {
+            "numero": 31,
+            "q": "نحب نطلب بولتان 3 بالانترنات",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:03-1"
+            ],
+            "candidats": [
+                "interieur:03-1",
+                "dalil:9aec193f-5fb4-4590-98fe-dc6bc9018c0d",
+                "manuel:extrait-de-naissance",
+                "dalil:097510fc-b276-4579-8406-d9907eb35562",
+                "dalil:06a8c324-8cdd-400f-bc96-3c02849bd1bb"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 32,
+            "q": "extrait de casier judiciaire",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:03-1"
+            ],
+            "candidats": [
+                "interieur:03-1",
+                "dalil:21238ffc-c009-4149-8daa-8d24c2448afa",
+                "manuel:extrait-de-naissance",
+                "dalil:5678430a-5ec2-45fb-b1af-c874f27031c8",
+                "interieur:01-1"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 33,
+            "q": "b3 kifech",
+            "langue": "arabizi",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:03-1"
+            ],
+            "candidats": [
+                "interieur:03-1",
+                "dalil:a16a22ba-2372-4f5e-9fe1-ef9a37911f03",
+                "dalil:b710fcc0-01cd-46aa-a339-d783b17fdf7e",
+                "dalil:cf67013c-cec1-4a55-8134-dc2c22600cbd"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 34,
+            "q": "بطاقة السوابق العدلية",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:03-1"
+            ],
+            "candidats": [
+                "dalil:334b57c9-b329-4371-a0c5-69185555b39e",
+                "dalil:ecf0d664-4559-46bc-971e-a728efde8446",
+                "dalil:190f7de9-bb3a-4eaa-a35b-bf5eafe83e26",
+                "dalil:7187e267-dd6e-4096-a9cd-166884daa62f",
+                "dalil:820d3cc7-f528-4659-a6ed-2627dfabfb38"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 35,
+            "q": "نخدم في ألمانيا ونحب البطاقة عدد 3",
+            "langue": "darija",
+            "lieu": "etranger",
+            "attendu": [
+                "interieur:03-2",
+                "interieur:03-3"
+            ],
+            "candidats": [
+                "interieur:03-2",
+                "interieur:03-3",
+                "dalil:9c019951-2225-444b-8e4d-d1360f001831",
+                "dalil:42fbb946-5b76-45dd-9f09-cbaae66272a3",
+                "dalil:882caf17-03dd-4bf0-99e7-8b8181c17ff7"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 36,
+            "q": "bulletin n°3 pour un tunisien résidant à l'étranger",
+            "langue": "fr",
+            "lieu": "etranger",
+            "attendu": [
+                "interieur:03-2",
+                "interieur:03-3"
+            ],
+            "candidats": [
+                "interieur:03-2",
+                "interieur:03-3",
+                "dalil:42fbb946-5b76-45dd-9f09-cbaae66272a3",
+                "dalil:42078b39-ba58-4989-8ddf-e4adae7bbc7c",
+                "dalil:86b3e6d1-a886-4315-b8f6-89df7acdd1a4"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 37,
+            "q": "نحب شهادة سكنى",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:05-1"
+            ],
+            "candidats": [
+                "interieur:05-1",
+                "dalil:969bb7da-0e4d-46bb-9c5c-73789cc32e55",
+                "interieur:08-1",
+                "dalil:2ac83194-24ce-4bcb-b2b9-ab6097161367",
+                "dalil:568df473-90da-4fbc-84e9-d0e1669b67cb"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 38,
+            "q": "certificat de résidence",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:05-1"
+            ],
+            "candidats": [
+                "interieur:05-1",
+                "interieur:08-1",
+                "interieur:08-3",
+                "interieur:08-5",
+                "interieur:01-1"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 39,
+            "q": "نحب شهادة في ضياع وثيقة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:05-2"
+            ],
+            "candidats": [
+                "interieur:05-2",
+                "dalil:7e8c5848-5b6e-4be5-9497-4c59ef2d8ac0",
+                "dalil:2ac83194-24ce-4bcb-b2b9-ab6097161367",
+                "dalil:eaaffe38-ed1c-465b-8322-e82be8970b98",
+                "dalil:508cc0ba-c263-402e-b7a2-8ba0b9e625aa"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 40,
+            "q": "déclaration de perte d'un document",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:05-2"
+            ],
+            "candidats": [
+                "interieur:05-2",
+                "interieur:02-5",
+                "dalil:b89c3e11-2ece-4b20-8f75-7cc55ade3ecd",
+                "interieur:01-4",
+                "dalil:3f80333f-3014-4a0a-a844-722ab0413717"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 41,
+            "q": "سرقولي التليفون نحب شهادة سرقة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:05-3"
+            ],
+            "candidats": [
+                "interieur:05-3",
+                "dalil:8b3249f6-674d-416a-a502-19b85eb9c277",
+                "dalil:240b4787-a7ed-4070-9ed2-c66b58425bed",
+                "dalil:eaaffe38-ed1c-465b-8322-e82be8970b98",
+                "interieur:01-4"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 42,
+            "q": "attestation de vol pour l'assurance",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:05-3"
+            ],
+            "candidats": [
+                "interieur:05-3",
+                "interieur:01-4",
+                "dalil:9ad1d634-70f8-499d-9d77-7d215a303ab5",
+                "interieur:02-5",
+                "dalil:e38d868d-3bf3-492a-a392-bf88d232417a"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 43,
+            "q": "carte de séjour pour un étranger en Tunisie",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:05-6"
+            ],
+            "candidats": [
+                "interieur:05-6",
+                "interieur:01-1",
+                "interieur:03-1",
+                "interieur:02-5",
+                "interieur:02-1"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 44,
+            "q": "بطاقة إقامة لأجنبي",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:05-6"
+            ],
+            "candidats": [
+                "interieur:05-6",
+                "interieur:05-1",
+                "dalil:27833c57-b754-48b7-907c-234d494735a6",
+                "dalil:a99c0411-731a-42f5-860d-5ef0b26a762c",
+                "interieur:07-3"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 45,
+            "q": "نحب نعرف بالإمضاء على ورقة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:07-1"
+            ],
+            "candidats": [
+                "interieur:07-1",
+                "dalil:bc4f03c1-ef03-4cec-b95e-ba18e4b5053c",
+                "dalil:570d45a1-496a-4c79-80c5-09f908a34dd5",
+                "dalil:83eab3af-2e95-430e-bdab-afaaa7b6b8eb",
+                "dalil:a7b117e8-227e-42ba-8e13-cec6589d0042"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 46,
+            "q": "légalisation de signature à la municipalité",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:07-1"
+            ],
+            "candidats": [
+                "interieur:07-1",
+                "dalil:8309d027-b46f-453d-bec1-327db23a4a4c",
+                "interieur:02-1",
+                "dalil:f2e45edd-faa1-49a0-80b1-38fd268230d3",
+                "interieur:02-3"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 47,
+            "q": "ta3rif bel imdha",
+            "langue": "arabizi",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:07-1"
+            ],
+            "candidats": [
+                "interieur:07-1",
+                "interieur:01-1",
+                "interieur:01-2",
+                "interieur:01-3",
+                "interieur:01-4"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 48,
+            "q": "نحب نسخة مطابقة للأصل من الشهادة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:07-2"
+            ],
+            "candidats": [
+                "interieur:07-2",
+                "dalil:6ab65c09-d4f6-4899-a1a9-d787edfa576b",
+                "dalil:96d48b6e-0363-4394-a30d-f7174c836227",
+                "dalil:1e7d927f-a486-45a4-936f-c82a916caac7",
+                "dalil:39e782cb-2106-4934-b8d0-de7d6e575489"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 49,
+            "q": "copie conforme d'un diplôme",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:07-2"
+            ],
+            "candidats": [
+                "interieur:07-2",
+                "interieur:08-9",
+                "dalil:dd946c93-23a2-4d12-a156-dc13557e3b2a",
+                "interieur:01-1",
+                "dalil:1e7d927f-a486-45a4-936f-c82a916caac7"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 50,
+            "q": "باش نعمل عرس لازمني رخصة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:07-3"
+            ],
+            "candidats": [
+                "interieur:07-3",
+                "dalil:0ad9bb6c-b04c-4523-b2ac-06d0046dc0bf",
+                "dalil:8749fc73-74b6-49d0-b646-9024e4bcfb8d",
+                "dalil:a51f1340-b89b-4dc2-96c2-b828f0e36114",
+                "dalil:8df510a3-e323-4b20-bce2-57a77cb3327a"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 51,
+            "q": "autorisation pour une fête de mariage",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:07-3"
+            ],
+            "candidats": [
+                "interieur:07-3",
+                "interieur:08-6",
+                "interieur:08-7",
+                "interieur:01-3",
+                "interieur:05-6"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 52,
+            "q": "شهادة احتياج",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:08-3"
+            ],
+            "candidats": [
+                "interieur:08-3",
+                "dalil:2be46957-7f84-4ef3-af31-3a5b59b8ab08",
+                "dalil:172d7d6f-1336-4cbf-9ced-5d1be8ede031",
+                "dalil:21bfa915-a24e-4f1f-81b5-18eea3d12d72",
+                "dalil:418967fb-66fd-491d-b73b-c660f2cbc889"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 53,
+            "q": "نحب نطلع شهادة احتياج من العمادة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:08-3"
+            ],
+            "candidats": [
+                "dalil:2be46957-7f84-4ef3-af31-3a5b59b8ab08",
+                "dalil:172d7d6f-1336-4cbf-9ced-5d1be8ede031",
+                "dalil:4f71c8fd-c678-40af-8ee8-aff19df41ab8",
+                "dalil:418967fb-66fd-491d-b73b-c660f2cbc889",
+                "dalil:568df473-90da-4fbc-84e9-d0e1669b67cb"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 54,
+            "q": "نحب رخصة تاكسي",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:08-8"
+            ],
+            "candidats": [
+                "interieur:08-8",
+                "dalil:05a177e3-ce00-4d6e-95fd-40caed727999",
+                "dalil:0ad9bb6c-b04c-4523-b2ac-06d0046dc0bf",
+                "dalil:45228cab-0979-4a39-b7b3-dd0b8fe30c43",
+                "dalil:de153d3e-7923-478b-9cd2-da48777407f5"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 55,
+            "q": "licence de taxi",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:08-8"
+            ],
+            "candidats": [
+                "interieur:08-8",
+                "interieur:08-9",
+                "dalil:05a177e3-ce00-4d6e-95fd-40caed727999",
+                "dalil:def7b6de-6728-446b-9501-e0d9331624b6",
+                "dalil:c4cb17ca-4a44-4a56-9ec4-7628eab8fd85"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 56,
+            "q": "نحب رخصة باش نبيع الدخان",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:08-7"
+            ],
+            "candidats": [
+                "interieur:08-7",
+                "dalil:417b36a3-1f29-4e74-8d76-33c21bb2a6fc",
+                "dalil:0dc3608d-3ad5-4b87-96db-83838d2c5f2d",
+                "dalil:6e12163e-7cd6-44eb-aa56-6c400e38bb6e",
+                "dalil:156d68ba-3710-41ea-b5ae-bbdf68c509e8"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 57,
+            "q": "رخصة كاتب عمومي",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:08-6"
+            ],
+            "candidats": [
+                "interieur:08-6",
+                "interieur:08-8",
+                "dalil:0763da7f-3370-46df-b1ec-54bd5beae01a",
+                "dalil:346ddc27-1160-4428-a532-e6936ded7ef1",
+                "dalil:ec8f68b1-608e-4c75-94ca-1174e9dada42"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 58,
+            "q": "certificat d'activité agricole",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:08-4"
+            ],
+            "candidats": [
+                "interieur:08-4",
+                "interieur:05-1",
+                "dalil:10d88e15-c56f-4116-bb42-7e2a3d893a15",
+                "interieur:08-1",
+                "dalil:1ed1025a-61b7-4b05-b92e-8bbb657f4e16"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 59,
+            "q": "البطاقة المهنية متاع سواق اللواج",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:08-9"
+            ],
+            "candidats": [
+                "dalil:36deb126-f773-412c-9a6c-3776f3a935c0",
+                "dalil:2dd39418-acce-4c96-bb1c-a52681ec867f",
+                "dalil:9c019951-2225-444b-8e4d-d1360f001831",
+                "dalil:720ecf75-4028-4c9a-bc9d-ebfe1f38e4e7",
+                "dalil:4248b283-f21c-4401-88df-44a03ec4b08f"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 60,
+            "q": "شهادة في الحالة الاجتماعية",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:08-2"
+            ],
+            "candidats": [
+                "interieur:08-2",
+                "dalil:2375d9cd-144e-46dd-a7ad-defcb8dba72d",
+                "dalil:2a7705c1-c033-4f01-85df-618548db7af8",
+                "dalil:6e11c3c7-9238-44b1-9cb2-2a7dffb70314",
+                "dalil:1c0c330d-5ac3-42db-ab86-a43edf5f7ca1"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 61,
+            "q": "نحب مضمون ولادة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "manuel:extrait-de-naissance"
+            ],
+            "candidats": [
+                "manuel:extrait-de-naissance",
+                "dalil:b310585d-d6c3-4186-8f98-35e506288f2e",
+                "interieur:01-1",
+                "dalil:09a098dc-fe3a-4542-ac0d-013e2c7869fa",
+                "dalil:a2445d2d-4feb-49c5-9448-0af192775d4d"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 62,
+            "q": "كيفاش نخرج مضمون ولادة بالانترنات",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "manuel:extrait-de-naissance"
+            ],
+            "candidats": [
+                "manuel:extrait-de-naissance",
+                "interieur:01-1",
+                "dalil:b310585d-d6c3-4186-8f98-35e506288f2e",
+                "dalil:0d9b3167-97c6-4516-b794-1fddd225c7c9",
+                "dalil:026ea7b4-671b-4639-8939-c9b5a9fb0cb9"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 63,
+            "q": "extrait de naissance",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "manuel:extrait-de-naissance"
+            ],
+            "candidats": [
+                "manuel:extrait-de-naissance",
+                "interieur:03-1",
+                "interieur:01-1",
+                "dalil:026ea7b4-671b-4639-8939-c9b5a9fb0cb9",
+                "dalil:d5f09349-a769-4453-8937-dbb4394ddd18"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 64,
+            "q": "madhmoun wled",
+            "langue": "arabizi",
+            "lieu": "tunisie",
+            "attendu": [
+                "manuel:extrait-de-naissance"
+            ],
+            "candidats": [
+                "manuel:extrait-de-naissance",
+                "dalil:d5fa05da-d2b2-4c69-910d-6bba9d2c7c11",
+                "dalil:6807d2d3-1459-4fe7-a386-aa1a20a2850a",
+                "dalil:53e3fd35-a5ff-44ee-b780-8d7aed196400",
+                "dalil:7698a897-3ed1-4805-9cbf-71f8d5933113"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 65,
+            "q": "extrait de naissance en ligne e-bawaba",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "manuel:extrait-de-naissance"
+            ],
+            "candidats": [
+                "manuel:extrait-de-naissance",
+                "interieur:03-1",
+                "dalil:d5f09349-a769-4453-8937-dbb4394ddd18",
+                "interieur:01-1",
+                "dalil:1c0c330d-5ac3-42db-ab86-a43edf5f7ca1"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 66,
+            "q": "نسكن في كندا نحب مضمون ولادة",
+            "langue": "darija",
+            "lieu": "etranger",
+            "attendu": [
+                "dalil:91608055-68a6-4f6e-8247-47d06f5953ea",
+                "dalil:fb188bd8-1beb-4dc4-8335-4335e5137efc"
+            ],
+            "candidats": [
+                "dalil:91608055-68a6-4f6e-8247-47d06f5953ea",
+                "dalil:fb188bd8-1beb-4dc4-8335-4335e5137efc",
+                "dalil:1ae1cd99-7baf-4cdf-867f-297a93e91dd4",
+                "dalil:8749fc73-74b6-49d0-b646-9024e4bcfb8d",
+                "dalil:a2445d2d-4feb-49c5-9448-0af192775d4d"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 67,
+            "q": "تولد ولدي في فرنسا كيفاش نسجلو",
+            "langue": "darija",
+            "lieu": "etranger",
+            "attendu": [
+                "dalil:1ae1cd99-7baf-4cdf-867f-297a93e91dd4"
+            ],
+            "candidats": [
+                "dalil:5128b8cc-aa06-4342-a7f9-3344e46ac2b3",
+                "dalil:a68e526b-ac46-4642-b974-30bfd4d77e41",
+                "dalil:e3e3f9de-3921-454d-ba29-ac60706d1de2",
+                "dalil:fb188bd8-1beb-4dc4-8335-4335e5137efc",
+                "dalil:91608055-68a6-4f6e-8247-47d06f5953ea"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 68,
+            "q": "inscrire la naissance de mon enfant au consulat",
+            "langue": "fr",
+            "lieu": "etranger",
+            "attendu": [
+                "dalil:1ae1cd99-7baf-4cdf-867f-297a93e91dd4"
+            ],
+            "candidats": [
+                "interieur:03-2",
+                "interieur:02-2",
+                "dalil:fb188bd8-1beb-4dc4-8335-4335e5137efc",
+                "interieur:02-4",
+                "dalil:91608055-68a6-4f6e-8247-47d06f5953ea"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 69,
+            "q": "نحب نعقد عقد زواج في القنصلية",
+            "langue": "darija",
+            "lieu": "etranger",
+            "attendu": [
+                "dalil:882b4be4-8686-4aff-bd1a-f108452cf857"
+            ],
+            "candidats": [
+                "dalil:882b4be4-8686-4aff-bd1a-f108452cf857",
+                "dalil:675893fb-7d3a-4589-b390-a28fa5a729c3",
+                "dalil:0baefea5-c774-4685-90a8-8cca484cb6c8",
+                "dalil:97aebf2f-b831-45c7-9d12-ace5bc666883",
+                "dalil:a1405b9b-7aa3-49c0-9903-fb94471daca9"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 70,
+            "q": "certificat de mariage au consulat",
+            "langue": "fr",
+            "lieu": "etranger",
+            "attendu": [
+                "dalil:97aebf2f-b831-45c7-9d12-ace5bc666883"
+            ],
+            "candidats": [
+                "dalil:6273201d-cdb0-4245-86c7-83c60edbc64a",
+                "dalil:0baefea5-c774-4685-90a8-8cca484cb6c8",
+                "dalil:941cfe16-bb6c-4edf-8330-d9ce2be8c18d",
+                "dalil:97aebf2f-b831-45c7-9d12-ace5bc666883",
+                "dalil:c6f6ea6f-7d32-4fa5-a7fa-131b977e2d07"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 71,
+            "q": "مات بابا في فرنسا نحب مضمون وفاة",
+            "langue": "darija",
+            "lieu": "etranger",
+            "attendu": [
+                "dalil:3bc1dd42-be5a-49fe-85d9-8682041b6b99",
+                "dalil:c78f6324-1dae-4ec2-9f68-146745b027a4"
+            ],
+            "candidats": [
+                "dalil:3bc1dd42-be5a-49fe-85d9-8682041b6b99",
+                "dalil:c78f6324-1dae-4ec2-9f68-146745b027a4",
+                "dalil:8a6d05c4-3acd-42bb-bc5a-4cf407eabaa8",
+                "dalil:4c22159c-1e26-4051-b791-a159ec9dbef9",
+                "dalil:d5f09349-a769-4453-8937-dbb4394ddd18"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 72,
+            "q": "inscription consulaire",
+            "langue": "fr",
+            "lieu": "etranger",
+            "attendu": [
+                "dalil:12b4f38e-5ab3-49cf-9004-ea72b0a61db8",
+                "dalil:f63f2b4d-4e48-425f-b59c-a490c029423c"
+            ],
+            "candidats": [
+                "dalil:c541bf5a-b9b8-49a6-8af0-f9d21e53cff9",
+                "dalil:290eefea-2464-4ad9-a895-34bcd653fe60",
+                "dalil:e5e50c5d-4cb2-404e-ae2f-ecbb7afe6bc5",
+                "dalil:12b4f38e-5ab3-49cf-9004-ea72b0a61db8",
+                "dalil:42fbb946-5b76-45dd-9f09-cbaae66272a3"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 73,
+            "q": "نحب شهادة في الجنسية",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:a2445d2d-4feb-49c5-9448-0af192775d4d"
+            ],
+            "candidats": [
+                "dalil:a2445d2d-4feb-49c5-9448-0af192775d4d",
+                "dalil:fd0ea0b7-1461-4de0-8e1b-ecbc9e60919a",
+                "dalil:01a99591-3de0-45be-a49e-b65e27ab2980",
+                "interieur:05-1",
+                "interieur:01-1"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 74,
+            "q": "certificat de nationalité tunisienne",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:a2445d2d-4feb-49c5-9448-0af192775d4d"
+            ],
+            "candidats": [
+                "interieur:01-1",
+                "interieur:01-3",
+                "interieur:05-1",
+                "dalil:01a99591-3de0-45be-a49e-b65e27ab2980",
+                "interieur:08-1"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 75,
+            "q": "نحب نجدد البرمي",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc"
+            ],
+            "candidats": [
+                "interieur:01-3",
+                "interieur:01-4",
+                "interieur:02-1"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 76,
+            "q": "renouvellement du permis de conduire",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc"
+            ],
+            "candidats": [
+                "interieur:02-1",
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
+                "interieur:08-8",
+                "dalil:e520c27d-f369-49a4-990b-ab6927e1bbbf",
+                "interieur:01-3"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 77,
+            "q": "ضاعلي البرمي",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf"
+            ],
+            "candidats": [
+                "interieur:02-5",
+                "dalil:ea7cd215-9b5e-4a0e-9c32-30418bf4e3ca"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 78,
+            "q": "duplicata du permis de conduire",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf"
+            ],
+            "candidats": [
+                "interieur:02-5",
+                "interieur:08-6",
+                "interieur:08-8",
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
+                "interieur:08-9"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 79,
+            "q": "تجديد رخصة السياقة",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc"
+            ],
+            "candidats": [
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf",
+                "dalil:578b15d5-e83c-4e6e-a5ca-e0947fb5758f",
+                "dalil:e520c27d-f369-49a4-990b-ab6927e1bbbf",
+                "dalil:3afb33c6-00c9-40eb-bacf-34a770cbb439"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 80,
+            "q": "ضاعتلي الكارت ڨريز متاع الكرهبة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:8b3249f6-674d-416a-a502-19b85eb9c277"
+            ],
+            "candidats": [
+                "interieur:01-4",
+                "dalil:a6815032-582d-4187-9c65-bdf46f149258",
+                "dalil:c3829600-5d85-4fd5-aa2b-0a00cebcd36c",
+                "dalil:58d01be5-6d04-40df-9fb3-ab7b44a95222",
+                "dalil:6503b9aa-4aff-4d30-bb82-8eab59d190e6"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 81,
+            "q": "duplicata carte grise",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:8b3249f6-674d-416a-a502-19b85eb9c277"
+            ],
+            "candidats": [
+                "interieur:02-5",
+                "dalil:f15e5d4a-46fb-49de-a15e-0c303cedbeca",
+                "interieur:01-1",
+                "dalil:1a636565-41a7-4166-9bb1-8ee483ebbd0a",
+                "interieur:01-2"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 82,
+            "q": "permis renouvellement",
+            "langue": "arabizi",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc"
+            ],
+            "candidats": [
+                "interieur:08-8",
+                "interieur:02-1",
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
+                "interieur:01-3",
+                "interieur:08-6"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 83,
+            "q": "نحب نخرج للتقاعد شنية الأوراق",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:026ea7b4-671b-4639-8939-c9b5a9fb0cb9",
+                "dalil:006d0234-b69b-46f6-8a1b-20c19146f077"
+            ],
+            "candidats": [
+                "dalil:766b96d0-ff7d-4781-9f44-4d813dc0ca5e",
+                "dalil:7f7254bf-8c46-4816-b94e-5cf23b6abd87",
+                "interieur:01-1",
+                "dalil:026ea7b4-671b-4639-8939-c9b5a9fb0cb9",
+                "interieur:02-1"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT"
+            ]
+        },
+        {
+            "numero": 84,
+            "q": "dossier de pension de retraite",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:026ea7b4-671b-4639-8939-c9b5a9fb0cb9",
+                "dalil:006d0234-b69b-46f6-8a1b-20c19146f077"
+            ],
+            "candidats": [
+                "interieur:05-6",
+                "dalil:766b96d0-ff7d-4781-9f44-4d813dc0ca5e",
+                "dalil:81512f32-6c38-4aae-b620-d9af1eddba15",
+                "dalil:026ea7b4-671b-4639-8939-c9b5a9fb0cb9",
+                "dalil:88d3b3ce-60e4-4e88-b4bf-257a17c12d6e"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 85,
+            "q": "بابا متقاعد ويسكن في فرنسا نحب نحولو الجراية",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:179f7bc9-0814-475f-bdfd-27996f68ac46",
+                "dalil:44eaa504-c71d-4287-a92d-90d5ae10d578"
+            ],
+            "candidats": [
+                "dalil:190f7de9-bb3a-4eaa-a35b-bf5eafe83e26",
+                "dalil:026ea7b4-671b-4639-8939-c9b5a9fb0cb9",
+                "dalil:766b96d0-ff7d-4781-9f44-4d813dc0ca5e",
+                "dalil:7f7254bf-8c46-4816-b94e-5cf23b6abd87",
+                "dalil:006d0234-b69b-46f6-8a1b-20c19146f077"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 86,
+            "q": "transfert de pension à l'étranger",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:179f7bc9-0814-475f-bdfd-27996f68ac46",
+                "dalil:44eaa504-c71d-4287-a92d-90d5ae10d578"
+            ],
+            "candidats": [
+                "interieur:05-6",
+                "dalil:026ea7b4-671b-4639-8939-c9b5a9fb0cb9",
+                "interieur:01-1",
+                "dalil:44eaa504-c71d-4287-a92d-90d5ae10d578",
+                "dalil:766b96d0-ff7d-4781-9f44-4d813dc0ca5e"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 87,
+            "q": "مات راجلي نحب جراية الأرملة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:7313eb66-a1ed-42a0-8083-3194ab867d75"
+            ],
+            "candidats": [
+                "dalil:fb130d18-8b98-4fa3-b142-f680d3ee5463",
+                "dalil:50bcdbac-7162-4125-a3c9-0beb9881ae2c",
+                "dalil:006d0234-b69b-46f6-8a1b-20c19146f077",
+                "dalil:026ea7b4-671b-4639-8939-c9b5a9fb0cb9",
+                "dalil:02f02545-7556-42e8-8a87-edf47c0e315c"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 88,
+            "q": "شهادة في عدم الخضوع للضمان الاجتماعي",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:95fdbd2b-fe8d-450a-9a3f-c07d2750b005"
+            ],
+            "candidats": [
+                "dalil:95fdbd2b-fe8d-450a-9a3f-c07d2750b005",
+                "dalil:e53bd525-ee70-4d06-83b9-8b903f01b885",
+                "dalil:126359ec-e85f-4f5c-a6bb-4d2d9625ea23",
+                "dalil:4d14fcef-0599-4a3b-8202-a2ccb111ef41",
+                "dalil:0df08254-fcfb-441c-935c-1023f572e575"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 89,
+            "q": "جراية الشيخوخة",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:006d0234-b69b-46f6-8a1b-20c19146f077"
+            ],
+            "candidats": [
+                "dalil:006d0234-b69b-46f6-8a1b-20c19146f077",
+                "dalil:7313eb66-a1ed-42a0-8083-3194ab867d75",
+                "dalil:026ea7b4-671b-4639-8939-c9b5a9fb0cb9",
+                "dalil:b8b8fac2-643b-4f18-b5b8-a259ce03f38a",
+                "dalil:88d3b3ce-60e4-4e88-b4bf-257a17c12d6e"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 90,
+            "q": "نحب نسجل ولدي في معهد خاص",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:e7946728-c8b7-430b-9a41-3d5029e25100"
+            ],
+            "candidats": [
+                "dalil:68b70440-55de-4dc6-a109-a9c02b46f503",
+                "dalil:dbf97ed3-ad6b-4d54-b495-5db31f492c48",
+                "dalil:1aac316e-70cc-418a-bbe9-30f7b434135d",
+                "dalil:5128b8cc-aa06-4342-a7f9-3344e46ac2b3",
+                "dalil:e6171ea0-8fa6-432c-b5d1-b2cc8a415c3d"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 91,
+            "q": "المنحة الجامعية كيفاش نجددها",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:ed56b6a0-033e-4a00-9e74-d642563ec855"
+            ],
+            "candidats": [
+                "dalil:26558dc1-453c-42c6-a4b8-c2c70b5c4bf5",
+                "dalil:ed56b6a0-033e-4a00-9e74-d642563ec855",
+                "dalil:08462874-86bc-4f4e-9145-a9842aa6a9f4",
+                "dalil:39297da9-f0f2-4c03-b1e0-650ade8ae93c",
+                "dalil:46911311-da91-4506-9b98-3d09f8bafead"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 92,
+            "q": "renouvellement de la bourse universitaire",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:ed56b6a0-033e-4a00-9e74-d642563ec855"
+            ],
+            "candidats": [
+                "interieur:02-1",
+                "dalil:46911311-da91-4506-9b98-3d09f8bafead",
+                "interieur:01-3",
+                "dalil:ed56b6a0-033e-4a00-9e74-d642563ec855",
+                "interieur:01-4"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 93,
+            "q": "المنحة المدرسية لولدي",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:1d824222-3734-4852-b9ff-bcd3c4b7505e"
+            ],
+            "candidats": [
+                "dalil:1d824222-3734-4852-b9ff-bcd3c4b7505e",
+                "dalil:3b487996-1786-41b8-a461-883f5f82123b",
+                "dalil:708431f5-26f0-4b05-a7d6-92d60fcc41d1",
+                "dalil:36fbdb7b-f0b4-4f55-a679-3d7ffb0a8aeb",
+                "dalil:08e7644d-81a0-45d0-a4e4-4b1b48ac2d9e"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 94,
+            "q": "équivalence d'un diplôme étranger de formation professionnelle",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:14301180-bc74-484d-9e31-0235771ec3a2"
+            ],
+            "candidats": [
+                "interieur:05-6",
+                "dalil:14301180-bc74-484d-9e31-0235771ec3a2",
+                "interieur:08-9",
+                "dalil:1e7d927f-a486-45a4-936f-c82a916caac7",
+                "interieur:01-1"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 95,
+            "q": "نحب نتسجل في التكوين المهني",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:7f794a0e-1a3a-40a3-a19b-676173f63423"
+            ],
+            "candidats": [
+                "dalil:17de2aa5-4a9b-453f-862c-a2a9a5dd51f7",
+                "dalil:af72b20c-a802-41c8-881f-0859b510ac4e",
+                "dalil:2adc6e94-805f-4516-890f-fd400633052a",
+                "dalil:874f6ccc-d370-4914-bfea-dae5cd8c0e28",
+                "dalil:8fe0ea6f-fbee-432c-b8e6-b589417dabc7"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 96,
+            "q": "bourse de master",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:eb880a25-4b06-4f74-95b3-17946034ebbb"
+            ],
+            "candidats": [
+                "dalil:eb880a25-4b06-4f74-95b3-17946034ebbb",
+                "dalil:8b07d245-5f9e-4b7b-b7fd-8b6bafb7acfc",
+                "dalil:39297da9-f0f2-4c03-b1e0-650ade8ae93c"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 97,
+            "q": "نحب نتعفى من الخدمة الوطنية خاطر عرست",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:a1405b9b-7aa3-49c0-9903-fb94471daca9"
+            ],
+            "candidats": [
+                "dalil:5309816a-d0f9-4092-8d6f-c8d0e1de6d4c",
+                "dalil:7e7fe135-45a3-4b17-9508-20e2c7636e7e",
+                "dalil:50bcdbac-7162-4125-a3c9-0beb9881ae2c",
+                "dalil:5617a055-5492-4fee-ba41-47ebb354a4aa",
+                "dalil:4ff20e2d-da84-4b97-8911-0034655c4e34"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 98,
+            "q": "report du service national pour études",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:ad7a8c7d-a92d-4c69-9a01-78be5b6ca31c",
+                "dalil:a97ae09d-17bf-4a80-bd5b-b72a7dfcc524"
+            ],
+            "candidats": [
+                "interieur:08-9",
+                "dalil:a97ae09d-17bf-4a80-bd5b-b72a7dfcc524",
+                "dalil:6ab65c09-d4f6-4899-a1a9-d787edfa576b",
+                "dalil:ad7a8c7d-a92d-4c69-9a01-78be5b6ca31c",
+                "dalil:b36f7a6a-3efb-4e28-8845-9bc763798cbb"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 99,
+            "q": "نخدم في الخارج نحب نأجل العسكر",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:1aefd67c-ea12-4119-88a1-da3006d5c5b5",
+                "dalil:42078b39-ba58-4989-8ddf-e4adae7bbc7c"
+            ],
+            "candidats": [
+                "dalil:179f7bc9-0814-475f-bdfd-27996f68ac46",
+                "dalil:5617a055-5492-4fee-ba41-47ebb354a4aa",
+                "dalil:3c94c8e3-4e40-4a6b-aaae-74e8699f721d",
+                "dalil:1aefd67c-ea12-4119-88a1-da3006d5c5b5",
+                "dalil:42f12e10-5135-4a9e-a2f0-e96d950e2a84"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 100,
+            "q": "certificat de situation militaire",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:2a7705c1-c033-4f01-85df-618548db7af8",
+                "dalil:4ff20e2d-da84-4b97-8911-0034655c4e34"
+            ],
+            "candidats": [
+                "interieur:08-2",
+                "dalil:2a7705c1-c033-4f01-85df-618548db7af8",
+                "interieur:05-4",
+                "dalil:01a99591-3de0-45be-a49e-b65e27ab2980",
+                "interieur:05-5"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 101,
+            "q": "نحب نعمل باتيندة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:57ed9f10-7773-4bcb-81cf-7e55ecb9b050",
+                "dalil:f0323062-4fad-4cea-bf4a-8cc482c7f2fb"
+            ],
+            "candidats": [
+                "dalil:1d3677fd-f74b-4749-b19f-7b1d57437a0b",
+                "dalil:bd122f99-772a-46a1-8932-b32c13899723",
+                "dalil:8da219e4-548f-4b3c-9d4e-6e64eaf1aacd",
+                "dalil:820d3cc7-f528-4659-a6ed-2627dfabfb38",
+                "dalil:d3d9118b-9d52-4120-8fbc-c7c5bf12c3c7"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 102,
+            "q": "obtenir un matricule fiscal pour une personne physique",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:57ed9f10-7773-4bcb-81cf-7e55ecb9b050",
+                "dalil:f0323062-4fad-4cea-bf4a-8cc482c7f2fb"
+            ],
+            "candidats": [
+                "interieur:01-1",
+                "interieur:01-3",
+                "dalil:70ca7c51-b595-4fc4-91d6-548493a7369c",
+                "interieur:08-9",
+                "dalil:d1f80123-cb44-4bbe-9b83-f94502827c2b"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 103,
+            "q": "créer une SARL",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:04a4ed45-de4e-4453-bbf7-c9c3d0834a1a",
+                "dalil:d1f80123-cb44-4bbe-9b83-f94502827c2b"
+            ],
+            "candidats": [],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 104,
+            "q": "نحب نسجل شركة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:04a4ed45-de4e-4453-bbf7-c9c3d0834a1a"
+            ],
+            "candidats": [
+                "dalil:b962c799-9738-4316-b3bb-6807bec8c7bf",
+                "dalil:1f01648a-d832-472e-b909-397498cacc8b",
+                "dalil:fa42090e-f7ef-4c21-86d3-402ab64e8971",
+                "dalil:c0c8d65a-03ae-4366-9cb9-06bf008be320",
+                "dalil:b11bce38-53d1-4eaf-a1bc-f966b75edca7"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 105,
+            "q": "نحب مضمون من السجل الوطني للمؤسسات",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:d79cf523-65e3-4c50-9e24-01e795081157"
+            ],
+            "candidats": [
+                "dalil:c9eae545-f9f5-46f2-b0d6-51d0c2ff59fb",
+                "dalil:054a7e6e-9b31-41f9-8cf8-001820dc285b",
+                "dalil:540a3013-d33d-4ff7-9837-1b423b703fe0",
+                "dalil:17de2aa5-4a9b-453f-862c-a2a9a5dd51f7",
+                "dalil:49a56307-a4ea-4bce-b38a-c77da231baca"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 106,
+            "q": "شهادة في عدم الحصول على معرف جبائي",
+            "langue": "ar",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:b6b75a80-cc1f-48c1-aa10-b11ced030ed8"
+            ],
+            "candidats": [
+                "dalil:b6b75a80-cc1f-48c1-aa10-b11ced030ed8",
+                "dalil:7da2511c-1283-4ac4-91fa-6f11e3cb5ce1",
+                "dalil:18446488-f9b9-49c9-ac35-f9940bdf4d37",
+                "dalil:57ed9f10-7773-4bcb-81cf-7e55ecb9b050",
+                "dalil:bd0945c0-f1c1-4597-b518-7751af85c526"
+            ],
+            "evident": true,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 107,
+            "q": "matricule fiscal pour une association",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:4a1d5da7-ec84-439d-8cb2-4f94d2f9685c"
+            ],
+            "candidats": [
+                "interieur:01-1",
+                "dalil:ffff904e-b325-4c88-8565-7e9922411327",
+                "interieur:01-2",
+                "dalil:66a7fe78-9b60-444f-b71a-84714e1a60f2",
+                "interieur:01-3"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 108,
+            "q": "روحت نهائيا لتونس نحب امتياز العودة النهائية",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:6233e1b1-578a-48f8-8f08-c88a48cfaf73"
+            ],
+            "candidats": [
+                "dalil:6233e1b1-578a-48f8-8f08-c88a48cfaf73",
+                "dalil:4e8d0238-7a6d-4b7c-af5e-0ffec77cf8df",
+                "dalil:fac05984-4cb3-43f5-9776-472260d80b91",
+                "dalil:a99c0411-731a-42f5-860d-5ef0b26a762c",
+                "dalil:9ad1d634-70f8-499d-9d77-7d215a303ab5"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 109,
+            "q": "exonération voiture pour personne handicapée",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:10b98ab5-d426-4ca5-beff-32fb0e00ea02"
+            ],
+            "candidats": [
+                "dalil:e520c27d-f369-49a4-990b-ab6927e1bbbf",
+                "dalil:6bbe6b79-50e4-489b-a03b-acb13fb85a27",
+                "dalil:4424fac7-cd3e-4ae6-b39c-3c920b12e21e",
+                "dalil:10b98ab5-d426-4ca5-beff-32fb0e00ea02",
+                "interieur:08-8"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 110,
+            "q": "نحب شهادة تلقيح ضد الكلب للكلب متاعي",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:01d1df2f-93e8-4ab3-a01a-7b67336807ea"
+            ],
+            "candidats": [
+                "dalil:01d1df2f-93e8-4ab3-a01a-7b67336807ea",
+                "dalil:26ee720e-ca83-4237-bc3f-b0897214bd61",
+                "dalil:7597927e-7fef-4c34-866d-54b2a66aaad0",
+                "dalil:54233699-5815-45ca-91bf-7cb8b1d56056",
+                "dalil:521bd4c8-337e-4f7e-b32b-f670806111bd"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 111,
+            "q": "permis de pêche maritime",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:6e12163e-7cd6-44eb-aa56-6c400e38bb6e"
+            ],
+            "candidats": [
+                "interieur:08-8",
+                "dalil:469008b8-c8b8-4567-b686-2b2dbd9ec76e",
+                "interieur:08-9",
+                "dalil:3026bb56-75b7-4817-8f64-6ef321373bd6",
+                "dalil:8af1520f-9ce3-4ec8-8831-523a5035df54"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 112,
+            "q": "كيفاش نعمل باش نجدد الباسبور متاعي",
+            "langue": "voix",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:02-1"
+            ],
+            "candidats": [
+                "interieur:02-1",
+                "interieur:01-3",
+                "interieur:02-3",
+                "interieur:02-5",
+                "interieur:01-4"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 113,
+            "q": "بطاقة عدد ثلاثة نحب نطلبها",
+            "langue": "voix",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:03-1"
+            ],
+            "candidats": [
+                "interieur:03-1",
+                "dalil:c9494eeb-081f-479c-bb2b-ccdebeaf1faa",
+                "dalil:9c019951-2225-444b-8e4d-d1360f001831",
+                "dalil:cfffd0d7-52fd-42d3-8fe9-98076da02e4b",
+                "dalil:f96fb196-8425-48c8-82cf-db35af33cc1a"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 114,
+            "q": "شهادة الإقامة من البلدية",
+            "langue": "voix",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:05-1"
+            ],
+            "candidats": [
+                "interieur:05-1",
+                "dalil:447eeea8-b4a9-4c7c-bce2-dd69c89615d6",
+                "interieur:07-3",
+                "dalil:5a4e33af-d9e3-497d-8769-cba4c816162b",
+                "dalil:a2445d2d-4feb-49c5-9448-0af192775d4d"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 115,
+            "q": "je veux renouveler mon permis de conduire",
+            "langue": "voix",
+            "lieu": "tunisie",
+            "attendu": [
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc"
+            ],
+            "candidats": [
+                "interieur:08-8",
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
+                "interieur:01-3",
+                "dalil:e520c27d-f369-49a4-990b-ab6927e1bbbf",
+                "interieur:01-4"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 116,
+            "q": "مضمون الولادة متاع بنتي",
+            "langue": "voix",
+            "lieu": "tunisie",
+            "attendu": [
+                "manuel:extrait-de-naissance"
+            ],
+            "candidats": [
+                "manuel:extrait-de-naissance",
+                "dalil:b310585d-d6c3-4186-8f98-35e506288f2e",
+                "dalil:99900edf-419a-4809-9270-9d9f9027f992",
+                "dalil:08e7644d-81a0-45d0-a4e4-4b1b48ac2d9e",
+                "dalil:09a098dc-fe3a-4542-ac0d-013e2c7869fa"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 117,
+            "q": "نحب نعرف الأوراق متاع بطاقة التعريف لولدي",
+            "langue": "voix",
+            "lieu": "tunisie",
+            "attendu": [
+                "interieur:01-1"
+            ],
+            "candidats": [
+                "interieur:01-1",
+                "interieur:01-3",
+                "dalil:820d3cc7-f528-4659-a6ed-2627dfabfb38",
+                "dalil:7187e267-dd6e-4096-a9cd-166884daa62f",
+                "dalil:190f7de9-bb3a-4eaa-a35b-bf5eafe83e26"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": [
+                "PREMIERE_FOIS",
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
+        },
+        {
+            "numero": 118,
+            "q": "شنوة الطقس غدوة",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [],
+            "candidats": [],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 119,
+            "q": "recette du couscous au poisson",
+            "langue": "fr",
+            "lieu": "tunisie",
+            "attendu": [],
+            "candidats": [],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        },
+        {
+            "numero": 120,
+            "q": "نحب نشري تليفون جديد",
+            "langue": "darija",
+            "lieu": "tunisie",
+            "attendu": [],
+            "candidats": [
+                "dalil:23ea4e88-dbad-4c3d-9df9-1e977557114e",
+                "dalil:35707e94-1dbd-4b26-931f-872ce041a9f6",
+                "dalil:568df473-90da-4fbc-84e9-d0e1669b67cb",
+                "dalil:7f86350d-9f77-437a-969f-96b4668bfaea",
+                "dalil:de4fa7d8-9f54-478d-a142-9c925dabb482"
+            ],
+            "evident": false,
+            "lieu_a_preciser": false,
+            "cas_a_preciser": []
+        }
+    ]
+}
