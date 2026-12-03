@@ -15,7 +15,8 @@ vocal de votre téléphone (Google) si vous dictez une question.
   les relire hors ligne).
 - La liste des fiches Dalil que vous avez ouvertes, avec la date d'ouverture, pour les tenir à jour.
 - Les questions posées sans connexion Internet, gardées jusqu'au prochain Wi-Fi pour être cherchées sur Dalil.
-- La langue choisie pour la dictée.
+- La langue de l'app, celle de la dictée, et le lieu choisi (en Tunisie ou à l'étranger).
+- Les pièces que vous cochez dans une fiche (« Mes dossiers »).
 
 Rien de tout cela n'est envoyé ailleurs que ce qui est décrit plus bas. Effacer les données de l'app, ou la
 désinstaller, supprime tout.
@@ -68,7 +69,7 @@ Questions et signalements : https://github.com/kdev1966/kifesh/issues
 **باختصار:** لا حساب، لا إشهار، لا قياس للجمهور، ولا خادم خاص بالتطبيق. أسئلتك تُعالَج على هاتفك.
 
 **ما يبقى على الهاتف:** بطاقات الإجراءات المضمَّنة في التطبيق وتلك التي تفتحها من «دليل»، قائمة بطاقات «دليل» التي
-فتحتها وتاريخ فتحها، الأسئلة المطروحة دون إنترنت إلى حين أول اتصال Wi-Fi، ولغة الإملاء. حذف بيانات التطبيق أو إزالته
+فتحتها وتاريخ فتحها، الأسئلة المطروحة دون إنترنت إلى حين أول اتصال Wi-Fi، لغة التطبيق ولغة الإملاء والمكان المختار، والوثائق التي تؤشّر عليها في «ملفاتي». حذف بيانات التطبيق أو إزالته
 يمحو كل ذلك.
 
 **ما يخرج من الهاتف:**

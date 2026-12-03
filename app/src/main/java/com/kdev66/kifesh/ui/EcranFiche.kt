@@ -1,46 +1,69 @@
 package com.kdev66.kifesh.ui
 
 import android.content.ActivityNotFoundException
+import android.content.Intent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.AssistChip
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+import android.app.Activity
+import android.content.ContextWrapper
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.kdev66.kifesh.R
+import com.kdev66.kifesh.donnees.Apercu
+import com.kdev66.kifesh.donnees.Dossier
 import com.kdev66.kifesh.donnees.Fiche
 import com.kdev66.kifesh.donnees.Sections
 import java.time.Instant
@@ -49,73 +72,177 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Écran de fiche (PRD § 9) : texte de la source tel quel, note de mise à jour à part, bouton « Faire en ligne »,
- * pied toujours visible avec la source, les dates et l'avertissement.
+ * Écran de fiche (PRD § 9), direction D : en-tête sarcelle, chiffres clés, pièces à cocher, sections en cartes, fiches
+ * proches. Le texte de la source reste tel quel ; la source, les dates et l'avertissement sont toujours en bas.
+ * La langue du contenu se choisit à part de celle de l'interface (une fiche peut n'exister qu'en arabe).
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EcranFiche(fiche: Fiche, telephoneEnFrancais: Boolean, retour: () -> Unit) {
-    var francais by rememberSaveable(fiche.id) { mutableStateOf(telephoneEnFrancais && fiche.sectionsFr != null) }
+fun EcranFiche(
+    fiche: Fiche,
+    langue: LangueApp,
+    dossier: Dossier?,
+    proches: List<Apercu>,
+    basculerPiece: (Int, Int) -> Unit,
+    ouvrir: (String) -> Unit,
+    retour: () -> Unit,
+) {
+    var francais by rememberSaveable(fiche.id) { mutableStateOf(langue == LangueApp.FR && fiche.sectionsFr != null) }
     val libelles = if (francais) Libelles.FR else Libelles.AR
     val sections = if (francais) fiche.sectionsFr!! else fiche.sectionsAr
     val titre = if (francais) fiche.titreFr ?: fiche.titreAr else fiche.titreAr
     val ministere = if (francais) fiche.ministereFr ?: fiche.ministereAr else fiche.ministereAr
     val note = if (francais) fiche.noteFr ?: fiche.noteAr else fiche.noteAr ?: fiche.noteFr
+    val direction = if (francais) LayoutDirection.Ltr else LayoutDirection.Rtl
+    val ouvrirLien = ouvreurDeLien()
+    IconesClairesDansLaBarreDEtat()
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {},
-                navigationIcon = {
-                    IconButton(onClick = retour) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.retour))
-                    }
-                },
-                actions = {
+    Column(Modifier.fillMaxSize().background(Couleurs.fond)) {
+        // Bande sarcelle fixe sous la barre d'état : les icônes blanches restent lisibles quand l'en-tête défile.
+        Spacer(Modifier.fillMaxWidth().background(Couleurs.sarcelle).windowInsetsTopHeight(WindowInsets.statusBars))
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            item {
+                EnTeteFiche(titre, ministere, libelles.audience(fiche.audience), direction, retour) {
                     if (fiche.sectionsFr != null) {
-                        FilterChip(selected = !francais, onClick = { francais = false }, label = { Text("عربي") })
-                        FilterChip(
-                            selected = francais,
-                            onClick = { francais = true },
-                            label = { Text("Français") },
-                            modifier = Modifier.padding(horizontal = 8.dp),
-                        )
+                        Bascule(listOf("عربي", "Français"), if (francais) 1 else 0, { francais = it == 1 }, clair = true)
                     }
-                },
-            )
-        },
-        bottomBar = { PiedDeFiche(fiche, libelles, if (francais) LayoutDirection.Ltr else LayoutDirection.Rtl) },
-    ) { marges ->
-        CompositionLocalProvider(LocalLayoutDirection provides if (francais) LayoutDirection.Ltr else LayoutDirection.Rtl) {
-            Column(
-                modifier = Modifier
-                    .padding(marges)
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text(titre, style = MaterialTheme.typography.headlineSmall)
-                listOfNotNull(ministere, fiche.structureAr.takeIf { !francais }).forEach {
-                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                AssistChip(onClick = {}, label = { Text(libelles.audience(fiche.audience)) })
-
-                if (note != null) {
-                    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
-                        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(libelles.note, style = MaterialTheme.typography.labelLarge)
-                            Text(note, style = MaterialTheme.typography.bodyMedium)
+            }
+            item { ChiffresCles(sections, libelles, direction) }
+            item {
+                CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                    Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        fiche.serviceEnLigne?.let { url ->
+                            Button(
+                                onClick = { ouvrirLien(url) },
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(containerColor = Couleurs.ambre, contentColor = Couleurs.surAmbre),
+                            ) { Text(libelles.enLigne, fontWeight = FontWeight.SemiBold) }
+                        }
+                        note?.let {
+                            Column(
+                                Modifier.fillMaxWidth().background(Couleurs.ambreClair, RoundedCornerShape(20.dp)).padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Text(libelles.note, fontWeight = FontWeight.SemiBold, color = Couleurs.ambreFonce, fontSize = 13.sp)
+                                Text(it, style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                        if (sections.documents.isNotEmpty()) {
+                            CartePieces(libelles.documents, sections.documents, dossier, francais, basculerPiece)
+                        }
+                        SectionsDeFiche(sections, libelles)
+                    }
+                }
+            }
+            if (proches.isNotEmpty()) {
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        TitreDeSection(stringResource(R.string.fiches_proches), Modifier.padding(horizontal = 16.dp))
+                        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            items(proches, key = { it.id }) { apercu ->
+                                CarteBlanche(Modifier.width(220.dp), onClick = { ouvrir(apercu.id) }) {
+                                    apercu.ministereAr?.let { Pastille(it) }
+                                    Text(titre(apercu, langue), fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                                }
+                            }
                         }
                     }
                 }
+            }
+            item { PiedDeFiche(fiche, libelles, direction, ouvrirLien) }
+        }
+        BarreDeFiche(fiche, titre, ouvrirLien)
+    }
+}
 
-                fiche.serviceEnLigne?.let { url ->
-                    val ouvrir = ouvreurDeLien()
-                    Button(onClick = { ouvrir(url) }, modifier = Modifier.fillMaxWidth()) { Text(libelles.enLigne) }
+@Composable
+private fun EnTeteFiche(
+    titre: String,
+    ministere: String?,
+    audience: String,
+    direction: LayoutDirection,
+    retour: () -> Unit,
+    bascule: @Composable () -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(Couleurs.sarcelle, RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
+            .padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 22.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = retour) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.retour), tint = Color.White)
+            }
+            Spacer(Modifier.weight(1f))
+            bascule()
+        }
+        CompositionLocalProvider(LocalLayoutDirection provides direction) {
+            Column(Modifier.fillMaxWidth().padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(titre, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ministere?.let { Pastille(it, Color.White.copy(alpha = 0.18f), Color.White) }
+                    Pastille(audience, Couleurs.ambre, Couleurs.surAmbre)
                 }
+            }
+        }
+    }
+}
 
-                SectionsDeFiche(sections, libelles)
+/** Pièces, délai et frais en un coup d'œil ; seulement ceux que la source donne. */
+@Composable
+private fun ChiffresCles(sections: Sections, libelles: Libelles, direction: LayoutDirection) {
+    val chiffres = buildList {
+        if (sections.documents.isNotEmpty()) add(Triple(R.drawable.ic_pieces, libelles.documents, sections.documents.size.toString()))
+        delaiCourt(sections.delai)?.let { add(Triple(R.drawable.ic_delai, libelles.delai, it)) }
+        if (sections.etapes.isNotEmpty()) add(Triple(R.drawable.ic_dossier, libelles.etapes, sections.etapes.size.toString()))
+    }
+    if (chiffres.isEmpty()) return
+    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            items(chiffres) { (icone, libelle, valeur) ->
+                CarteBlanche(Modifier.width(132.dp)) {
+                    Icon(painterResource(icone), contentDescription = null, tint = Couleurs.sarcelle, modifier = Modifier.size(22.dp))
+                    Text(valeur, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Couleurs.texte)
+                    Text(libelle, fontSize = 12.sp, color = Couleurs.texteDoux, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}
+
+/** Pièces à fournir, à cocher au fur et à mesure ; la progression est gardée dans « Mes dossiers ». */
+@Composable
+private fun CartePieces(titre: String, pieces: List<String>, dossier: Dossier?, francais: Boolean, basculer: (Int, Int) -> Unit) {
+    val coches = dossier?.coches.orEmpty().filter { it < pieces.size }
+    CarteBlanche(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(titre, fontWeight = FontWeight.SemiBold, color = Couleurs.sarcelle, modifier = Modifier.weight(1f))
+            Text(
+                if (francais) "${coches.size}/${pieces.size} prêtes" else "${coches.size}/${pieces.size} جاهزة",
+                fontSize = 13.sp,
+                color = Couleurs.texteDoux,
+            )
+        }
+        Progression(coches.size.toFloat() / pieces.size)
+        pieces.forEachIndexed { i, piece ->
+            val cochee = i in coches
+            Row(
+                Modifier.fillMaxWidth().clickable { basculer(i, pieces.size) },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Checkbox(
+                    checked = cochee,
+                    onCheckedChange = { basculer(i, pieces.size) },
+                    colors = CheckboxDefaults.colors(checkedColor = Couleurs.sarcelle),
+                )
+                Text(
+                    piece,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (cochee) Couleurs.texteDoux else Couleurs.texte,
+                    textDecoration = if (cochee) TextDecoration.LineThrough else null,
+                )
             }
         }
     }
@@ -124,7 +251,6 @@ fun EcranFiche(fiche: Fiche, telephoneEnFrancais: Boolean, retour: () -> Unit) {
 @Composable
 private fun SectionsDeFiche(sections: Sections, libelles: Libelles) {
     Liste(libelles.conditions, sections.conditions)
-    Liste(libelles.documents, sections.documents, numerotee = true)
     Liste(libelles.etapes, sections.etapes, numerotee = true)
     Paragraphe(libelles.lieu, sections.lieu)
     Paragraphe(libelles.delai, sections.delai)
@@ -135,12 +261,18 @@ private fun SectionsDeFiche(sections: Sections, libelles: Libelles) {
 @Composable
 private fun Liste(titre: String, elements: List<String>, numerotee: Boolean = false) {
     if (elements.isEmpty()) return
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(titre, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+    CarteBlanche(Modifier.fillMaxWidth()) {
+        Text(titre, fontWeight = FontWeight.SemiBold, color = Couleurs.sarcelle)
         elements.forEachIndexed { i, texte ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(if (numerotee) "${i + 1}." else "•", style = MaterialTheme.typography.bodyLarge)
-                Text(texte, style = MaterialTheme.typography.bodyLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (numerotee) {
+                    Box(Modifier.size(24.dp).background(Couleurs.sarcelleClaire, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
+                        Text("${i + 1}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Couleurs.sarcelle)
+                    }
+                } else {
+                    Text("•", color = Couleurs.sarcelle, fontWeight = FontWeight.Bold)
+                }
+                Text(texte, style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
@@ -149,29 +281,56 @@ private fun Liste(titre: String, elements: List<String>, numerotee: Boolean = fa
 @Composable
 private fun Paragraphe(titre: String, texte: String) {
     if (texte.isBlank()) return
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(titre, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-        Text(texte, style = MaterialTheme.typography.bodyLarge)
+    CarteBlanche(Modifier.fillMaxWidth()) {
+        Text(titre, fontWeight = FontWeight.SemiBold, color = Couleurs.sarcelle)
+        Text(texte, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
 @Composable
-private fun PiedDeFiche(fiche: Fiche, libelles: Libelles, direction: LayoutDirection) {
-    val ouvrir = ouvreurDeLien()
+private fun PiedDeFiche(fiche: Fiche, libelles: Libelles, direction: LayoutDirection, ouvrir: (String) -> Unit) {
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
-        Surface(tonalElevation = 3.dp) {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                HorizontalDivider()
-                Lien("${libelles.source} : ${fiche.sourceUrl}") { ouvrir(fiche.sourceUrl) }
-                fiche.sources.filter { it != fiche.sourceUrl }.forEach { url ->
-                    Lien("${libelles.autresSources} : $url") { ouvrir(url) }
+        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Lien("${libelles.source} : ${fiche.sourceUrl}") { ouvrir(fiche.sourceUrl) }
+            fiche.sources.filter { it != fiche.sourceUrl }.forEach { url ->
+                Lien("${libelles.autresSources} : $url") { ouvrir(url) }
+            }
+            val dates = listOfNotNull(
+                fiche.dateContenu?.let { "${libelles.dateContenu} : ${dateDuContenu(fiche.source, it)}" },
+                "${libelles.dateCollecte} : ${date(fiche.dateCollecte)}",
+            )
+            Text(dates.joinToString(" · "), fontSize = 12.sp, color = Couleurs.texteDoux)
+            Text(libelles.avertissement, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
+        }
+    }
+}
+
+/** Barre du bas : le texte officiel et le partage, toujours à portée de pouce. */
+@Composable
+private fun BarreDeFiche(fiche: Fiche, titre: String, ouvrir: (String) -> Unit) {
+    val contexte = LocalContext.current
+    val choisir = stringResource(R.string.partager)
+    Surface(color = Couleurs.carte, shadowElevation = 8.dp) {
+        Row(
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Button(onClick = { ouvrir(fiche.sourceUrl) }, modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.texte_officiel))
+            }
+            OutlinedButton(onClick = {
+                val envoi = Intent(Intent.ACTION_SEND)
+                    .setType("text/plain")
+                    .putExtra(Intent.EXTRA_SUBJECT, titre)
+                    .putExtra(Intent.EXTRA_TEXT, "$titre\n${fiche.sourceUrl}")
+                try {
+                    contexte.startActivity(Intent.createChooser(envoi, choisir))
+                } catch (_: ActivityNotFoundException) {
                 }
-                val dates = listOfNotNull(
-                    fiche.dateContenu?.let { "${libelles.dateContenu} : ${dateDuContenu(fiche.source, it)}" },
-                    "${libelles.dateCollecte} : ${date(fiche.dateCollecte)}",
-                )
-                Text(dates.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
-                Text(libelles.avertissement, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            }) {
+                Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(choisir)
             }
         }
     }
@@ -181,8 +340,9 @@ private fun PiedDeFiche(fiche: Fiche, libelles: Libelles, direction: LayoutDirec
 private fun Lien(texte: String, ouvrir: () -> Unit) {
     Text(
         texte,
-        style = MaterialTheme.typography.bodySmall.copy(textDecoration = TextDecoration.Underline),
-        color = MaterialTheme.colorScheme.primary,
+        fontSize = 12.sp,
+        textDecoration = TextDecoration.Underline,
+        color = Couleurs.sarcelle,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.clickable(onClick = ouvrir),
@@ -198,7 +358,7 @@ private fun dateDuContenu(source: String, secondes: Long): String =
     if (source == "interieur") Instant.ofEpochSecond(secondes).atZone(ZoneOffset.UTC).year.toString() else date(secondes)
 
 @Composable
-private fun ouvreurDeLien(): (String) -> Unit {
+fun ouvreurDeLien(): (String) -> Unit {
     val uri = LocalUriHandler.current
     return { url ->
         try {
@@ -207,5 +367,24 @@ private fun ouvreurDeLien(): (String) -> Unit {
             // Aucun navigateur : rien à faire, l'adresse reste affichée.
         } catch (_: IllegalArgumentException) {
         }
+    }
+}
+
+/**
+ * Icônes blanches dans la barre d'état tant que la fiche (en-tête sarcelle) est affichée ; les icônes sombres
+ * reviennent en la quittant. La vue garde l'activité comme contexte (LocalContext est remplacé pour la langue).
+ */
+@Composable
+private fun IconesClairesDansLaBarreDEtat() {
+    val vue = LocalView.current
+    if (vue.isInEditMode) return
+    DisposableEffect(vue) {
+        var c = vue.context
+        while (c is ContextWrapper && c !is Activity) c = c.baseContext
+        val fenetre = (c as? Activity)?.window
+        val controleur = fenetre?.let { WindowCompat.getInsetsController(it, vue) }
+        val avant = controleur?.isAppearanceLightStatusBars
+        controleur?.isAppearanceLightStatusBars = false
+        onDispose { if (avant != null) controleur.isAppearanceLightStatusBars = avant }
     }
 }

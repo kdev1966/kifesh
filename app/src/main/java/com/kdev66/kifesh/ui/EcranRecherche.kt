@@ -2,11 +2,13 @@ package com.kdev66.kifesh.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.os.Build
+import android.speech.SpeechRecognizer
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -16,13 +18,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -31,59 +37,75 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Button
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.kdev66.kifesh.EtatDalil
+import com.kdev66.kifesh.Essentielle
 import com.kdev66.kifesh.R
 import com.kdev66.kifesh.dalil.FicheDalil
 import com.kdev66.kifesh.donnees.Apercu
-import com.kdev66.kifesh.llm.EtatTelechargement
-import com.kdev66.kifesh.llm.ModeleSens
+import com.kdev66.kifesh.donnees.Dossier
 import com.kdev66.kifesh.recherche.Cas
 import com.kdev66.kifesh.recherche.Lieu
 
+/** Tout ce que l'onglet Accueil montre et peut faire. */
+class EtatRecherche(
+    val chargement: Boolean,
+    val erreur: String?,
+    val question: String,
+    val resultats: List<Apercu>?,
+    val lieu: Lieu?,
+    val lieuAPreciser: Boolean,
+    val cas: Cas?,
+    val casProposes: List<Cas>,
+    val dalil: EtatDalil,
+    val essentielles: List<Essentielle>,
+    val dernierDossier: Pair<Apercu, Dossier>?,
+)
+
+class ActionsRecherche(
+    val changerQuestion: (String) -> Unit,
+    val chercher: () -> Unit,
+    val effacer: () -> Unit,
+    val chercherSituation: (String) -> Unit,
+    val choisirLieu: (Lieu?) -> Unit,
+    val choisirCas: (Cas?) -> Unit,
+    val ouvrir: (String) -> Unit,
+    val chercherDalil: () -> Unit,
+    val garderDalil: () -> Unit,
+    val ouvrirDalil: (FicheDalil) -> Unit,
+    val changerLangue: (LangueApp) -> Unit,
+)
+
+/**
+ * Accueil (direction D, micro de la direction B) tant qu'aucune question n'est cherchée ; ensuite la question en haut,
+ * les clarifications, les fiches proches et Dalil. Le retour arrière ramène à l'accueil.
+ */
 @Composable
-fun EcranRecherche(
-    chargement: Boolean,
-    erreur: String?,
-    question: String,
-    resultats: List<Apercu>?,
-    lieu: Lieu?,
-    lieuAPreciser: Boolean,
-    cas: Cas?,
-    casProposes: List<Cas>,
-    telephoneEnFrancais: Boolean,
-    modele: ModeleProposition,
-    dalil: EtatDalil,
-    changerQuestion: (String) -> Unit,
-    choisirLieu: (Lieu?) -> Unit,
-    choisirCas: (Cas?) -> Unit,
-    chercher: () -> Unit,
-    ouvrir: (String) -> Unit,
-    chercherDalil: () -> Unit,
-    garderDalil: () -> Unit,
-    ouvrirDalil: (FicheDalil) -> Unit,
-) {
+fun EcranRecherche(etat: EtatRecherche, actions: ActionsRecherche, langue: LangueApp, modele: ModeleProposition) {
     val clavier = LocalSoftwareKeyboardController.current
     val lancer = {
         clavier?.hide()
-        chercher()
+        actions.chercher()
     }
     // La dictée écrit dans le champ et, au texte définitif, lance la recherche ; la question reste modifiable.
     val dictee = rememberDictee { texte, definitif ->
-        changerQuestion(texte)
+        actions.changerQuestion(texte)
         if (definitif) lancer()
     }
     val contexte = LocalContext.current
@@ -98,315 +120,321 @@ fun EcranRecherche(
             permissionMicro.launch(Manifest.permission.RECORD_AUDIO)
         }
     }
-    // Un seul défilement pour tout l'écran : titre, champ, questions de clarification et résultats.
+    val pret = !etat.chargement && etat.erreur == null
+    val resultats = etat.resultats
+    BackHandler(enabled = resultats != null || etat.question.isNotEmpty()) {
+        dictee.arreter()
+        actions.effacer()
+    }
+
+    // Accueil ⇄ résultats : repartir du haut, où sont la question et les clarifications.
+    val liste = rememberLazyListState()
+    LaunchedEffect(resultats == null) { liste.scrollToItem(0) }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        state = liste,
+        contentPadding = PaddingValues(vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
-        item { Text(stringResource(R.string.recherche_titre), style = MaterialTheme.typography.headlineMedium) }
-        item {
-            OutlinedTextField(
-                value = question,
-                onValueChange = changerQuestion,
-                modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text(stringResource(R.string.recherche_indice)) },
-                singleLine = true,
-                enabled = !chargement && erreur == null,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { lancer() }),
-                trailingIcon = {
-                    Row {
-                        if (dictee.disponible) {
-                            IconButton(onClick = dicter, enabled = !chargement && erreur == null && !dictee.ecoute) {
-                                Icon(painterResource(R.drawable.ic_micro), contentDescription = stringResource(R.string.voix_bouton))
-                            }
-                        }
-                        IconButton(onClick = lancer, enabled = question.isNotBlank()) {
-                            Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.recherche_bouton))
-                        }
-                    }
-                },
-            )
-        }
-        if (dictee.ecoute || dictee.erreur != null) item { CarteDictee(dictee) }
-        if (modele.carteVisible) item { CarteModele(modele) }
-        when {
-            chargement -> item {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    CircularProgressIndicator()
-                    Text(stringResource(R.string.chargement), modifier = Modifier.padding(top = 8.dp))
-                }
-            }
-            erreur != null -> item {
-                Text(stringResource(R.string.erreur_base, erreur), color = MaterialTheme.colorScheme.error)
-            }
-            resultats == null -> Unit
-            else -> {
-                // Si le lieu choisi a tout écarté, les boutons restent là pour l'effacer.
-                item { ChoixDuLieu(lieu, lieuAPreciser, telephoneEnFrancais, choisirLieu) }
-                item { ChoixDuCas(cas, casProposes, telephoneEnFrancais, choisirCas) }
-                if (resultats.isEmpty()) {
-                    item { Text(stringResource(R.string.aucun_resultat)) }
-                } else {
-                    item { Text(stringResource(R.string.propositions), style = MaterialTheme.typography.titleSmall) }
-                    items(resultats, key = { it.id }) { apercu ->
-                        CarteResultat(apercu, telephoneEnFrancais) { ouvrir(apercu.id) }
-                    }
-                }
-                partieDalil(dalil, telephoneEnFrancais, chercherDalil, garderDalil, ouvrirDalil)
-            }
-        }
-        if (modele.lienVisible) {
+        if (resultats == null) {
+            item { EnTeteAccueil(langue, actions.changerLangue) }
             item {
-                TextButton(onClick = { modele.telecharger(false) }) {
-                    Text(stringResource(R.string.modele_lien, (ModeleSens.TAILLE / 1_000_000).toInt()))
+                CarteMicro(dictee, dicter, actif = pret) {
+                    ChampQuestion(etat.question, actions.changerQuestion, lancer, pret, surFonce = true)
                 }
             }
+            item { EtatBase(etat) }
+            if (pret) {
+                item { CarrouselSituations(langue) { actions.chercherSituation(it.requete) } }
+                item { CarrouselEssentielles(etat.essentielles, langue, actions.ouvrir) }
+                etat.dernierDossier?.let { (apercu, dossier) ->
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            TitreDeSection(stringResource(R.string.dossier_titre), Modifier.padding(horizontal = 16.dp))
+                            CarteDossier(apercu, dossier, langue, { actions.ouvrir(apercu.id) }, Modifier.fillMaxWidth().padding(horizontal = 16.dp))
+                        }
+                    }
+                }
+                if (modele.carteVisible) item { CarteModele(modele, modifier = Modifier.padding(horizontal = 16.dp)) }
+                item { PiedAccueil() }
+            }
+        } else {
+            item {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    IconButton(onClick = { dictee.arreter(); actions.effacer() }) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.retour_accueil))
+                    }
+                    Box(Modifier.weight(1f)) {
+                        ChampQuestion(etat.question, actions.changerQuestion, lancer, pret, surFonce = false, effacer = actions.effacer)
+                    }
+                    if (dictee.disponible) {
+                        IconButton(onClick = dicter, enabled = pret && !dictee.ecoute) {
+                            Icon(painterResource(R.drawable.ic_micro), contentDescription = stringResource(R.string.voix_bouton), tint = Couleurs.sarcelle)
+                        }
+                    }
+                }
+            }
+            if (dictee.ecoute || dictee.erreur != null) {
+                item {
+                    CarteBlanche(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                        if (dictee.ecoute) {
+                            Text(stringResource(R.string.voix_ecoute), style = MaterialTheme.typography.bodyMedium)
+                            LinearProgressIndicator(Modifier.fillMaxWidth())
+                        }
+                        EtatDictee(dictee, surFonce = false)
+                    }
+                }
+            }
+            item { ChoixDuLieu(etat.lieu, etat.lieuAPreciser, langue, actions.choisirLieu) }
+            item { ChoixDuCas(etat.cas, etat.casProposes, langue, actions.choisirCas) }
+            if (resultats.isEmpty()) {
+                item { Text(stringResource(R.string.aucun_resultat), modifier = Modifier.padding(horizontal = 16.dp)) }
+            } else {
+                item { TitreDeSection(stringResource(R.string.propositions), Modifier.padding(horizontal = 16.dp)) }
+                items(resultats, key = { it.id }) { apercu -> CarteResultat(apercu, langue) { actions.ouvrir(apercu.id) } }
+            }
+            partieDalil(etat.dalil, langue, actions.chercherDalil, actions.garderDalil, actions.ouvrirDalil)
         }
     }
-}
-
-/** Le modèle de sens et ce que la personne peut en faire (PRD § 10, téléchargement des modèles). */
-class ModeleProposition(
-    val present: Boolean,
-    val etat: EtatTelechargement,
-    val masquee: Boolean,
-    val telecharger: (donneesMobiles: Boolean) -> Unit,
-    val annuler: () -> Unit,
-    val masquer: () -> Unit,
-) {
-    /** Proposé tant que le modèle manque, sauf après « plus tard » ; toujours visible pendant le téléchargement. */
-    val carteVisible get() = !present && (etat.enCours || !masquee)
-    val lienVisible get() = !present && !etat.enCours && masquee
 }
 
 @Composable
-private fun CarteModele(modele: ModeleProposition) {
-    val contexte = LocalContext.current
-    // Gardé à travers la demande de permission (l'écran peut se recomposer pendant le dialogue).
-    val donneesMobiles = remember { booleanArrayOf(false) }
-    // Android 13+ : la notification de progression demande une permission ; le téléchargement part quelle que soit
-    // la réponse.
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        modele.telecharger(donneesMobiles[0])
+private fun EtatBase(etat: EtatRecherche) {
+    when {
+        etat.chargement -> Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            CircularProgressIndicator()
+            Text(stringResource(R.string.chargement), modifier = Modifier.padding(top = 8.dp))
+        }
+        etat.erreur != null -> Text(
+            stringResource(R.string.erreur_base, etat.erreur),
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
     }
-    val lancer = { mobiles: Boolean ->
-        donneesMobiles[0] = mobiles
-        val aDemander = Build.VERSION.SDK_INT >= 33 && contexte.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        if (aDemander) permission.launch(Manifest.permission.POST_NOTIFICATIONS) else modele.telecharger(mobiles)
+}
+
+/** Le champ de la question : blanc sur la carte sarcelle de l'accueil, encadré sur l'écran des résultats. */
+@Composable
+private fun ChampQuestion(
+    question: String,
+    changer: (String) -> Unit,
+    lancer: () -> Unit,
+    actif: Boolean,
+    surFonce: Boolean,
+    effacer: (() -> Unit)? = null,
+) {
+    val couleurs = if (surFonce) {
+        OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = Color.White,
+            unfocusedContainerColor = Color.White,
+            disabledContainerColor = Color.White,
+            focusedBorderColor = Couleurs.ambre,
+            unfocusedBorderColor = Color.Transparent,
+        )
+    } else {
+        OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = Color.White,
+            unfocusedContainerColor = Color.White,
+            unfocusedBorderColor = Couleurs.trait,
+        )
     }
-    val totalMo = (ModeleSens.TAILLE / 1_000_000).toInt()
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
-        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.modele_titre), style = MaterialTheme.typography.titleSmall)
-            val etat = modele.etat
-            if (etat.enCours) {
-                if (etat.enAttente) {
-                    Text(stringResource(R.string.modele_attente))
-                    LinearProgressIndicator(Modifier.fillMaxWidth())
-                } else {
-                    Text(stringResource(R.string.modele_progression, (etat.recu / 1_000_000).toInt(), totalMo))
-                    LinearProgressIndicator(progress = { etat.recu.toFloat() / etat.total }, modifier = Modifier.fillMaxWidth())
+    OutlinedTextField(
+        value = question,
+        onValueChange = changer,
+        modifier = Modifier.fillMaxWidth(),
+        placeholder = { Text(stringResource(if (surFonce) R.string.accueil_ecrire else R.string.recherche_indice)) },
+        singleLine = true,
+        enabled = actif,
+        shape = RoundedCornerShape(16.dp),
+        colors = couleurs,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { lancer() }),
+        trailingIcon = {
+            Row {
+                if (effacer != null && question.isNotEmpty()) {
+                    IconButton(onClick = effacer) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.effacer)) }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (etat.enAttente) OutlinedButton(onClick = { lancer(true) }) { Text(stringResource(R.string.modele_donnees)) }
-                    TextButton(onClick = modele.annuler) { Text(stringResource(R.string.modele_annuler)) }
-                }
-            } else {
-                Text(stringResource(R.string.modele_texte, totalMo), style = MaterialTheme.typography.bodyMedium)
-                etat.message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-                @OptIn(ExperimentalLayoutApi::class)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { lancer(false) }) { Text(stringResource(R.string.modele_wifi)) }
-                    OutlinedButton(onClick = { lancer(true) }) { Text(stringResource(R.string.modele_donnees)) }
-                    TextButton(onClick = modele.masquer) { Text(stringResource(R.string.modele_plus_tard)) }
+                IconButton(onClick = lancer, enabled = actif && question.isNotBlank()) {
+                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.recherche_bouton), tint = Couleurs.sarcelle)
                 }
             }
+        },
+    )
+}
+
+/**
+ * Langue de la dictée, fin ou annulation pendant l'écoute, raison d'un échec, et d'où passe la voix.
+ * [surFonce] : dans la carte sarcelle de l'accueil.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun EtatDictee(dictee: Dictee, surFonce: Boolean) {
+    val texte = if (surFonce) Color.White else Couleurs.texte
+    val doux = if (surFonce) Color.White.copy(alpha = 0.8f) else Couleurs.texteDoux
+    Column(horizontalAlignment = if (surFonce) Alignment.CenterHorizontally else Alignment.Start, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        dictee.erreur?.let { code ->
+            Text(
+                when (code) {
+                    SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> stringResource(R.string.voix_rien)
+                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> stringResource(R.string.voix_reseau)
+                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> stringResource(R.string.voix_micro_refuse)
+                    else -> stringResource(R.string.voix_erreur, code)
+                },
+                color = if (surFonce) Couleurs.ambre else MaterialTheme.colorScheme.error,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(LangueDictee.ARABE to R.string.voix_arabe, LangueDictee.FRANCAIS to R.string.voix_francais).forEach { (l, libelle) ->
+                // La langue choisie est pleine : celle de Material par défaut se confond avec le fond.
+                FilterChip(
+                    selected = dictee.langue == l,
+                    onClick = { dictee.choisirLangue(l) },
+                    label = { Text(stringResource(libelle)) },
+                    colors = if (surFonce) {
+                        FilterChipDefaults.filterChipColors(
+                            labelColor = Color.White,
+                            selectedContainerColor = Color.White,
+                            selectedLabelColor = Couleurs.sarcelle,
+                        )
+                    } else {
+                        FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = Couleurs.sarcelle,
+                            selectedLabelColor = Color.White,
+                        )
+                    },
+                    border = if (surFonce) FilterChipDefaults.filterChipBorder(true, dictee.langue == l, borderColor = Color.White.copy(alpha = 0.6f)) else null,
+                )
+            }
+        }
+        if (dictee.ecoute || dictee.erreur != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (dictee.ecoute) {
+                    Button(onClick = dictee::finir) { Text(stringResource(R.string.voix_arreter)) }
+                    TextButton(onClick = dictee::arreter) { Text(stringResource(R.string.voix_annuler), color = texte) }
+                } else {
+                    TextButton(onClick = dictee::effacerErreur) { Text(stringResource(R.string.voix_annuler), color = texte) }
+                }
+            }
+            Text(stringResource(R.string.voix_vie_privee), fontSize = 12.sp, color = doux)
         }
     }
 }
 
 /**
  * Clarification « en Tunisie / à l'étranger » (PRD § 5.2). Mise en avant quand les candidates mêlent les deux publics
- * et que le lieu n'est pas connu ; sinon, deux boutons discrets pour changer le lieu choisi ou l'effacer.
+ * et que le lieu n'est pas connu ; sinon, deux pastilles discrètes pour changer le lieu choisi ou l'effacer.
  */
 @Composable
-private fun ChoixDuLieu(lieu: Lieu?, aPreciser: Boolean, telephoneEnFrancais: Boolean, choisir: (Lieu?) -> Unit) {
-    val libelles = if (telephoneEnFrancais) Libelles.FR else Libelles.AR
+private fun ChoixDuLieu(lieu: Lieu?, aPreciser: Boolean, langue: LangueApp, choisir: (Lieu?) -> Unit) {
+    val libelles = if (langue == LangueApp.FR) Libelles.FR else Libelles.AR
     val boutons = @Composable {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(Lieu.TUNISIE to libelles.audienceTunisie, Lieu.ETRANGER to libelles.audienceEtranger)
-                .forEach { (choix, texte) ->
-                    FilterChip(
-                        selected = lieu == choix,
-                        // Toucher le lieu déjà choisi l'efface : toutes les fiches reviennent.
-                        onClick = { choisir(if (lieu == choix) null else choix) },
-                        label = { Text(texte) },
-                    )
-                }
+            listOf(Lieu.TUNISIE to libelles.audienceTunisie, Lieu.ETRANGER to libelles.audienceEtranger).forEach { (choix, texte) ->
+                // Toucher le lieu déjà choisi l'efface : toutes les fiches reviennent.
+                FilterChip(selected = lieu == choix, onClick = { choisir(if (lieu == choix) null else choix) }, label = { Text(texte) })
+            }
         }
     }
     if (aPreciser) {
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.lieu_question), style = MaterialTheme.typography.titleSmall)
-                boutons()
-            }
-        }
+        CarteQuestion(stringResource(R.string.lieu_question)) { boutons() }
     } else if (lieu != null) {
-        boutons()
+        Box(Modifier.padding(horizontal = 16.dp)) { boutons() }
     }
 }
 
-/**
- * Clarification « première fois / renouvellement / perte » (PRD § 5.2), proposée seulement quand les fiches proches
- * couvrent des cas différents. Toucher le cas choisi l'efface.
- */
+/** Clarification « première fois / renouvellement / perte », proposée quand les fiches proches couvrent des cas différents. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ChoixDuCas(cas: Cas?, proposes: List<Cas>, telephoneEnFrancais: Boolean, choisir: (Cas?) -> Unit) {
+private fun ChoixDuCas(cas: Cas?, proposes: List<Cas>, langue: LangueApp, choisir: (Cas?) -> Unit) {
     if (proposes.isEmpty()) return
-    val libelles = if (telephoneEnFrancais) Libelles.FR else Libelles.AR
+    val libelles = if (langue == LangueApp.FR) Libelles.FR else Libelles.AR
     val boutons = @Composable {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             proposes.forEach { choix ->
-                FilterChip(
-                    selected = cas == choix,
-                    onClick = { choisir(if (cas == choix) null else choix) },
-                    label = { Text(libelles.cas(choix)) },
-                )
+                FilterChip(selected = cas == choix, onClick = { choisir(if (cas == choix) null else choix) }, label = { Text(libelles.cas(choix)) })
             }
         }
     }
-    if (cas == null) {
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-            Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(stringResource(R.string.cas_question), style = MaterialTheme.typography.titleSmall)
-                boutons()
-            }
-        }
-    } else {
+    if (cas == null) CarteQuestion(stringResource(R.string.cas_question)) { boutons() } else Box(Modifier.padding(horizontal = 16.dp)) { boutons() }
+}
+
+/** Une question de clarification, sur fond ambre clair : elle se distingue des fiches. */
+@Composable
+private fun CarteQuestion(question: String, boutons: @Composable () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .background(Couleurs.ambreClair, RoundedCornerShape(20.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(question, fontWeight = FontWeight.SemiBold, color = Couleurs.texte)
         boutons()
     }
 }
 
 @Composable
-private fun CarteResultat(apercu: Apercu, telephoneEnFrancais: Boolean, ouvrir: () -> Unit) {
-    val libelles = if (telephoneEnFrancais) Libelles.FR else Libelles.AR
-    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = ouvrir)) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                if (telephoneEnFrancais) apercu.titreFr ?: apercu.titreAr else apercu.titreAr,
-                style = MaterialTheme.typography.titleMedium,
-            )
-            val details = listOfNotNull(apercu.ministereAr, libelles.audience(apercu.audience))
-            Text(
-                details.joinToString(" · "),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+private fun CarteResultat(apercu: Apercu, langue: LangueApp, ouvrir: () -> Unit) {
+    val libelles = if (langue == LangueApp.FR) Libelles.FR else Libelles.AR
+    CarteBlanche(Modifier.fillMaxWidth().padding(horizontal = 16.dp), onClick = ouvrir) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            apercu.ministereAr?.let { Pastille(it) }
+            Pastille(libelles.audience(apercu.audience), Couleurs.fond, Couleurs.texteDoux)
         }
+        Text(titre(apercu, langue), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp)
     }
 }
 
 /** Dalil après une recherche locale (PRD § 6) : bouton, attente, résultats, ou question gardée hors ligne. */
-private fun androidx.compose.foundation.lazy.LazyListScope.partieDalil(
+private fun LazyListScope.partieDalil(
     etat: EtatDalil,
-    telephoneEnFrancais: Boolean,
+    langue: LangueApp,
     chercher: () -> Unit,
     garder: () -> Unit,
     ouvrir: (FicheDalil) -> Unit,
 ) {
+    val marge = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
     when (etat) {
         EtatDalil.Rien -> Unit
         is EtatDalil.Proposer -> item {
-            OutlinedButton(onClick = chercher, modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = chercher, modifier = marge) {
                 Text(stringResource(if (etat.donneesMobiles) R.string.dalil_chercher_mobile else R.string.dalil_chercher))
             }
         }
         EtatDalil.ProposerGarder -> item {
-            OutlinedButton(onClick = garder, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.dalil_garder)) }
+            OutlinedButton(onClick = garder, modifier = marge) { Text(stringResource(R.string.dalil_garder)) }
         }
         EtatDalil.EnCours -> item {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(marge, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.dalil_en_cours))
                 LinearProgressIndicator(Modifier.fillMaxWidth())
             }
         }
-        EtatDalil.Aucun -> item { Text(stringResource(R.string.dalil_aucun)) }
+        EtatDalil.Aucun -> item { Text(stringResource(R.string.dalil_aucun), modifier = marge) }
         is EtatDalil.Erreur -> item {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(marge, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(stringResource(R.string.dalil_erreur, etat.message), color = MaterialTheme.colorScheme.error)
                 TextButton(onClick = chercher) { Text(stringResource(R.string.dalil_reessayer)) }
             }
         }
         EtatDalil.Gardee -> item {
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-                Text(stringResource(R.string.dalil_gardee), modifier = Modifier.padding(12.dp))
-            }
+            Text(
+                stringResource(R.string.dalil_gardee),
+                modifier = marge.background(Couleurs.sarcelleClaire, RoundedCornerShape(20.dp)).padding(16.dp),
+            )
         }
         is EtatDalil.Resultats -> {
-            item { Text(stringResource(R.string.dalil_titre), style = MaterialTheme.typography.titleSmall) }
+            item { TitreDeSection(stringResource(R.string.dalil_titre), Modifier.padding(horizontal = 16.dp)) }
             items(etat.fiches, key = { "dalil-" + it.first.id }) { (trouvee, audience) ->
                 val apercu = Apercu(trouvee.id, "dalil", trouvee.titreAr, null, trouvee.ministereAr.ifEmpty { null }, audience)
-                CarteResultat(apercu, telephoneEnFrancais) { ouvrir(trouvee) }
+                CarteResultat(apercu, langue) { ouvrir(trouvee) }
             }
-        }
-    }
-}
-
-/** Pendant la dictée : langue, fin ou annulation, et d'où passe la voix ; après un échec, pourquoi. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun CarteDictee(dictee: Dictee) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            val code = dictee.erreur
-            if (dictee.ecoute) {
-                Text(stringResource(R.string.voix_ecoute), style = MaterialTheme.typography.bodyMedium)
-                LinearProgressIndicator(Modifier.fillMaxWidth())
-            } else if (code != null) {
-                Text(
-                    when (code) {
-                        android.speech.SpeechRecognizer.ERROR_NO_MATCH, android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT ->
-                            stringResource(R.string.voix_rien)
-                        android.speech.SpeechRecognizer.ERROR_NETWORK, android.speech.SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
-                            stringResource(R.string.voix_reseau)
-                        android.speech.SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> stringResource(R.string.voix_micro_refuse)
-                        else -> stringResource(R.string.voix_erreur, code)
-                    },
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(LangueDictee.ARABE to R.string.voix_arabe, LangueDictee.FRANCAIS to R.string.voix_francais).forEach { (l, texte) ->
-                    // Couleur principale pour la langue choisie : celle par défaut se confond avec le fond de la carte.
-                    FilterChip(
-                        selected = dictee.langue == l,
-                        onClick = { dictee.demarrer(l) },
-                        label = { Text(stringResource(texte)) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.primary,
-                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                        ),
-                    )
-                }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (dictee.ecoute) {
-                    Button(onClick = dictee::finir) { Text(stringResource(R.string.voix_arreter)) }
-                    TextButton(onClick = dictee::arreter) { Text(stringResource(R.string.voix_annuler)) }
-                } else {
-                    TextButton(onClick = dictee::effacerErreur) { Text(stringResource(R.string.voix_annuler)) }
-                }
-            }
-            Text(
-                stringResource(R.string.voix_vie_privee),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
         }
     }
 }
