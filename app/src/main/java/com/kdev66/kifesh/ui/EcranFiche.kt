@@ -5,6 +5,10 @@ import androidx.compose.material3.TextButton
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -74,7 +78,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Écran de fiche (PRD § 9), direction D : en-tête sarcelle, chiffres clés, pièces à cocher, sections en cartes, fiches
+ * Écran de fiche (PRD § 9), direction A « Chaux et bleu » : en-tête bleu, chiffres clés, pièces à cocher, sections en cartes, fiches
  * proches. Le texte de la source reste tel quel ; la source, les dates et l'avertissement sont toujours en bas.
  * La langue du contenu se choisit à part de celle de l'interface (une fiche peut n'exister qu'en arabe).
  */
@@ -101,8 +105,8 @@ fun EcranFiche(
     IconesClairesDansLaBarreDEtat()
 
     Column(Modifier.fillMaxSize().background(Couleurs.fond)) {
-        // Bande sarcelle fixe sous la barre d'état : les icônes blanches restent lisibles quand l'en-tête défile.
-        Spacer(Modifier.fillMaxWidth().background(Couleurs.sarcelle).windowInsetsTopHeight(WindowInsets.statusBars))
+        // Bande bleue fixe sous la barre d'état : les icônes blanches restent lisibles quand l'en-tête défile.
+        Spacer(Modifier.fillMaxWidth().background(Couleurs.primaire).windowInsetsTopHeight(WindowInsets.statusBars))
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item {
                 EnTeteFiche(titre, ministere, libelles.audience(fiche.audience), direction, retour) {
@@ -119,15 +123,15 @@ fun EcranFiche(
                             Button(
                                 onClick = { ouvrirLien(url) },
                                 modifier = Modifier.fillMaxWidth(),
-                                colors = ButtonDefaults.buttonColors(containerColor = Couleurs.ambre, contentColor = Couleurs.surAmbre),
+                                colors = ButtonDefaults.buttonColors(containerColor = Couleurs.accent, contentColor = Couleurs.surAccent),
                             ) { Text(libelles.enLigne, fontWeight = FontWeight.SemiBold) }
                         }
                         note?.let {
                             Column(
-                                Modifier.fillMaxWidth().background(Couleurs.ambreClair, RoundedCornerShape(20.dp)).padding(16.dp),
+                                Modifier.fillMaxWidth().background(Couleurs.accentClair, RoundedCornerShape(20.dp)).padding(16.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
-                                Text(libelles.note, fontWeight = FontWeight.SemiBold, color = Couleurs.ambreFonce, fontSize = 13.sp)
+                                Text(libelles.note, fontWeight = FontWeight.SemiBold, color = Couleurs.accentFonce, fontSize = 13.sp)
                                 Text(it, style = MaterialTheme.typography.bodyMedium)
                             }
                         }
@@ -159,6 +163,7 @@ fun EcranFiche(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EnTeteFiche(
     titre: String,
@@ -171,7 +176,7 @@ private fun EnTeteFiche(
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Couleurs.sarcelle, RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
+            .background(Couleurs.primaire, RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
             .padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 22.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -185,9 +190,9 @@ private fun EnTeteFiche(
         CompositionLocalProvider(LocalLayoutDirection provides direction) {
             Column(Modifier.fillMaxWidth().padding(start = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(titre, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold, lineHeight = 30.sp)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     ministere?.let { Pastille(it, Color.White.copy(alpha = 0.18f), Color.White) }
-                    Pastille(audience, Couleurs.ambre, Couleurs.surAmbre)
+                    Pastille(audience, Couleurs.accent, Couleurs.surAccent)
                 }
             }
         }
@@ -205,9 +210,17 @@ private fun ChiffresCles(sections: Sections, libelles: Libelles, direction: Layo
     if (chiffres.isEmpty()) return
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(chiffres) { (icone, libelle, valeur) ->
+            itemsIndexed(chiffres) { i, (icone, libelle, valeur) ->
+                // Pièces en bleu, délai en terracotta, étapes en sable : chaque chiffre a sa pastille.
+                val (fond, trait) = listOf(
+                    Couleurs.primaireClaire to Couleurs.primaire,
+                    Couleurs.accentClair to Couleurs.accent,
+                    Couleurs.teintes[1],
+                )[i % 3]
                 CarteBlanche(Modifier.width(132.dp)) {
-                    Icon(painterResource(icone), contentDescription = null, tint = Couleurs.sarcelle, modifier = Modifier.size(22.dp))
+                    Box(Modifier.size(36.dp).background(fond, CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(painterResource(icone), contentDescription = null, tint = trait, modifier = Modifier.size(20.dp))
+                    }
                     Text(valeur, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Couleurs.texte)
                     Text(libelle, fontSize = 12.sp, color = Couleurs.texteDoux, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
@@ -222,7 +235,7 @@ private fun CartePieces(titre: String, pieces: List<String>, dossier: Dossier?, 
     val coches = dossier?.coches.orEmpty().filter { it < pieces.size }
     CarteBlanche(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(titre, fontWeight = FontWeight.SemiBold, color = Couleurs.sarcelle, modifier = Modifier.weight(1f))
+            Text(titre, fontWeight = FontWeight.SemiBold, color = Couleurs.primaire, modifier = Modifier.weight(1f))
             Text(
                 if (francais) "${coches.size}/${pieces.size} prêtes" else "${coches.size}/${pieces.size} جاهزة",
                 fontSize = 13.sp,
@@ -239,7 +252,7 @@ private fun CartePieces(titre: String, pieces: List<String>, dossier: Dossier?, 
                 Checkbox(
                     checked = cochee,
                     onCheckedChange = { basculer(i, pieces.size) },
-                    colors = CheckboxDefaults.colors(checkedColor = Couleurs.sarcelle),
+                    colors = CheckboxDefaults.colors(checkedColor = Couleurs.primaire),
                 )
                 Text(
                     piece,
@@ -266,15 +279,15 @@ private fun SectionsDeFiche(sections: Sections, libelles: Libelles) {
 private fun Liste(titre: String, elements: List<String>, numerotee: Boolean = false) {
     if (elements.isEmpty()) return
     CarteBlanche(Modifier.fillMaxWidth()) {
-        Text(titre, fontWeight = FontWeight.SemiBold, color = Couleurs.sarcelle)
+        Text(titre, fontWeight = FontWeight.SemiBold, color = Couleurs.primaire)
         elements.forEachIndexed { i, texte ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (numerotee) {
-                    Box(Modifier.size(24.dp).background(Couleurs.sarcelleClaire, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
-                        Text("${i + 1}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Couleurs.sarcelle)
+                    Box(Modifier.size(24.dp).background(Couleurs.primaireClaire, RoundedCornerShape(50)), contentAlignment = Alignment.Center) {
+                        Text("${i + 1}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Couleurs.primaire)
                     }
                 } else {
-                    Text("•", color = Couleurs.sarcelle, fontWeight = FontWeight.Bold)
+                    Text("•", color = Couleurs.primaire, fontWeight = FontWeight.Bold)
                 }
                 Text(texte, style = MaterialTheme.typography.bodyMedium)
             }
@@ -286,7 +299,7 @@ private fun Liste(titre: String, elements: List<String>, numerotee: Boolean = fa
 private fun Paragraphe(titre: String, texte: String) {
     if (texte.isBlank()) return
     CarteBlanche(Modifier.fillMaxWidth()) {
-        Text(titre, fontWeight = FontWeight.SemiBold, color = Couleurs.sarcelle)
+        Text(titre, fontWeight = FontWeight.SemiBold, color = Couleurs.primaire)
         Text(texte, style = MaterialTheme.typography.bodyMedium)
     }
 }
@@ -372,7 +385,7 @@ private fun Lien(texte: String, ouvrir: () -> Unit) {
         texte,
         fontSize = 12.sp,
         textDecoration = TextDecoration.Underline,
-        color = Couleurs.sarcelle,
+        color = Couleurs.primaire,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.clickable(onClick = ouvrir),
@@ -401,7 +414,7 @@ fun ouvreurDeLien(): (String) -> Unit {
 }
 
 /**
- * Icônes blanches dans la barre d'état tant que la fiche (en-tête sarcelle) est affichée ; les icônes sombres
+ * Icônes blanches dans la barre d'état tant que la fiche (en-tête bleu) est affichée ; les icônes sombres
  * reviennent en la quittant. La vue garde l'activité comme contexte (LocalContext est remplacé pour la langue).
  */
 @Composable

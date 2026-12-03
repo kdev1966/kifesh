@@ -44,7 +44,7 @@ fun EcranReglages(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { Text(stringResource(R.string.onglet_reglages), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Couleurs.sarcelle) }
+        item { Text(stringResource(R.string.onglet_reglages), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Couleurs.primaire) }
         item {
             CarteBlanche(Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.reglages_langue), fontWeight = FontWeight.SemiBold)
@@ -135,5 +135,5 @@ fun MessageVerification(etat: EtatVerification, fiche: Boolean = false) {
                 if (etat.bilan.injoignable) " " + stringResource(R.string.verif_interrompue) else ""
         }
     }
-    Text(texte, fontSize = 13.sp, color = Couleurs.sarcelle, fontWeight = FontWeight.Medium)
+    Text(texte, fontSize = 13.sp, color = Couleurs.primaire, fontWeight = FontWeight.Medium)
 }

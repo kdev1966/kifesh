@@ -33,13 +33,13 @@ fun EcranDossiers(dossiers: List<Pair<Apercu, Dossier>>, langue: LangueApp, ouvr
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text(stringResource(R.string.onglet_dossiers), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Couleurs.sarcelle)
+            Text(stringResource(R.string.onglet_dossiers), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Couleurs.primaire)
         }
         if (dossiers.isEmpty()) {
             item {
                 CarteBlanche(Modifier.fillMaxWidth()) {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Icon(painterResource(R.drawable.ic_dossier), contentDescription = null, tint = Couleurs.sarcelle, modifier = Modifier.size(40.dp))
+                        Icon(painterResource(R.drawable.ic_dossier), contentDescription = null, tint = Couleurs.primaire, modifier = Modifier.size(40.dp))
                         Text(stringResource(R.string.dossiers_vide), textAlign = TextAlign.Center, color = Couleurs.texteDoux)
                     }
                 }

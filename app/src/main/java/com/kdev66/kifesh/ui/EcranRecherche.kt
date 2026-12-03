@@ -7,6 +7,13 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -98,7 +105,7 @@ class ActionsRecherche(
 )
 
 /**
- * Accueil (direction D, micro de la direction B) tant qu'aucune question n'est cherchée ; ensuite la question en haut,
+ * Accueil (direction A « Chaux et bleu », grand micro sous l'arche) tant qu'aucune question n'est cherchée ; ensuite la question en haut,
  * les clarifications, les fiches proches et Dalil. Le retour arrière ramène à l'accueil.
  */
 @Composable
@@ -178,7 +185,7 @@ fun EcranRecherche(etat: EtatRecherche, actions: ActionsRecherche, langue: Langu
                     }
                     if (dictee.disponible) {
                         IconButton(onClick = dicter, enabled = pret && !dictee.ecoute) {
-                            Icon(painterResource(R.drawable.ic_micro), contentDescription = stringResource(R.string.voix_bouton), tint = Couleurs.sarcelle)
+                            Icon(painterResource(R.drawable.ic_micro), contentDescription = stringResource(R.string.voix_bouton), tint = Couleurs.primaire)
                         }
                     }
                 }
@@ -233,7 +240,7 @@ private fun EtatBase(etat: EtatRecherche) {
     }
 }
 
-/** Le champ de la question : blanc sur la carte sarcelle de l'accueil, encadré sur l'écran des résultats. */
+/** Le champ de la question : blanc sur l'arche bleue de l'accueil, encadré sur l'écran des résultats. */
 @Composable
 private fun ChampQuestion(
     question: String,
@@ -248,7 +255,7 @@ private fun ChampQuestion(
             focusedContainerColor = Color.White,
             unfocusedContainerColor = Color.White,
             disabledContainerColor = Color.White,
-            focusedBorderColor = Couleurs.ambre,
+            focusedBorderColor = Couleurs.accent,
             unfocusedBorderColor = Color.Transparent,
         )
     } else {
@@ -275,7 +282,7 @@ private fun ChampQuestion(
                     IconButton(onClick = effacer) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.effacer)) }
                 }
                 IconButton(onClick = lancer, enabled = actif && question.isNotBlank()) {
-                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.recherche_bouton), tint = Couleurs.sarcelle)
+                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.recherche_bouton), tint = Couleurs.primaire)
                 }
             }
         },
@@ -284,7 +291,7 @@ private fun ChampQuestion(
 
 /**
  * Fin ou annulation pendant l'écoute, raison d'un échec, et d'où passe la voix ; la dictée se fait dans la langue
- * de l'interface. [surFonce] : dans la carte sarcelle de l'accueil.
+ * de l'interface. [surFonce] : dans l'arche bleue de l'accueil.
  */
 @Composable
 fun EtatDictee(dictee: Dictee, surFonce: Boolean) {
@@ -299,7 +306,7 @@ fun EtatDictee(dictee: Dictee, surFonce: Boolean) {
                     SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> stringResource(R.string.voix_micro_refuse)
                     else -> stringResource(R.string.voix_erreur, code)
                 },
-                color = if (surFonce) Couleurs.ambre else MaterialTheme.colorScheme.error,
+                color = if (surFonce) Couleurs.accent else MaterialTheme.colorScheme.error,
                 fontWeight = FontWeight.SemiBold,
             )
         }
@@ -355,14 +362,14 @@ private fun ChoixDuCas(cas: Cas?, proposes: List<Cas>, langue: LangueApp, choisi
     if (cas == null) CarteQuestion(stringResource(R.string.cas_question)) { boutons() } else Box(Modifier.padding(horizontal = 16.dp)) { boutons() }
 }
 
-/** Une question de clarification, sur fond ambre clair : elle se distingue des fiches. */
+/** Une question de clarification, sur fond terracotta clair : elle se distingue des fiches. */
 @Composable
 private fun CarteQuestion(question: String, boutons: @Composable () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .background(Couleurs.ambreClair, RoundedCornerShape(20.dp))
+            .background(Couleurs.accentClair, RoundedCornerShape(20.dp))
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -372,10 +379,12 @@ private fun CarteQuestion(question: String, boutons: @Composable () -> Unit) {
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 private fun CarteResultat(apercu: Apercu, langue: LangueApp, ouvrir: () -> Unit) {
     val libelles = if (langue == LangueApp.FR) Libelles.FR else Libelles.AR
     CarteBlanche(Modifier.fillMaxWidth().padding(horizontal = 16.dp), onClick = ouvrir) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Les pastilles passent à la ligne plutôt que de se tasser à côté d'un long nom de ministère.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             ministere(apercu, langue)?.let { Pastille(it) }
             Pastille(libelles.audience(apercu.audience), Couleurs.fond, Couleurs.texteDoux)
         }
@@ -398,46 +407,79 @@ private fun CarteEnBref(fiche: Fiche, apercu: Apercu, langue: LangueApp, ouvrir:
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
-            .background(Couleurs.sarcelleClaire, RoundedCornerShape(20.dp))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .clip(RoundedCornerShape(26.dp))
+            .background(Couleurs.carte)
+            .border(1.dp, Couleurs.trait, RoundedCornerShape(26.dp)),
     ) {
-        Pastille(stringResource(R.string.recap_titre), Couleurs.sarcelle, Color.White)
-        Text(titre(apercu, langue), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp, color = Couleurs.texte)
-        ministere(apercu, langue)?.let { Text(it, fontSize = 13.sp, color = Couleurs.texteDoux) }
-        r.phrase?.let {
-            Text(it, fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.Medium, color = Couleurs.sarcelleFoncee)
+        // Le bandeau bleu : la réponse elle-même, en une phrase.
+        Column(
+            Modifier.fillMaxWidth().background(Couleurs.primaire).padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Pastille(stringResource(R.string.recap_titre), Couleurs.fond, Couleurs.primaire)
+            Text(
+                r.phrase ?: titre(apercu, langue),
+                fontSize = 20.sp,
+                lineHeight = 29.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White,
+            )
         }
-        CompositionLocalProvider(LocalLayoutDirection provides if (contenuFr) LayoutDirection.Ltr else LayoutDirection.Rtl) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                r.lieu?.let { LigneEnBref(if (contenuFr) Libelles.FR.lieu else Libelles.AR.lieu, it) }
-                if (r.premieresPieces.isNotEmpty()) {
-                    Text(
-                        if (contenuFr) Libelles.FR.documents else Libelles.AR.documents,
-                        fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Couleurs.texteDoux,
-                    )
-                    r.premieresPieces.forEach { Text("• $it", fontSize = 14.sp, lineHeight = 20.sp, color = Couleurs.texte) }
-                    val reste = r.pieces - r.premieresPieces.size
-                    if (reste > 0) {
-                        Text(stringResource(R.string.pieces_en_plus, reste), fontSize = 13.sp, color = Couleurs.texteDoux)
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (r.phrase != null) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(titre(apercu, langue), fontSize = 15.sp, fontWeight = FontWeight.Medium, lineHeight = 21.sp, color = Couleurs.texte)
+                    ministere(apercu, langue)?.let { Text(it, fontSize = 13.sp, color = Couleurs.texteDoux) }
+                }
+            }
+            CompositionLocalProvider(LocalLayoutDirection provides if (contenuFr) LayoutDirection.Ltr else LayoutDirection.Rtl) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    r.lieu?.let { lieu ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Icon(
+                                painterResource(R.drawable.ic_lieu),
+                                contentDescription = if (contenuFr) Libelles.FR.lieu else Libelles.AR.lieu,
+                                tint = Couleurs.accent,
+                                modifier = Modifier.size(18.dp).padding(top = 1.dp),
+                            )
+                            Text(lieu, fontSize = 14.sp, lineHeight = 21.sp, color = Couleurs.texte)
+                        }
+                    }
+                    if (r.premieresPieces.isNotEmpty()) {
+                        HorizontalDivider(color = Couleurs.trait)
+                        Text(
+                            if (contenuFr) Libelles.FR.documents else Libelles.AR.documents,
+                            fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Couleurs.texteDoux,
+                        )
+                        r.premieresPieces.forEachIndexed { i, piece -> PieceNumerotee(i + 1, piece) }
+                        val reste = r.pieces - r.premieresPieces.size
+                        if (reste > 0) {
+                            Text(stringResource(R.string.pieces_en_plus, reste), fontSize = 13.sp, color = Couleurs.texteDoux)
+                        }
                     }
                 }
             }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Button(onClick = ouvrir) { Text(stringResource(R.string.voir_fiche), fontWeight = FontWeight.SemiBold) }
+            Button(
+                onClick = ouvrir,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Couleurs.accent, contentColor = Couleurs.surAccent),
+            ) { Text(stringResource(R.string.voir_fiche), fontWeight = FontWeight.SemiBold, fontSize = 15.sp) }
             r.enLigne?.let { url ->
-                OutlinedButton(onClick = { ouvrirLien(url) }) { Text(libelles.enLigne) }
+                OutlinedButton(onClick = { ouvrirLien(url) }, modifier = Modifier.fillMaxWidth()) { Text(libelles.enLigne) }
             }
         }
     }
 }
 
+/** Une pièce de « La réponse en bref », précédée de son numéro dans une pastille bleu clair. */
 @Composable
-private fun LigneEnBref(libelle: String, texte: String) {
-    Column {
-        Text(libelle, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Couleurs.texteDoux)
-        Text(texte, fontSize = 14.sp, lineHeight = 20.sp, color = Couleurs.texte)
+private fun PieceNumerotee(numero: Int, texte: String) {
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.size(24.dp).background(Couleurs.primaireClaire, CircleShape), contentAlignment = Alignment.Center) {
+            Text("$numero", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Couleurs.primaire)
+        }
+        Text(texte, fontSize = 14.sp, lineHeight = 21.sp, color = Couleurs.texte, modifier = Modifier.weight(1f))
     }
 }
 
@@ -476,7 +518,7 @@ private fun LazyListScope.partieDalil(
         EtatDalil.Gardee -> item {
             Text(
                 stringResource(R.string.dalil_gardee),
-                modifier = marge.background(Couleurs.sarcelleClaire, RoundedCornerShape(20.dp)).padding(16.dp),
+                modifier = marge.background(Couleurs.primaireClaire, RoundedCornerShape(20.dp)).padding(16.dp),
             )
         }
         is EtatDalil.Resultats -> {
