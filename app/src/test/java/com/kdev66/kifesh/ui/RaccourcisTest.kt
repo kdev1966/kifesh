@@ -54,6 +54,20 @@ class RaccourcisTest {
     }
 
     @Test
+    fun `les aperçus portent le ministère en français, et la pastille suit la langue`() {
+        val apercus = depot.apercus(Raccourcis.essentielles)
+        assertEquals(Raccourcis.essentielles.size, apercus.size)
+        apercus.values.forEach { a ->
+            assertNotNull("${a.id} sans ministère en français", a.ministereFr)
+            assertEquals(a.ministereFr, ministere(a, LangueApp.FR))
+            assertEquals(a.ministereAr, ministere(a, LangueApp.AR))
+        }
+        // Fiche Dalil trouvée en ligne : seulement l'arabe, gardé en français aussi.
+        val enLigne = apercus.values.first().copy(ministereFr = null)
+        assertEquals(enLigne.ministereAr, ministere(enLigne, LangueApp.FR))
+    }
+
+    @Test
     fun `le délai court garde le premier nombre et son unité`() {
         assertEquals("15 يوما", delaiCourt("في أجل 15 يوما من تاريخ الإيداع"))
         assertEquals("8 jours", delaiCourt("Sous 8 jours ouvrables"))

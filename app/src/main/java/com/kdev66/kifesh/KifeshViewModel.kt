@@ -373,7 +373,7 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
         essentielles = withContext(Dispatchers.IO) {
             Raccourcis.essentielles.mapNotNull { id ->
                 entrepot.depot.fiche(id)?.let { f ->
-                    Essentielle(Apercu(f.id, f.source, f.titreAr, f.titreFr, f.ministereAr, f.audience), resume(f.sectionsAr))
+                    Essentielle(Apercu(f.id, f.source, f.titreAr, f.titreFr, f.ministereAr, f.audience, f.ministereFr), resume(f.sectionsAr))
                 }
             }
         }

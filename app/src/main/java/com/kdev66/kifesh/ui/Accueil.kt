@@ -188,7 +188,7 @@ fun CarrouselEssentielles(liste: List<Essentielle>, langue: LangueApp, ouvrir: (
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(liste, key = { it.apercu.id }) { e ->
                 CarteBlanche(Modifier.width(240.dp), onClick = { ouvrir(e.apercu.id) }) {
-                    e.apercu.ministereAr?.let { Pastille(it) }
+                    ministere(e.apercu, langue)?.let { Pastille(it) }
                     Text(
                         titre(e.apercu, langue),
                         fontSize = 15.sp,
@@ -235,6 +235,9 @@ fun CarteDossier(apercu: Apercu, dossier: Dossier, langue: LangueApp, ouvrir: ()
 
 /** Titre d'une fiche dans la langue de l'interface, l'arabe à défaut de traduction. */
 fun titre(apercu: Apercu, langue: LangueApp) = if (langue == LangueApp.FR) apercu.titreFr ?: apercu.titreAr else apercu.titreAr
+
+/** Ministère dans la langue de l'interface, l'arabe à défaut de traduction ; `null` si la fiche n'en a pas. */
+fun ministere(apercu: Apercu, langue: LangueApp) = if (langue == LangueApp.FR) apercu.ministereFr ?: apercu.ministereAr else apercu.ministereAr
 
 @Composable
 fun PiedAccueil() {

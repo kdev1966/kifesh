@@ -2,6 +2,8 @@
 <!-- Langue par défaut : arabe. Le français est dans values-fr. -->
 <resources>
     <string name="app_name">Kifesh</string>
+    <!-- Nom sous l'icône ; la version de mise au point le remplace (src/debug) pour ne pas confondre les deux apps. -->
+    <string name="nom_lanceur">Kifesh</string>
     <string name="recherche_titre">كيفاش ؟</string>
     <string name="recherche_indice">مثال: كيفاش نخرج الباسبور</string>
     <string name="recherche_bouton">ابحث</string>

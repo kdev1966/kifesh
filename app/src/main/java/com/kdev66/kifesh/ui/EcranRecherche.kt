@@ -384,7 +384,7 @@ private fun CarteResultat(apercu: Apercu, langue: LangueApp, ouvrir: () -> Unit)
     val libelles = if (langue == LangueApp.FR) Libelles.FR else Libelles.AR
     CarteBlanche(Modifier.fillMaxWidth().padding(horizontal = 16.dp), onClick = ouvrir) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            apercu.ministereAr?.let { Pastille(it) }
+            ministere(apercu, langue)?.let { Pastille(it) }
             Pastille(libelles.audience(apercu.audience), Couleurs.fond, Couleurs.texteDoux)
         }
         Text(titre(apercu, langue), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp)

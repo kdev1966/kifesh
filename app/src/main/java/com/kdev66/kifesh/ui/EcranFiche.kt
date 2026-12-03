@@ -141,7 +141,7 @@ fun EcranFiche(
                         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             items(proches, key = { it.id }) { apercu ->
                                 CarteBlanche(Modifier.width(220.dp), onClick = { ouvrir(apercu.id) }) {
-                                    apercu.ministereAr?.let { Pastille(it) }
+                                    ministere(apercu, langue)?.let { Pastille(it) }
                                     Text(titre(apercu, langue), fontWeight = FontWeight.SemiBold, maxLines = 3, overflow = TextOverflow.Ellipsis)
                                 }
                             }

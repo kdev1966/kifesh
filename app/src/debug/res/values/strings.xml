@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Version de mise au point (paquet com.kdev66.kifesh.debug) : un autre nom sous l'icône que celle du store. -->
+<resources>
+    <string name="nom_lanceur">Kifesh dev</string>
+</resources>
