@@ -77,6 +77,8 @@ data class Apercu(
     val titreFr: String?,
     val ministereAr: String?,
     val audience: String,
+    /** Ministère en français ; absent pour une fiche Dalil trouvée en ligne (seulement l'arabe). */
+    val ministereFr: String? = null,
 )
 
 class DepotFiches(private val lecteur: Lecteur) {
@@ -115,9 +117,9 @@ class DepotFiches(private val lecteur: Lecteur) {
         if (ids.isEmpty()) return emptyMap()
         val marques = ids.joinToString(",") { "?" }
         return lecteur.lignes(
-            "SELECT id, source, title_ar, title_fr, ministry_ar, audience FROM procedures WHERE id IN ($marques)",
+            "SELECT id, source, title_ar, title_fr, ministry_ar, audience, ministry_fr FROM procedures WHERE id IN ($marques)",
             ids,
-        ) { l -> Apercu(l.texte(0)!!, l.texte(1)!!, l.texte(2)!!, l.texte(3), l.texte(4), l.texte(5)!!) }
+        ) { l -> Apercu(l.texte(0)!!, l.texte(1)!!, l.texte(2)!!, l.texte(3), l.texte(4), l.texte(5)!!, l.texte(6)?.ifBlank { null }) }
             .associateBy { it.id }
     }
 }
