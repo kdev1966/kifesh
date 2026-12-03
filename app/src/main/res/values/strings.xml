@@ -79,4 +79,22 @@
     <string name="voir_fiche">شوف البطاقة الكاملة</string>
     <string name="autres_demarches">إجراءات أخرى قريبة:</string>
     <string name="pieces_en_plus">+ %1$d أخرى في البطاقة</string>
+    <string name="donnees_titre">البيانات</string>
+    <string name="donnees_texte">البطاقات موجودة في التطبيق، وقاعدة جديدة توصل مع كل تحديث للتطبيق في kdev Store. بطاقات dalil.gov.tn اللي تحلّهم يتثبّتو وحدهم مرة في النهار في الويفي، كي يفوت عليهم أكثر من 30 يوم.</string>
+    <string name="donnees_base_datee">قاعدة %1$s · %2$d بطاقة</string>
+    <string name="donnees_base">%1$d بطاقة في القاعدة</string>
+    <string name="donnees_suivies">بطاقات Dalil اللي حليتها: %1$d، و%2$d بطاقة جات من dalil.gov.tn</string>
+    <string name="donnees_derniere">آخر تثبّت: %1$s</string>
+    <string name="donnees_jamais">ما تثبّتناش في dalil.gov.tn مازال</string>
+    <string name="donnees_verifier">تحديث</string>
+    <string name="verif_en_cours">نتثبّت في dalil.gov.tn…</string>
+    <string name="verif_hors_ligne">ما فماش إنترنت.</string>
+    <string name="verif_aucune">ما حليت حتى بطاقة من Dalil مازال: اللي تحلّهم يتتبّعو.</string>
+    <string name="verif_injoignable">dalil.gov.tn ما جاوبش، عاود من بعد.</string>
+    <string name="verif_interrompue">(dalil.gov.tn وقف يجاوب، الباقي من بعد.)</string>
+    <string name="verif_bilan">تثبّتنا في %1$d · تبدّلت: %2$d</string>
+    <string name="fiche_verifier">تحديث</string>
+    <string name="fiche_a_jour">البطاقة كيف dalil.gov.tn.</string>
+    <string name="fiche_mise_a_jour">البطاقة تحدّثت توّا من dalil.gov.tn.</string>
+    <string name="fiche_avec_app">البطاقة هذي تتحدّث مع تحديثات التطبيق (kdev Store).</string>
 </resources>

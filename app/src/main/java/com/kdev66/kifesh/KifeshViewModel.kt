@@ -13,9 +13,11 @@ import com.kdev66.kifesh.dalil.RafraichissementDalil
 import com.kdev66.kifesh.dalil.RechercheEnAttente
 import com.kdev66.kifesh.dalil.Reseau
 import com.kdev66.kifesh.donnees.Apercu
+import com.kdev66.kifesh.donnees.BilanDalil
 import com.kdev66.kifesh.donnees.Dossier
 import com.kdev66.kifesh.donnees.Dossiers
 import com.kdev66.kifesh.donnees.Entrepot
+import com.kdev66.kifesh.donnees.EtatDonnees
 import com.kdev66.kifesh.donnees.Fiche
 import com.kdev66.kifesh.llm.EtatTelechargement
 import com.kdev66.kifesh.llm.ModeleSens
@@ -55,6 +57,16 @@ sealed interface EtatDalil {
 /** Une démarche essentielle de l'accueil, avec ses chiffres clés. */
 data class Essentielle(val apercu: Apercu, val resume: Resume)
 
+/** Vérification sur dalil.gov.tn demandée à la main (réglages ou fiche). */
+sealed interface EtatVerification {
+    data object Rien : EtatVerification
+    data object EnCours : EtatVerification
+    data object HorsLigne : EtatVerification
+    /** Aucune fiche Dalil ouverte : rien à vérifier. */
+    data object AucuneFiche : EtatVerification
+    data class Fini(val bilan: BilanDalil) : EtatVerification
+}
+
 /**
  * État de l'écran : question, résultats, fiche ouverte, modèle de sens, Dalil. La base, la recherche et le cache sont
  * dans l'[Entrepot], partagé avec les tâches de fond. Rien de lourd sur le fil principal.
@@ -93,6 +105,18 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
 
     /** Pièces cochées de la fiche ouverte. */
     var dossierFiche by mutableStateOf<Dossier?>(null)
+        private set
+
+    /** Vérification de la fiche affichée sur dalil.gov.tn ; remise à zéro à chaque fiche ouverte. */
+    var verificationFiche by mutableStateOf<EtatVerification>(EtatVerification.Rien)
+        private set
+
+    /** Ce que les réglages montrent des données, et la vérification lancée depuis eux. */
+    var donnees by mutableStateOf<EtatDonnees?>(null)
+        private set
+    var derniereVerification by mutableStateOf<Long?>(null)
+        private set
+    var verificationDonnees by mutableStateOf<EtatVerification>(EtatVerification.Rien)
         private set
 
     /** Où est la personne ; `null` = pas encore dit. Gardé d'une session à l'autre. */
@@ -333,9 +357,53 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
     /** Affiche la fiche ; une fiche Dalil ouverte est suivie pour le rafraîchissement (PRD § 6). */
     private suspend fun ouvrirFiche(ouverte: Fiche) {
         dossierFiche = dossiers.lire(ouverte.id)
+        if (fiche?.id != ouverte.id) verificationFiche = EtatVerification.Rien
         fiche = ouverte
         if (ouverte.source == "dalil") {
             withContext(Dispatchers.IO) { entrepot.cache.marquerConsultee(ouverte.id, System.currentTimeMillis() / 1000) }
+        }
+    }
+
+    /** Relit la fiche affichée sur dalil.gov.tn, à la demande (tout réseau : la personne l'a demandé). */
+    fun verifierFiche() {
+        val affichee = fiche?.takeIf { it.source == "dalil" } ?: return
+        verifier({ verificationFiche = it }) {
+            val bilan = entrepot.verifierSurDalil(listOf(affichee.id))
+            if (bilan.changees > 0 && fiche?.id == affichee.id) {
+                withContext(Dispatchers.IO) { entrepot.depot.fiche(affichee.id) }?.let { fiche = it }
+            }
+            bilan
+        }
+    }
+
+    /** Relit les données à montrer dans les réglages. */
+    fun chargerDonnees() {
+        viewModelScope.launch {
+            entrepot.ouvrir()
+            donnees = withContext(Dispatchers.IO) { entrepot.cache.etat() }
+            derniereVerification = entrepot.derniereVerification
+        }
+    }
+
+    /** Vérifie maintenant toutes les fiches Dalil déjà ouvertes (les plus récentes d'abord). */
+    fun verifierDonnees() {
+        verifier({ verificationDonnees = it }) {
+            val ids = withContext(Dispatchers.IO) { entrepot.cache.aRafraichir(System.currentTimeMillis() / 1000 + 1, 0) }
+                .take(VERIFICATIONS_MAX)
+            if (ids.isEmpty()) null else entrepot.verifierSurDalil(ids)
+        }
+    }
+
+    private fun verifier(etat: (EtatVerification) -> Unit, travail: suspend () -> BilanDalil?) {
+        if (Reseau.actuel(getApplication()) == Reseau.AUCUN) {
+            etat(EtatVerification.HorsLigne)
+            return
+        }
+        etat(EtatVerification.EnCours)
+        viewModelScope.launch {
+            val bilan = travail()
+            etat(if (bilan == null) EtatVerification.AucuneFiche else EtatVerification.Fini(bilan))
+            chargerDonnees()
         }
     }
 
@@ -395,6 +463,11 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
 
     private companion object {
         const val TAG = "Kifesh"
+        /**
+         * Fiches relues au plus par « Vérifier maintenant » : cinq petites requêtes chacune, une par seconde (politesse
+         * envers Dalil), soit moins d'une minute ; les autres attendent la tâche quotidienne.
+         */
+        private const val VERIFICATIONS_MAX = 10
         const val CLE_LIEU = "lieu"
         const val CLE_LANGUE = "langue"
         const val CLE_MODELE_PLUS_TARD = "modele_plus_tard"

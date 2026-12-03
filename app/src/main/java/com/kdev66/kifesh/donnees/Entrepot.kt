@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.io.IOException
 
 /**
  * Ce que l'écran et les tâches de fond partagent : la base ouverte une seule fois, la recherche (reconstruite après
@@ -94,6 +95,47 @@ class Entrepot private constructor(private val context: Context) {
         _revision.value++
     }
 
+    /**
+     * Relit ces fiches Dalil sur dalil.gov.tn (PRD § 6) : une fiche changée remplace sa copie (avec son vecteur), une
+     * fiche identique garde la sienne et sa date de collecte avance. S'arrête à la première erreur de réseau.
+     */
+    suspend fun verifierSurDalil(ids: List<String>): BilanDalil {
+        ouvrir()
+        var verifiees = 0
+        val changees = mutableListOf<FicheDalil>()
+        val identiques = mutableListOf<String>()
+        var injoignable = false
+        for (id in ids) {
+            val ancienne = withContext(Dispatchers.IO) { cache.ficheDalil(id) } ?: continue
+            val nouvelle = try {
+                dalil.rafraichir(ancienne)
+            } catch (e: IOException) {
+                Log.i(TAG, "Dalil injoignable : ${e.message}")
+                injoignable = true
+                break
+            } catch (e: IllegalStateException) {
+                Log.w(TAG, "$id : réponse inattendue de Dalil (${e.message}), copie gardée")
+                continue
+            }
+            verifiees++
+            if (nouvelle == ancienne) identiques += id else changees += nouvelle
+        }
+        val maintenant = System.currentTimeMillis() / 1000
+        if (identiques.isNotEmpty()) ecriture.withLock { withContext(Dispatchers.IO) { cache.marquerVerifiees(identiques, maintenant) } }
+        enregistrer(changees)
+        if (verifiees > 0) {
+            preferences.edit().putLong(CLE_DERNIERE_VERIFICATION, maintenant).apply()
+            _revision.value++
+        }
+        return BilanDalil(verifiees, changees.size, injoignable)
+    }
+
+    /** Dernière vérification sur dalil.gov.tn réussie (secondes), à la main ou en tâche de fond. */
+    val derniereVerification: Long?
+        get() = preferences.getLong(CLE_DERNIERE_VERIFICATION, 0L).takeIf { it > 0 }
+
+    private val preferences by lazy { context.getSharedPreferences("dalil", Context.MODE_PRIVATE) }
+
     /** Le modèle de sens vient d'arriver : les fiches déjà en cache reçoivent leur vecteur. */
     suspend fun vectoriserManquants() {
         ouvrir()
@@ -130,6 +172,7 @@ class Entrepot private constructor(private val context: Context) {
     companion object {
         private const val TAG = "KifeshEntrepot"
         private const val PIECES = 5 // comme vecteurs.DOCUMENTS_MAX du seeder
+        private const val CLE_DERNIERE_VERIFICATION = "derniere_verification"
 
         @Volatile private var instance: Entrepot? = null
 
@@ -137,3 +180,6 @@ class Entrepot private constructor(private val context: Context) {
             instance ?: synchronized(this) { instance ?: Entrepot(context.applicationContext).also { instance = it } }
     }
 }
+
+/** Résultat d'une vérification sur dalil.gov.tn : fiches relues, fiches changées, et si Dalil a cessé de répondre. */
+data class BilanDalil(val verifiees: Int, val changees: Int, val injoignable: Boolean)

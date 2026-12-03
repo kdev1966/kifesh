@@ -67,20 +67,9 @@ class RafraichissementDalil(context: Context, params: WorkerParameters) : Corout
         entrepot.ouvrir()
         val maintenant = System.currentTimeMillis() / 1000
         val ids = withContext(Dispatchers.IO) { entrepot.cache.aRafraichir(maintenant, AGE_MAX_S) }.take(PAR_PASSAGE)
-        val nouvelles = ids.mapNotNull { id ->
-            val ancienne = withContext(Dispatchers.IO) { entrepot.cache.ficheDalil(id) } ?: return@mapNotNull null
-            try {
-                entrepot.dalil.rafraichir(ancienne)
-            } catch (e: IOException) {
-                Log.i(TAG, "rafraîchissement interrompu : ${e.message}")
-                return Result.retry()
-            } catch (e: IllegalStateException) {
-                Log.w(TAG, "$id : réponse inattendue de Dalil (${e.message}), copie gardée")
-                null
-            }
-        }
-        entrepot.enregistrer(nouvelles)
-        if (nouvelles.isNotEmpty()) Log.i(TAG, "${nouvelles.size} fiche(s) Dalil rafraîchie(s)")
+        val bilan = entrepot.verifierSurDalil(ids)
+        if (bilan.verifiees > 0) Log.i(TAG, "${bilan.verifiees} fiche(s) Dalil vérifiée(s), ${bilan.changees} changée(s)")
+        if (bilan.injoignable) return Result.retry()
         return Result.success()
     }
 
