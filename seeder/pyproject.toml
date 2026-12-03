@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kifesh-seeder"
+version = "0.0.1"
+description = "Construit la base SQLite livrée avec Kifesh (Dalil, guide de l'Intérieur, fiches manuelles)."
+requires-python = ">=3.12"
+dependencies = [
+    # Normalisation et arabizi : darija-core de darija-lab, épinglé sur un commit publié (PRD § 5.1).
+    "darija-core @ git+https://github.com/kdev1966/darija-lab.git@dc5a842f7ed480f25177068f5c00fa0f47a9c4e0#subdirectory=packages/darija-core",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
