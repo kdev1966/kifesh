@@ -1,5 +1,6 @@
 package com.kdev66.kifesh.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -28,7 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Carte blanche aux coins arrondis, légère ombre : le bloc de base de l'interface. */
+/** Carte blanche aux coins arrondis, bordée d'un trait couleur chaux : le bloc de base de l'interface. */
 @Composable
 fun CarteBlanche(
     modifier: Modifier = Modifier,
@@ -36,19 +37,20 @@ fun CarteBlanche(
     contenu: @Composable ColumnScope.() -> Unit,
 ) {
     val couleurs = CardDefaults.cardColors(containerColor = Couleurs.carte, contentColor = Couleurs.texte)
-    val elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+    val elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+    val bord = BorderStroke(1.dp, Couleurs.trait)
     val forme = RoundedCornerShape(20.dp)
     val interieur = @Composable { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = contenu) }
     if (onClick != null) {
-        Card(onClick = onClick, modifier = modifier, shape = forme, colors = couleurs, elevation = elevation) { interieur() }
+        Card(onClick = onClick, modifier = modifier, shape = forme, colors = couleurs, elevation = elevation, border = bord) { interieur() }
     } else {
-        Card(modifier = modifier, shape = forme, colors = couleurs, elevation = elevation) { interieur() }
+        Card(modifier = modifier, shape = forme, colors = couleurs, elevation = elevation, border = bord) { interieur() }
     }
 }
 
 /** Petite étiquette arrondie (ministère, public, cas). */
 @Composable
-fun Pastille(texte: String, fond: Color = Couleurs.sarcelleClaire, couleur: Color = Couleurs.sarcelle) {
+fun Pastille(texte: String, fond: Color = Couleurs.primaireClaire, couleur: Color = Couleurs.primaire) {
     Text(
         texte,
         color = couleur,
@@ -87,11 +89,11 @@ fun Bascule(
             val actif = i == choisie
             val fond = when {
                 actif && clair -> Color.White
-                actif -> Couleurs.sarcelle
+                actif -> Couleurs.primaire
                 else -> Color.Transparent
             }
             val couleur = when {
-                actif && clair -> Couleurs.sarcelle
+                actif && clair -> Couleurs.primaire
                 actif -> Color.White
                 clair -> Color.White
                 else -> Couleurs.texteDoux
@@ -113,12 +115,12 @@ fun Bascule(
 /** Barre de progression arrondie (pièces prêtes). */
 @Composable
 fun Progression(fraction: Float, modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth().heightIn(min = 8.dp).background(Color(0xFFE8EEEC), RoundedCornerShape(50))) {
+    Box(modifier.fillMaxWidth().heightIn(min = 8.dp).background(Color(0xFFEEE8DC), RoundedCornerShape(50))) {
         Box(
             Modifier
                 .fillMaxWidth(fraction.coerceIn(0f, 1f))
                 .heightIn(min = 8.dp)
-                .background(Couleurs.sarcelle, RoundedCornerShape(50)),
+                .background(Couleurs.primaire, RoundedCornerShape(50)),
         )
     }
 }

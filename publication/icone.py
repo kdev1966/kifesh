@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-FOND, BLANC, PLI, LIGNES, VERRE, AMBRE = "#0F5E57", "#FFFFFF", "#B9D9D4", "#9CC5BF", "#E6F4F1", "#F2A516"
+FOND, BLANC, PLI, LIGNES, VERRE, ACCENT = "#1E4D8F", "#FFFFFF", "#C9D8EE", "#A9C0E0", "#E3ECF8", "#EE8A63"
 GRAND, FINAL = 2048, 512
 DEBUT, FIN = 12, 96
 k = GRAND / (FIN - DEBUT)
@@ -31,13 +31,13 @@ def dessiner() -> Image.Image:
     for x0, y0, largeur in ((39, 43, 16), (39, 50, 20), (39, 57, 12)):
         d.rectangle([p(x0, y0), p(x0 + largeur, y0 + 3)], fill=LIGNES)
     # Loupe : verre cerclé (trait 4) et manche (trait 5, bouts ronds).
-    d.ellipse([p(56 - 2, 56 - 2), p(76 + 2, 76 + 2)], fill=AMBRE)
+    d.ellipse([p(56 - 2, 56 - 2), p(76 + 2, 76 + 2)], fill=ACCENT)
     d.ellipse([p(56 + 2, 56 + 2), p(76 - 2, 76 - 2)], fill=VERRE)
-    d.line([p(73.5, 73.5), p(81, 81)], fill=AMBRE, width=int(5 * k))
+    d.line([p(73.5, 73.5), p(81, 81)], fill=ACCENT, width=int(5 * k))
     for x, y in ((73.5, 73.5), (81, 81)):
         cx, cy = p(x, y)
         r = 2.5 * k
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=AMBRE)
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=ACCENT)
     return img.resize((FINAL, FINAL), Image.LANCZOS)
 
 

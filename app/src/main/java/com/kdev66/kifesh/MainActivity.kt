@@ -89,9 +89,9 @@ private fun Onglets(vm: KifeshViewModel, modele: ModeleProposition) {
         bottomBar = {
             NavigationBar(containerColor = Couleurs.carte) {
                 val couleurs = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Couleurs.sarcelle,
-                    selectedTextColor = Couleurs.sarcelle,
-                    indicatorColor = Couleurs.sarcelleClaire,
+                    selectedIconColor = Couleurs.primaire,
+                    selectedTextColor = Couleurs.primaire,
+                    indicatorColor = Couleurs.primaireClaire,
                 )
                 listOf(
                     R.string.onglet_accueil to Icone.Vecteur(Icons.Filled.Home),

@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,7 +55,11 @@ fun EnTeteAccueil(langue: LangueApp, changerLangue: (LangueApp) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.accueil_bienvenue), fontSize = 13.sp, color = Couleurs.texteDoux)
-            Text(stringResource(R.string.app_name), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Couleurs.sarcelle)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
+                Text(stringResource(R.string.app_name), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Couleurs.primaire)
+                // Le nom en arabe, en terracotta : l'app parle les deux langues.
+                Text("كيفاش", fontSize = 16.sp, fontWeight = FontWeight.Medium, color = Couleurs.accent, modifier = Modifier.padding(bottom = 3.dp))
+            }
         }
         SelecteurLangue(langue, changerLangue)
     }
@@ -79,19 +84,23 @@ fun SelecteurLangue(langue: LangueApp, changer: (LangueApp) -> Unit, clair: Bool
 fun CarteMicro(dictee: Dictee, dicter: () -> Unit, actif: Boolean, champ: @Composable () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(26.dp),
-        colors = CardDefaults.cardColors(containerColor = Couleurs.sarcelle, contentColor = Color.White),
+        // L'arche des portes de Sidi Bou Saïd : le haut en demi-cercle, le bas à peine arrondi.
+        shape = RoundedCornerShape(topStart = 172.dp, topEnd = 172.dp, bottomStart = 28.dp, bottomEnd = 28.dp),
+        colors = CardDefaults.cardColors(containerColor = Couleurs.primaire, contentColor = Color.White),
     ) {
         Column(
-            Modifier.fillMaxWidth().padding(18.dp),
+            Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 48.dp, bottom = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(
                 stringResource(R.string.accueil_question),
-                fontSize = 20.sp,
+                fontSize = 22.sp,
+                lineHeight = 30.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
+                // Plus étroite que la carte : la question passe à la ligne sous la courbe de l'arche, sans être coupée.
+                modifier = Modifier.padding(horizontal = 26.dp),
             )
             if (dictee.disponible) {
                 GrandMicro(ecoute = dictee.ecoute, actif = actif, onClick = { if (dictee.ecoute) dictee.finir() else dicter() })
@@ -109,7 +118,7 @@ fun CarteMicro(dictee: Dictee, dicter: () -> Unit, actif: Boolean, champ: @Compo
     }
 }
 
-/** Le micro de la direction B : un bouton rond ambre dans deux halos ; les halos battent pendant l'écoute. */
+/** Le grand micro : un bouton rond blanc dans deux halos, sous l'arche bleue ; les halos battent pendant l'écoute. */
 @Composable
 private fun GrandMicro(ecoute: Boolean, actif: Boolean, onClick: () -> Unit) {
     val transition = rememberInfiniteTransition(label = "halo")
@@ -122,21 +131,21 @@ private fun GrandMicro(ecoute: Boolean, actif: Boolean, onClick: () -> Unit) {
     val echelle = if (ecoute) pulsation else 1f
     val description = stringResource(if (ecoute) R.string.voix_arreter else R.string.voix_bouton)
     Box(Modifier.size(150.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(150.dp).scale(echelle).background(Color.White.copy(alpha = 0.10f), CircleShape))
-        Box(Modifier.size(118.dp).scale(echelle).background(Color.White.copy(alpha = 0.16f), CircleShape))
+        Box(Modifier.size(150.dp).scale(echelle).background(Color.White.copy(alpha = 0.08f), CircleShape))
+        Box(Modifier.size(122.dp).scale(echelle).background(Color.White.copy(alpha = 0.12f), CircleShape))
         Surface(
             onClick = onClick,
             enabled = actif,
             shape = CircleShape,
-            color = if (ecoute) Color.White else Couleurs.ambre,
+            color = if (ecoute) Couleurs.accent else Color.White,
             shadowElevation = 6.dp,
-            modifier = Modifier.size(88.dp).semantics { contentDescription = description },
+            modifier = Modifier.size(96.dp).semantics { contentDescription = description },
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     painterResource(R.drawable.ic_micro),
                     contentDescription = null,
-                    tint = if (ecoute) Couleurs.sarcelle else Couleurs.surAmbre,
+                    tint = if (ecoute) Couleurs.surAccent else Couleurs.primaire,
                     modifier = Modifier.size(40.dp),
                 )
             }
@@ -163,15 +172,25 @@ fun CarrouselSituations(langue: LangueApp, choisir: (Situation) -> Unit) {
                 val (fond, trait) = Couleurs.teintes[Raccourcis.situations.indexOf(s) % Couleurs.teintes.size]
                 Card(
                     onClick = { choisir(s) },
-                    modifier = Modifier.width(124.dp).heightIn(min = 120.dp),
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = fond, contentColor = Couleurs.texte),
+                    modifier = Modifier.width(112.dp).heightIn(min = 100.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = Couleurs.carte, contentColor = Couleurs.texte),
+                    border = BorderStroke(1.dp, Couleurs.trait),
                 ) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                        Box(Modifier.size(40.dp).background(Color.White, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-                            Icon(painterResource(iconeSituation(s.cle)), contentDescription = null, tint = trait, modifier = Modifier.size(22.dp))
+                    Column(
+                        Modifier.fillMaxWidth().padding(vertical = 14.dp, horizontal = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Box(Modifier.size(40.dp).background(fond, CircleShape), contentAlignment = Alignment.Center) {
+                            Icon(painterResource(iconeSituation(s.cle)), contentDescription = null, tint = trait, modifier = Modifier.size(20.dp))
                         }
-                        Text(if (langue == LangueApp.FR) s.fr else s.ar, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            if (langue == LangueApp.FR) s.fr else s.ar,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Center,
+                        )
                     }
                 }
             }
@@ -200,7 +219,7 @@ fun CarrouselEssentielles(liste: List<Essentielle>, langue: LangueApp, ouvrir: (
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (e.resume.pieces > 0) Pastille(stringResource(R.string.n_pieces, e.resume.pieces), Couleurs.fond, Couleurs.texteDoux)
-                        e.resume.delai?.let { Pastille(it, Couleurs.fond, Couleurs.texteDoux) }
+                        e.resume.delai(langue)?.let { Pastille(it, Couleurs.fond, Couleurs.texteDoux) }
                     }
                 }
             }
@@ -213,7 +232,7 @@ fun CarrouselEssentielles(liste: List<Essentielle>, langue: LangueApp, ouvrir: (
 fun CarteDossier(apercu: Apercu, dossier: Dossier, langue: LangueApp, ouvrir: () -> Unit, modifier: Modifier = Modifier) {
     CarteBlanche(modifier, onClick = ouvrir) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(painterResource(R.drawable.ic_dossier), contentDescription = null, tint = Couleurs.sarcelle, modifier = Modifier.size(22.dp))
+            Icon(painterResource(R.drawable.ic_dossier), contentDescription = null, tint = Couleurs.primaire, modifier = Modifier.size(22.dp))
             Text(
                 titre(apercu, langue),
                 fontSize = 15.sp,
@@ -228,7 +247,7 @@ fun CarteDossier(apercu: Apercu, dossier: Dossier, langue: LangueApp, ouvrir: ()
             stringResource(R.string.pieces_pretes, dossier.coches.size, dossier.total),
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
-            color = Couleurs.ambreFonce,
+            color = Couleurs.accentFonce,
         )
     }
 }

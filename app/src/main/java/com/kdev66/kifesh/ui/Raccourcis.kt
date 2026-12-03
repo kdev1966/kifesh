@@ -28,10 +28,13 @@ object Raccourcis {
     )
 }
 
-/** Chiffres clés d'une fiche, lus dans son texte sans le réécrire : nombre de pièces et délai (« 15 jours »). */
-data class Resume(val pieces: Int, val delai: String?)
+/** Chiffres d'une démarche essentielle : le nombre de pièces et le texte du délai, écrit à l'affichage dans la langue de l'interface. */
+data class Resume(val pieces: Int, val texteDelai: String) {
+    /** « 15 jours », « 15 يوم », « immédiat » ; `null` si le délai n'est pas reconnu sans ambiguïté. */
+    fun delai(langue: LangueApp): String? = duree(texteDelai)?.let { ecrire(it, langue) }
+}
 
-fun resume(sections: Sections): Resume = Resume(sections.documents.size, delaiCourt(sections.delai))
+fun resume(sections: Sections): Resume = Resume(sections.documents.size, sections.delai)
 
 /** Le premier « nombre + mot » du délai (« خلال 15 يوما من… » → « 15 يوما ») ; `null` s'il n'y en a pas. */
 fun delaiCourt(delai: String): String? =
