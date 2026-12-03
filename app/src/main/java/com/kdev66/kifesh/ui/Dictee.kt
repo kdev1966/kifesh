@@ -47,16 +47,24 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
     fun demarrer(choisie: LangueDictee = langue) {
         if (!disponible) return
         arreter()
-        if (choisie != langue) {
-            // Le service de Google peut garder la langue de la session annulée : un reconnaisseur neuf.
-            reconnaisseur?.destroy()
-            reconnaisseur = null
-            langue = choisie
-            context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).edit().putString(CLE_LANGUE, choisie.name).apply()
-        }
+        garderLangue(choisie)
         essai = 0
         erreur = null
         lancer()
+    }
+
+    /** Change la langue ; pendant une écoute, elle reprend dans la nouvelle langue. */
+    fun choisirLangue(choisie: LangueDictee) {
+        if (ecoute) demarrer(choisie) else garderLangue(choisie)
+    }
+
+    private fun garderLangue(choisie: LangueDictee) {
+        if (choisie == langue) return
+        // Le service de Google peut garder la langue de la session annulée : un reconnaisseur neuf.
+        reconnaisseur?.destroy()
+        reconnaisseur = null
+        langue = choisie
+        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).edit().putString(CLE_LANGUE, choisie.name).apply()
     }
 
     private fun lancer() {

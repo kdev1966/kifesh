@@ -13,6 +13,8 @@ import com.kdev66.kifesh.dalil.RafraichissementDalil
 import com.kdev66.kifesh.dalil.RechercheEnAttente
 import com.kdev66.kifesh.dalil.Reseau
 import com.kdev66.kifesh.donnees.Apercu
+import com.kdev66.kifesh.donnees.Dossier
+import com.kdev66.kifesh.donnees.Dossiers
 import com.kdev66.kifesh.donnees.Entrepot
 import com.kdev66.kifesh.donnees.Fiche
 import com.kdev66.kifesh.llm.EtatTelechargement
@@ -21,6 +23,10 @@ import com.kdev66.kifesh.llm.TelechargementModele
 import com.kdev66.kifesh.recherche.Cas
 import com.kdev66.kifesh.recherche.Lieu
 import com.kdev66.kifesh.recherche.Recherche
+import com.kdev66.kifesh.ui.LangueApp
+import com.kdev66.kifesh.ui.Raccourcis
+import com.kdev66.kifesh.ui.Resume
+import com.kdev66.kifesh.ui.resume
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -46,6 +52,9 @@ sealed interface EtatDalil {
     data object Gardee : EtatDalil
 }
 
+/** Une démarche essentielle de l'accueil, avec ses chiffres clés. */
+data class Essentielle(val apercu: Apercu, val resume: Resume)
+
 /**
  * État de l'écran : question, résultats, fiche ouverte, modèle de sens, Dalil. La base, la recherche et le cache sont
  * dans l'[Entrepot], partagé avec les tâches de fond. Rien de lourd sur le fil principal.
@@ -68,6 +77,23 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
         private set
 
     private val preferences = application.getSharedPreferences("kifesh", Context.MODE_PRIVATE)
+    private val dossiers = Dossiers(application)
+
+    /** Langue de l'interface, gardée ; la première fois, celle du téléphone. */
+    var langue by mutableStateOf(LangueApp.depuis(preferences.getString(CLE_LANGUE, null), application.resources.configuration.locales[0]))
+        private set
+
+    /** Démarches essentielles de l'accueil (chargées après l'ouverture de la base). */
+    var essentielles by mutableStateOf<List<Essentielle>>(emptyList())
+        private set
+
+    /** « Mes dossiers » : fiches dont des pièces sont cochées, la plus récente d'abord. */
+    var mesDossiers by mutableStateOf<List<Pair<Apercu, Dossier>>>(emptyList())
+        private set
+
+    /** Pièces cochées de la fiche ouverte. */
+    var dossierFiche by mutableStateOf<Dossier?>(null)
+        private set
 
     /** Où est la personne ; `null` = pas encore dit. Gardé d'une session à l'autre. */
     var lieu by mutableStateOf(preferences.getString(CLE_LIEU, null)?.let { code -> Lieu.entries.find { it.code == code } })
@@ -108,6 +134,7 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch {
             try {
                 entrepot.ouvrir()
+                chargerAccueil()
                 RafraichissementDalil.programmer(application)
                 if (modelePresent) entrepot.vectoriserManquants()
             } catch (e: CancellationException) {
@@ -299,6 +326,7 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
 
     /** Affiche la fiche ; une fiche Dalil ouverte est suivie pour le rafraîchissement (PRD § 6). */
     private suspend fun ouvrirFiche(ouverte: Fiche) {
+        dossierFiche = dossiers.lire(ouverte.id)
         fiche = ouverte
         if (ouverte.source == "dalil") {
             withContext(Dispatchers.IO) { entrepot.cache.marquerConsultee(ouverte.id, System.currentTimeMillis() / 1000) }
@@ -307,11 +335,61 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
 
     fun fermerFiche() {
         fiche = null
+        dossierFiche = null
+    }
+
+    fun changerLangue(choix: LangueApp) {
+        langue = choix
+        preferences.edit().putString(CLE_LANGUE, choix.code).apply()
+    }
+
+    /** Retour à l'accueil : la question et ses résultats sont oubliés. */
+    fun effacer() {
+        tache?.cancel()
+        tacheDalil?.cancel()
+        question = ""
+        resultats = null
+        cas = null
+        casProposes = emptyList()
+        lieuAPreciser = false
+        dalil = EtatDalil.Rien
+    }
+
+    /** Une situation de l'accueil : une recherche ordinaire avec sa requête. */
+    fun chercherSituation(requete: String) {
+        changerQuestion(requete)
+        chercher()
+    }
+
+    /** Coche ou décoche la pièce [index] de la fiche ouverte ([total] : nombre de pièces affichées). */
+    fun basculerPiece(index: Int, total: Int) {
+        val ouverte = fiche ?: return
+        dossierFiche = dossiers.basculer(ouverte.id, index, total, System.currentTimeMillis() / 1000)
+        viewModelScope.launch { chargerDossiers() }
+    }
+
+    /** Démarches essentielles et dossiers : lus dans la base, hors du fil principal. */
+    private suspend fun chargerAccueil() {
+        essentielles = withContext(Dispatchers.IO) {
+            Raccourcis.essentielles.mapNotNull { id ->
+                entrepot.depot.fiche(id)?.let { f ->
+                    Essentielle(Apercu(f.id, f.source, f.titreAr, f.titreFr, f.ministereAr, f.audience), resume(f.sectionsAr))
+                }
+            }
+        }
+        chargerDossiers()
+    }
+
+    private suspend fun chargerDossiers() {
+        val tous = dossiers.tous()
+        val apercus = withContext(Dispatchers.IO) { entrepot.depot.apercus(tous.map { it.id }) }
+        mesDossiers = tous.mapNotNull { d -> apercus[d.id]?.let { it to d } }
     }
 
     private companion object {
         const val TAG = "Kifesh"
         const val CLE_LIEU = "lieu"
+        const val CLE_LANGUE = "langue"
         const val CLE_MODELE_PLUS_TARD = "modele_plus_tard"
         const val FICHES_DALIL = 10
     }

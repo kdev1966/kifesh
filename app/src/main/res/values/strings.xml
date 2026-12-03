@@ -22,7 +22,6 @@
     <string name="modele_attente">في انتظار الواي فاي…</string>
     <string name="modele_progression">تنزيل النموذج: %1$d / %2$d م.ب</string>
     <string name="modele_annuler">إلغاء</string>
-    <string name="modele_lien">تنزيل نموذج البحث بالمعنى (%1$d م.ب)</string>
     <string name="dalil_chercher">ابحث أيضًا في دليل الإجراءات (dalil.gov.tn)</string>
     <string name="dalil_chercher_mobile">ابحث في دليل الإجراءات (بيانات الهاتف، حوالي 2 م.ب)</string>
     <string name="dalil_garder">ابحث في دليل الإجراءات عند الاتصال بالواي فاي</string>
@@ -43,4 +42,37 @@
     <string name="voix_reseau">الإملاء في هذا الهاتف يحتاج إلى الإنترنت.</string>
     <string name="voix_micro_refuse">لم يُسمح باستعمال الميكروفون.</string>
     <string name="voix_erreur">تعذّر الإملاء (رمز %1$d).</string>
+    <!-- Direction D : accueil, onglets, fiche, réglages -->
+    <string name="accueil_bienvenue">أهلا بيك 👋</string>
+    <string name="accueil_question">شنوة الإجراء اللي تحب تعملو؟</string>
+    <string name="micro_appuyer">اضغط واحكي بالدارجة أو بالعربية</string>
+    <string name="voix_ecoute_court">نسمع فيك… اضغط كي توفى</string>
+    <string name="accueil_ecrire">أو اكتب سؤالك هنا</string>
+    <string name="accueil_hors_ligne">يخدم بلاش إنترنت</string>
+    <string name="situations_titre">حسب وضعيتك</string>
+    <string name="essentielles_titre">الإجراءات الأساسية</string>
+    <string name="dossier_titre">ملفي الحالي</string>
+    <string name="n_pieces">%1$d وثائق</string>
+    <string name="pieces_pretes">%1$d من %2$d وثائق جاهزة</string>
+    <string name="accueil_pied">تطبيقة غير حكومية. المعلومات منقولة من المصادر الرسمية مع تاريخها.</string>
+    <string name="retour_accueil">الرجوع إلى الرئيسية</string>
+    <string name="effacer">مسح</string>
+    <string name="fiches_proches">إجراءات قريبة</string>
+    <string name="texte_officiel">النص الرسمي</string>
+    <string name="partager">مشاركة</string>
+    <string name="onglet_accueil">الرئيسية</string>
+    <string name="onglet_dossiers">ملفاتي</string>
+    <string name="onglet_reglages">الإعدادات</string>
+    <string name="dossiers_vide">لا يوجد ملف بعد. افتح بطاقة إجراء وأشّر على الوثائق التي جهّزتها: ستجدها هنا.</string>
+    <string name="reglages_langue">لغة التطبيق</string>
+    <string name="reglages_lieu">مكان القيام بالإجراءات</string>
+    <string name="reglages_lieu_texte">لإظهار البطاقات المناسبة مباشرة، دون سؤالك في كل مرة.</string>
+    <string name="lieu_demander">اسألني</string>
+    <string name="lieu_tunisie">داخل تونس</string>
+    <string name="lieu_etranger">بالخارج</string>
+    <string name="modele_present">النموذج منزَّل: البحث بالمعنى يعمل دون إنترنت.</string>
+    <string name="reglages_apropos">حول التطبيق</string>
+    <string name="reglages_apropos_texte">كيفاش يدلّك على الإجراءات الإدارية التونسية انطلاقا من المصادر الرسمية، دون حساب ودون إشهار.</string>
+    <string name="reglages_version">النسخة %1$s</string>
+    <string name="reglages_confidentialite">سياسة الخصوصية</string>
 </resources>

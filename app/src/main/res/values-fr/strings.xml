@@ -20,7 +20,6 @@
     <string name="modele_attente">En attente du Wi-Fi…</string>
     <string name="modele_progression">Téléchargement du modèle : %1$d / %2$d Mo</string>
     <string name="modele_annuler">Annuler</string>
-    <string name="modele_lien">Télécharger le modèle de sens (%1$d Mo)</string>
     <string name="dalil_chercher">Chercher aussi sur Dalil (dalil.gov.tn)</string>
     <string name="dalil_chercher_mobile">Chercher sur Dalil (données mobiles, environ 2 Mo)</string>
     <string name="dalil_garder">Chercher sur Dalil au prochain Wi-Fi</string>
@@ -41,4 +40,37 @@
     <string name="voix_reseau">La dictée de ce téléphone a besoin d\'Internet.</string>
     <string name="voix_micro_refuse">L\'accès au micro a été refusé.</string>
     <string name="voix_erreur">La dictée a échoué (code %1$d).</string>
+    <!-- Direction D : accueil, onglets, fiche, réglages -->
+    <string name="accueil_bienvenue">Bonjour 👋</string>
+    <string name="accueil_question">Quelle démarche voulez-vous faire ?</string>
+    <string name="micro_appuyer">Appuyez et parlez, en français ou en darija</string>
+    <string name="voix_ecoute_court">Je vous écoute… touchez quand vous avez fini</string>
+    <string name="accueil_ecrire">Ou écrivez votre question ici</string>
+    <string name="accueil_hors_ligne">Fonctionne sans Internet</string>
+    <string name="situations_titre">Selon votre situation</string>
+    <string name="essentielles_titre">Démarches essentielles</string>
+    <string name="dossier_titre">Mon dossier en cours</string>
+    <string name="n_pieces">%1$d pièces</string>
+    <string name="pieces_pretes">%1$d pièces prêtes sur %2$d</string>
+    <string name="accueil_pied">Application non gouvernementale. Les informations viennent des sources officielles, avec leur date.</string>
+    <string name="retour_accueil">Retour à l\'accueil</string>
+    <string name="effacer">Effacer</string>
+    <string name="fiches_proches">Démarches proches</string>
+    <string name="texte_officiel">Texte officiel</string>
+    <string name="partager">Partager</string>
+    <string name="onglet_accueil">Accueil</string>
+    <string name="onglet_dossiers">Mes dossiers</string>
+    <string name="onglet_reglages">Réglages</string>
+    <string name="dossiers_vide">Aucun dossier pour l\'instant. Ouvrez une fiche et cochez les pièces déjà prêtes : elles apparaîtront ici.</string>
+    <string name="reglages_langue">Langue de l\'application</string>
+    <string name="reglages_lieu">Où faites-vous vos démarches ?</string>
+    <string name="reglages_lieu_texte">Pour montrer directement les bonnes fiches, sans vous le demander à chaque fois.</string>
+    <string name="lieu_demander">Me demander</string>
+    <string name="lieu_tunisie">En Tunisie</string>
+    <string name="lieu_etranger">À l\'étranger</string>
+    <string name="modele_present">Modèle téléchargé : la recherche par le sens fonctionne hors ligne.</string>
+    <string name="reglages_apropos">À propos</string>
+    <string name="reglages_apropos_texte">Kifesh vous guide dans les démarches administratives tunisiennes à partir des sources officielles, sans compte ni publicité.</string>
+    <string name="reglages_version">Version %1$s</string>
+    <string name="reglages_confidentialite">Politique de confidentialité</string>
 </resources>
