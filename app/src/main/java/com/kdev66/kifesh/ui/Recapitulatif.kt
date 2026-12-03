@@ -139,7 +139,8 @@ internal fun ecrire(d: Duree, langue: LangueApp): String {
 
 /** La première ligne d'un texte, coupée proprement si elle est longue ; `null` si le texte est vide. */
 internal fun premiereLigne(texte: String): String? {
-    val ligne = texte.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() } ?: return null
+    // Le tiret ou la puce de liste de la source est retiré : la carte met déjà sa puce.
+    val ligne = texte.lineSequence().map { it.trim().trimStart('-', '–', '•', '*', ' ') }.firstOrNull { it.isNotEmpty() } ?: return null
     if (ligne.length <= LONGUEUR_LIGNE) return ligne
     val coupe = ligne.take(LONGUEUR_LIGNE).substringBeforeLast(' ').ifEmpty { ligne.take(LONGUEUR_LIGNE) }
     return coupe.trimEnd(',', '،', ':', ';', ' ') + " …"

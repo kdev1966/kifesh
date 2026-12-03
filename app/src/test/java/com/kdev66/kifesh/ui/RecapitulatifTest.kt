@@ -53,7 +53,7 @@ class RecapitulatifTest {
         val r = recapitulatif(fiche, LangueApp.AR)
         r.premieresPieces.forEachIndexed { i, piece ->
             val source = fiche.sectionsAr.documents[i]
-            assertTrue("pièce $i réécrite : $piece", source.startsWith(piece.removeSuffix(" …")))
+            assertTrue("pièce $i réécrite : $piece", source.trimStart('-', '–', '•', '*', ' ').startsWith(piece.removeSuffix(" …")))
         }
     }
 
@@ -97,6 +97,7 @@ class RecapitulatifTest {
         assertTrue(coupe.length <= 92)
         assertEquals("Ligne 1", premiereLigne("\n  Ligne 1\nLigne 2"))
         assertNull(premiereLigne("  \n "))
+        assertEquals("نسخة من بطاقة التعريف الوطنية", premiereLigne("- نسخة من بطاقة التعريف الوطنية"))
     }
 
     @Test
