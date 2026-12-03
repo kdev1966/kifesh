@@ -1,5 +1,7 @@
 package com.kdev66.kifesh.ui
 
+import com.kdev66.kifesh.EtatVerification
+import androidx.compose.material3.TextButton
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import androidx.compose.foundation.background
@@ -85,6 +87,8 @@ fun EcranFiche(
     basculerPiece: (Int, Int) -> Unit,
     ouvrir: (String) -> Unit,
     retour: () -> Unit,
+    verification: EtatVerification = EtatVerification.Rien,
+    verifier: () -> Unit = {},
 ) {
     var francais by rememberSaveable(fiche.id) { mutableStateOf(langue == LangueApp.FR && fiche.sectionsFr != null) }
     val libelles = if (francais) Libelles.FR else Libelles.AR
@@ -149,7 +153,7 @@ fun EcranFiche(
                     }
                 }
             }
-            item { PiedDeFiche(fiche, libelles, direction, ouvrirLien) }
+            item { PiedDeFiche(fiche, libelles, direction, ouvrirLien, verification, verifier) }
         }
         BarreDeFiche(fiche, titre, ouvrirLien)
     }
@@ -288,7 +292,16 @@ private fun Paragraphe(titre: String, texte: String) {
 }
 
 @Composable
-private fun PiedDeFiche(fiche: Fiche, libelles: Libelles, direction: LayoutDirection, ouvrir: (String) -> Unit) {
+private fun PiedDeFiche(
+    fiche: Fiche,
+    libelles: Libelles,
+    direction: LayoutDirection,
+    ouvrir: (String) -> Unit,
+    verification: EtatVerification,
+    verifier: () -> Unit,
+) {
+    // Les textes de vérification sont dans la langue de l'interface : ils en gardent le sens d'écriture.
+    val sensInterface = LocalLayoutDirection.current
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Lien("${libelles.source} : ${fiche.sourceUrl}") { ouvrir(fiche.sourceUrl) }
@@ -300,6 +313,23 @@ private fun PiedDeFiche(fiche: Fiche, libelles: Libelles, direction: LayoutDirec
                 "${libelles.dateCollecte} : ${date(fiche.dateCollecte)}",
             )
             Text(dates.joinToString(" · "), fontSize = 12.sp, color = Couleurs.texteDoux)
+            // Fiche Dalil : relue à la demande sur dalil.gov.tn ; les autres changent avec l'application (PRD § 6).
+            CompositionLocalProvider(LocalLayoutDirection provides sensInterface) {
+                Column(Modifier.fillMaxWidth()) {
+                    if (fiche.source == "dalil") {
+                        if (verification == EtatVerification.EnCours) {
+                            MessageVerification(verification)
+                        } else {
+                            TextButton(onClick = verifier, contentPadding = PaddingValues(0.dp)) {
+                                Text(stringResource(R.string.fiche_verifier), fontSize = 13.sp)
+                            }
+                            MessageVerification(verification, fiche = true)
+                        }
+                    } else {
+                        Text(stringResource(R.string.fiche_avec_app), fontSize = 12.sp, color = Couleurs.texteDoux)
+                    }
+                }
+            }
             Text(libelles.avertissement, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
         }
     }
@@ -351,7 +381,7 @@ private fun Lien(texte: String, ouvrir: () -> Unit) {
 
 private val FORMAT_DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.ROOT).withZone(ZoneOffset.UTC)
 
-private fun date(secondes: Long): String = FORMAT_DATE.format(Instant.ofEpochSecond(secondes))
+internal fun date(secondes: Long): String = FORMAT_DATE.format(Instant.ofEpochSecond(secondes))
 
 /** Le guide de l'Intérieur n'est daté qu'à l'année (2013). */
 private fun dateDuContenu(source: String, secondes: Long): String =

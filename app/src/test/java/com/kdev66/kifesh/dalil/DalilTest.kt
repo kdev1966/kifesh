@@ -108,6 +108,24 @@ class DalilTest {
     }
 
     @Test
+    fun `état des données et fiche vérifiée sans changement`() {
+        val cache = CacheFiches(copie("etat.db"))
+        val avant = cache.etat()
+        assertTrue("date de la base lue dans meta", avant.dateBase != null)
+        assertTrue(avant.fiches > 2000)
+        assertEquals(0, avant.suivies)
+        val id = trouvees.first().id
+        cache.enregistrer(trouvees.first(), maintenant = 1_000)
+        cache.marquerConsultee(id, maintenant = 2_000)
+        assertEquals(1, cache.etat().suivies)
+        assertEquals(avant.venuesDeDalil + 1, cache.etat().venuesDeDalil)
+        // Relue sans changement : seule la date de collecte avance, elle ne sera plus « à rafraîchir ».
+        assertEquals(listOf(id), cache.aRafraichir(maintenant = 3_000, ageMax = 0))
+        cache.marquerVerifiees(listOf(id), maintenant = 3_000)
+        assertTrue(cache.aRafraichir(maintenant = 3_000, ageMax = 0).isEmpty())
+    }
+
+    @Test
     fun `une nouvelle base livrée garde le cache de l'ancienne`() {
         val ancienne = copie("ancienne.db")
         val cache = CacheFiches(ancienne)

@@ -33,6 +33,7 @@ import com.kdev66.kifesh.ui.Couleurs
 import com.kdev66.kifesh.ui.EcranDossiers
 import com.kdev66.kifesh.ui.EcranFiche
 import com.kdev66.kifesh.ui.EcranRecherche
+import com.kdev66.kifesh.ui.DonneesReglages
 import com.kdev66.kifesh.ui.EcranReglages
 import com.kdev66.kifesh.ui.EtatRecherche
 import com.kdev66.kifesh.ui.FournirLangue
@@ -67,6 +68,8 @@ class MainActivity : ComponentActivity() {
                             basculerPiece = vm::basculerPiece,
                             ouvrir = vm::ouvrir,
                             retour = vm::fermerFiche,
+                            verification = vm.verificationFiche,
+                            verifier = vm::verifierFiche,
                         )
                     } else {
                         Onglets(vm, modele)
@@ -145,7 +148,10 @@ private fun Onglets(vm: KifeshViewModel, modele: ModeleProposition) {
                     modele = modele,
                 )
                 1 -> EcranDossiers(vm.mesDossiers, vm.langue, vm::ouvrir)
-                else -> EcranReglages(vm.langue, vm::changerLangue, vm.lieu, vm::choisirLieu, modele)
+                else -> EcranReglages(
+                    vm.langue, vm::changerLangue, vm.lieu, vm::choisirLieu, modele,
+                    DonneesReglages(vm.donnees, vm.derniereVerification, vm.verificationDonnees, vm::chargerDonnees, vm::verifierDonnees),
+                )
             }
         }
     }

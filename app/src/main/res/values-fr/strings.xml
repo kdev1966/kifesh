@@ -75,4 +75,22 @@
     <string name="voir_fiche">Voir la fiche complète</string>
     <string name="autres_demarches">Autres démarches proches :</string>
     <string name="pieces_en_plus">+ %1$d dans la fiche</string>
+    <string name="donnees_titre">Données</string>
+    <string name="donnees_texte">Les fiches sont livrées avec l\'application : une nouvelle base arrive avec chaque mise à jour publiée sur le kdev Store. Les fiches de dalil.gov.tn que vous ouvrez sont vérifiées automatiquement une fois par jour en Wi-Fi, quand elles ont plus de 30 jours.</string>
+    <string name="donnees_base_datee">Base du %1$s · %2$d fiches</string>
+    <string name="donnees_base">%1$d fiches dans la base</string>
+    <string name="donnees_suivies">Fiches Dalil suivies (ouvertes) : %1$d · venues de dalil.gov.tn : %2$d</string>
+    <string name="donnees_derniere">Dernière vérification sur dalil.gov.tn : %1$s</string>
+    <string name="donnees_jamais">Pas encore de vérification sur dalil.gov.tn</string>
+    <string name="donnees_verifier">Vérifier maintenant sur dalil.gov.tn</string>
+    <string name="verif_en_cours">Vérification sur dalil.gov.tn…</string>
+    <string name="verif_hors_ligne">Pas de connexion Internet.</string>
+    <string name="verif_aucune">Aucune fiche de Dalil ouverte pour l\'instant : celles que vous ouvrez seront suivies.</string>
+    <string name="verif_injoignable">dalil.gov.tn ne répond pas, réessayez plus tard.</string>
+    <string name="verif_interrompue">(dalil.gov.tn a cessé de répondre, le reste plus tard.)</string>
+    <string name="verif_bilan">Vérifiées : %1$d · changées : %2$d</string>
+    <string name="fiche_verifier">Mise à jour</string>
+    <string name="fiche_a_jour">La fiche est identique à dalil.gov.tn.</string>
+    <string name="fiche_mise_a_jour">La fiche vient d\'être mise à jour depuis dalil.gov.tn.</string>
+    <string name="fiche_avec_app">Cette fiche est mise à jour avec l\'application (kdev Store).</string>
 </resources>

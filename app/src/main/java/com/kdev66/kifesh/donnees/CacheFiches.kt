@@ -109,6 +109,23 @@ class CacheFiches(private val base: Base) {
         listOf((maintenant - ageMax).toString()),
     ) { it.texte(0)!! }
 
+    /** La copie de ces fiches vient d'être relue sur Dalil, sans changement : seule la date de collecte avance. */
+    fun marquerVerifiees(ids: List<String>, maintenant: Long) {
+        ids.forEach { base.executer("UPDATE procedures SET fetched_at = ? WHERE id = ?", listOf(maintenant, it)) }
+    }
+
+    /** Ce que l'écran des réglages montre des données (PRD § 6). */
+    fun etat(): EtatDonnees {
+        fun nombre(sql: String) = base.lignes(sql) { it.entier(0) ?: 0L }.single().toInt()
+        return EtatDonnees(
+            dateBase = base.lignes("SELECT value FROM meta WHERE key = 'seed_date'") { it.texte(0) }.firstOrNull()
+                ?.let { runCatching { java.time.OffsetDateTime.parse(it).toEpochSecond() }.getOrNull() },
+            fiches = nombre("SELECT count(*) FROM procedures"),
+            suivies = nombre("SELECT count(*) FROM consultations c JOIN procedures p ON p.id = c.procedure_id WHERE p.source = 'dalil'"),
+            venuesDeDalil = nombre("SELECT count(*) FROM procedures WHERE source = 'dalil' AND is_preseeded = 0"),
+        )
+    }
+
     /** Garde une question pour la relancer sur Dalil au prochain Wi-Fi ; une question déjà en attente n'est pas doublée. */
     fun garderQuestion(texte: String, requete: String, maintenant: Long) {
         val deja = base.lignes("SELECT 1 FROM pending_queries WHERE query_norm = ? AND status = ?", listOf(requete, EN_ATTENTE)) { true }
@@ -142,3 +159,11 @@ class CacheFiches(private val base: Base) {
             MessageDigest.getInstance("SHA-256").digest(texte.toByteArray()).joinToString("") { "%02x".format(it) }
     }
 }
+
+/**
+ * @property dateBase date de la base livrée avec l'app (secondes), si elle est connue.
+ * @property suivies fiches Dalil déjà ouvertes : ce sont elles qui sont vérifiées sur dalil.gov.tn.
+ * @property venuesDeDalil fiches dont la copie vient de dalil.gov.tn plutôt que de la base livrée (mises à jour, ou
+ *   trouvées par une recherche sur Dalil).
+ */
+data class EtatDonnees(val dateBase: Long?, val fiches: Int, val suivies: Int, val venuesDeDalil: Int)
