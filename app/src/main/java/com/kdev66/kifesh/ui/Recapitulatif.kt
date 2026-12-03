@@ -84,6 +84,16 @@ internal fun nombreDePieces(n: Int, langue: LangueApp): String = when {
     else -> "$n وثيقة"
 }
 
+/**
+ * Avancement d'un dossier. En français, l'accord suit les pièces prêtes (« 0 pièce prête sur 8 », « 1 pièce prête »,
+ * « 3 pièces prêtes ») ; en arabe, le nom suit le total (« 3 من 8 وثائق », « 3 من 12 وثيقة »).
+ */
+internal fun piecesPretes(pretes: Int, total: Int, langue: LangueApp): String = when {
+    langue == LangueApp.FR -> if (pretes <= 1) "$pretes pièce prête sur $total" else "$pretes pièces prêtes sur $total"
+    total in 2..10 -> "$pretes من $total وثائق جاهزة"
+    else -> "$pretes من $total وثيقة جاهزة"
+}
+
 private val IMMEDIAT = Regex("""في الحين|حيني|حينية|فوري|immédiat|sur place|instantané""", RegexOption.IGNORE_CASE)
 private val NOMBRE_UNITE = Regex("""(\d+)\s*(\p{L}+)""")
 private val UN_JOUR = Regex("""يوم واحد|يوما واحدا""")

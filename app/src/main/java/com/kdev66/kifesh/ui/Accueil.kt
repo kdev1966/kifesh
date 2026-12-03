@@ -225,7 +225,7 @@ fun CarrouselEssentielles(liste: List<Essentielle>, langue: LangueApp, ouvrir: (
                         modifier = Modifier.fillMaxWidth(),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        if (e.resume.pieces > 0) Pastille(stringResource(R.string.n_pieces, e.resume.pieces), Couleurs.fond, Couleurs.texteDoux)
+                        if (e.resume.pieces > 0) Pastille(nombreDePieces(e.resume.pieces, langue), Couleurs.fond, Couleurs.texteDoux)
                         e.resume.delai(langue)?.let { Pastille(it, Couleurs.fond, Couleurs.texteDoux) }
                     }
                 }
@@ -251,7 +251,7 @@ fun CarteDossier(apercu: Apercu, dossier: Dossier, langue: LangueApp, ouvrir: ()
         }
         Progression(dossier.fraction)
         Text(
-            stringResource(R.string.pieces_pretes, dossier.coches.size, dossier.total),
+            piecesPretes(dossier.coches.size, dossier.total, langue),
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             color = Couleurs.accentFonce,
