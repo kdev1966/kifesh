@@ -77,4 +77,8 @@
     <string name="reglages_apropos_texte">كيفاش يدلّك على الإجراءات الإدارية التونسية انطلاقا من المصادر الرسمية، دون حساب ودون إشهار.</string>
     <string name="reglages_version">النسخة %1$s</string>
     <string name="reglages_confidentialite">سياسة الخصوصية</string>
+    <string name="recap_titre">الجواب باختصار</string>
+    <string name="voir_fiche">شوف البطاقة الكاملة</string>
+    <string name="autres_demarches">إجراءات أخرى قريبة:</string>
+    <string name="pieces_en_plus">+ %1$d أخرى في البطاقة</string>
 </resources>

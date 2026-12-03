@@ -73,4 +73,8 @@
     <string name="reglages_apropos_texte">Kifesh vous guide dans les démarches administratives tunisiennes à partir des sources officielles, sans compte ni publicité.</string>
     <string name="reglages_version">Version %1$s</string>
     <string name="reglages_confidentialite">Politique de confidentialité</string>
+    <string name="recap_titre">La réponse en bref</string>
+    <string name="voir_fiche">Voir la fiche complète</string>
+    <string name="autres_demarches">Autres démarches proches :</string>
+    <string name="pieces_en_plus">+ %1$d dans la fiche</string>
 </resources>
