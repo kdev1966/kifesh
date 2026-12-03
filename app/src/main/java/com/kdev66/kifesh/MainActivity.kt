@@ -12,8 +12,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kdev66.kifesh.ui.EcranFiche
 import com.kdev66.kifesh.ui.EcranRecherche
+import com.kdev66.kifesh.ui.ModeleProposition
 
-/** Étape 2 : recherche par les mots et écran de fiche, hors ligne (PRD § 12). */
+/** Recherche (mots, et sens si le modèle est téléchargé) et écran de fiche, hors ligne (PRD § 12). */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,7 +38,15 @@ class MainActivity : ComponentActivity() {
                             cas = vm.cas,
                             casProposes = vm.casProposes,
                             telephoneEnFrancais = enFrancais,
-                            changerQuestion = { vm.question = it },
+                            modele = ModeleProposition(
+                                present = vm.modelePresent,
+                                etat = vm.telechargement,
+                                masquee = vm.propositionModeleMasquee,
+                                telecharger = vm::telechargerModele,
+                                annuler = vm::annulerTelechargement,
+                                masquer = vm::masquerPropositionModele,
+                            ),
+                            changerQuestion = vm::changerQuestion,
                             choisirLieu = vm::choisirLieu,
                             choisirCas = vm::choisirCas,
                             chercher = vm::chercher,

@@ -22,6 +22,7 @@ class LecteurJdbc(private val connexion: Connection) : Lecteur {
                 val ligne = object : Ligne {
                     override fun texte(colonne: Int): String? = r.getString(colonne + 1)
                     override fun entier(colonne: Int): Long? = r.getLong(colonne + 1).takeUnless { r.wasNull() }
+                    override fun octets(colonne: Int): ByteArray? = r.getBytes(colonne + 1)
                 }
                 buildList { while (r.next()) add(lire(ligne)) }
             }

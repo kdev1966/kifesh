@@ -1,4 +1,4 @@
-"""`kifesh-seeder` : collecte les trois sources et écrit `kifesh.db` avec son rapport (PRD § 4)."""
+"""`kifesh-seeder` : collecte les trois sources, écrit `kifesh.db` avec son rapport, puis les vecteurs (PRD § 4)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from kifesh_seeder import alias as module_alias
-from kifesh_seeder import base, dalil, interieur, manuel, rapport
+from kifesh_seeder import base, dalil, interieur, manuel, rapport, vecteurs
 from kifesh_seeder.reseau import Client, ErreurSource
 
 RACINE = Path(__file__).resolve().parents[2]  # le dossier seeder/
@@ -76,7 +76,9 @@ def construire(args: argparse.Namespace) -> int:
     print(f"rapport : {RACINE / 'rapports' / 'collecte.md'}")
     if manuelles.a_relire:
         print(f"en attente de relecture (non livrées) : {', '.join(manuelles.a_relire)}")
-    return 0
+    if args.sans_vecteurs:
+        return 0
+    return vecteurs.main(["--base", str(args.sortie)])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -87,6 +89,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--accepter-baisse", action="store_true", help="écrire la base même si une source a perdu >10 %%"
     )
+    parser.add_argument("--sans-vecteurs", action="store_true", help="ne pas calculer les vecteurs EmbeddingGemma")
     args = parser.parse_args(argv)
     try:
         return construire(args)

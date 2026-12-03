@@ -23,7 +23,7 @@ class Vecteur(val valeurs: FloatArray, val tokens: Int, val ms: Long)
  * Copié d'AuraNote le 02/12/2026.
  */
 class EmbeddingService(
-    /** Le fichier du modèle, relu à chaque usage : Google Play peut le poser pendant que l'app tourne ([LivraisonModeles]). */
+    /** Le fichier du modèle, relu à chaque usage : le téléchargement peut le poser pendant que l'app tourne. */
     private val fichierModele: () -> File,
     private val scope: CoroutineScope,
     private val delaiInactiviteMs: Long = DELAI_INACTIVITE_MS,
@@ -49,6 +49,19 @@ class EmbeddingService(
 
     /** Vecteur d'une question, à comparer aux fiches. */
     suspend fun vectoriserQuestion(texte: String): Vecteur = vectoriser(Consignes.question(texte))
+
+    /** Charge le modèle à l'avance (la personne commence à écrire) : la première question n'attend pas ≈ 2 s. */
+    suspend fun prechauffer() {
+        if (charge || !modelePresent) return
+        mutex.withLock {
+            dechargement?.cancel()
+            try {
+                if (!charge) charger()
+            } finally {
+                if (charge) programmerDechargement()
+            }
+        }
+    }
 
     private suspend fun vectoriser(texte: String): Vecteur = mutex.withLock {
         dechargement?.cancel()
@@ -115,7 +128,7 @@ class EmbeddingService(
     }
 
     companion object {
-        const val MODEL_FILE = "embeddinggemma-2-Q8_0.gguf"
+        const val MODEL_FILE = ModeleSens.FICHIER
         /** Tokens au plus par texte (≈ 350 mots de français) : la suite d'une fiche très longue est ignorée. */
         const val N_CTX = 512
         const val DELAI_INACTIVITE_MS = 30_000L

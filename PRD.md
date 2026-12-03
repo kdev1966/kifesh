@@ -125,8 +125,11 @@ Script Python dans `seeder/`, lancé avant chaque version.
    ou une note sans `relu_par` et `relu_le` n'est pas livrée ; `seeder/fiches/brouillons/` n'est pas lu.
 4. **Normaliser** chaque texte (§ 5.1) et calculer `content_hash` (SHA-256 du contenu normalisé).
 5. **Alias** : lire `seeder/alias.yaml` (darija, arabizi, français → fiches), écrit et relu à la main.
-6. **Vecteurs** : EmbeddingGemma sur « titre + ministère + pièces principales », avec la consigne de document
-   d'EmbeddingGemma ; la question utilisera la consigne de requête. Dimension choisie par l'évaluation (768 ou 256).
+6. **Vecteurs** (`kifesh-vecteurs`, lancé à la fin de `kifesh-seeder`) : EmbeddingGemma sur « titre arabe | titre
+   français, ministère, 5 premières pièces » (moins de pièces si le texte dépasse 512 tokens), avec la consigne de
+   document d'EmbeddingGemma ; la question utilise la consigne de requête. Vecteurs de 768 valeurs lus par l'API bas
+   niveau de llama-cpp-python (`Llama.embed` n'en lit que 512), livrés en **256 dimensions** : même score que 768
+   sur le jeu d'évaluation (03/12/2026), base de 14,9 Mo au lieu de ≈ 22.
 7. **Écrire** `kifesh.db` + un rapport : nombre de fiches par source, fiches sans titre, doublons, écarts avec la
    collecte précédente.
 8. **Échouer bruyamment** si une source répond mal (format changé, moins de 90 % des fiches de la fois précédente).
@@ -154,7 +157,10 @@ dépôt : la moindre différence entre seeder et app fait échouer les tests.
 2. **Candidats par les mots** : FTS4 sur titres, alias et pièces + correspondance exacte d'alias.
 3. **Candidats par le sens** (si EmbeddingGemma est là) : vecteur de la question, cosinus contre toutes les fiches
    (≈ 2 500 vecteurs, calcul direct sans index).
-4. **Fusion** : rang réciproque (RRF) des deux listes → 5 meilleures fiches avec leur score.
+4. **Fusion** : rang réciproque (RRF, k = 60, même poids pour les deux listes ; une fiche n'entre par le sens que si
+   son cosinus atteint 0,7) → 5 meilleures fiches. La décision d'ouvrir reste celle des mots, et la fiche ouverte doit
+   rester en tête après la fusion. Score du 03/12/2026 (jeu non relu) : 1re place 55 → 62 %, 3 premières
+   66 → 73 %, ouverture fausse 1 % inchangée.
 5. **Décision** :
    - Une fiche nettement en tête → l'afficher.
    - Plusieurs proches → si Gemma est disponible, lui demander de **choisir parmi les identifiants proposés**, avec une

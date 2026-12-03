@@ -10,4 +10,15 @@
     <string name="lieu_question">Où faites-vous la démarche ?</string>
     <string name="cas_question">Première fois, renouvellement ou perte ?</string>
     <string name="retour">Retour</string>
+    <string name="modele_canal">Téléchargement du modèle</string>
+    <string name="modele_notification">Kifesh : téléchargement du modèle de sens</string>
+    <string name="modele_titre">Une recherche qui comprend le sens</string>
+    <string name="modele_texte">Téléchargez le modèle EmbeddingGemma (%1$d Mo) : l\'app comprendra votre question même avec d\'autres mots. Il fonctionne ensuite sans Internet.</string>
+    <string name="modele_wifi">Télécharger en Wi-Fi</string>
+    <string name="modele_donnees">Utiliser les données mobiles</string>
+    <string name="modele_plus_tard">Plus tard</string>
+    <string name="modele_attente">En attente du Wi-Fi…</string>
+    <string name="modele_progression">Téléchargement du modèle : %1$d / %2$d Mo</string>
+    <string name="modele_annuler">Annuler</string>
+    <string name="modele_lien">Télécharger le modèle de sens (%1$d Mo)</string>
 </resources>

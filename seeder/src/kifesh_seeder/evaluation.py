@@ -4,7 +4,8 @@ La recherche « mots seuls » est celle de l'app (Kotlin) : c'est elle qui joue 
 `kifesh.db` (`EvaluationTest`), et écrit le score dans `seeder/rapports/evaluation-mots.md`. Le seeder vérifie le jeu,
 passe les questions en darija aux marqueurs de darija-core et l'exporte en JSON.
 
-    kifesh-evaluation          # vérifie (fiches présentes dans out/kifesh.db) et réécrit l'export
+    kifesh-evaluation              # vérifie (fiches présentes dans out/kifesh.db) et réécrit l'export
+    kifesh-evaluation --vecteurs   # en plus, vecteurs EmbeddingGemma des questions (mode « mots + sens »)
 """
 
 from __future__ import annotations
@@ -14,15 +15,19 @@ import json
 import sqlite3
 import sys
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
 from darija import markers, script_ratio
 
+from kifesh_seeder import vecteurs
+
 RACINE = Path(__file__).resolve().parents[2]  # seeder/
 SOURCE = RACINE / "evaluation.yaml"
 EXPORT = RACINE.parent / "app" / "src" / "test" / "resources" / "evaluation" / "questions.json"
+EXPORT_VECTEURS = EXPORT.with_name("vecteurs-questions.json")
 RAPPORT = RACINE / "rapports" / "evaluation-questions.md"
 
 LANGUES = ("darija", "ar", "fr", "arabizi", "voix")
@@ -118,6 +123,12 @@ def contenu_export(jeu: Jeu) -> str:
     )
 
 
+def contenu_vecteurs(jeu: Jeu, calculer: Callable[[str], list[float]], modele: vecteurs.Modele) -> str:
+    """Vecteur complet (768) de chaque question, avec la consigne de requête, en base64 (float32 petit-boutiste)."""
+    lignes = {q.q: vecteurs.en_base64(calculer(vecteurs.consigne_question(q.q))) for q in jeu.questions}
+    return json.dumps({"modele": modele.identifiant, "vecteurs": lignes}, ensure_ascii=False, indent=0) + "\n"
+
+
 def rapport(jeu: Jeu) -> str:
     par_langue = Counter(q.langue for q in jeu.questions)
     hors_sujet = sum(1 for q in jeu.questions if not q.attendu)
@@ -148,6 +159,9 @@ def rapport(jeu: Jeu) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="kifesh-evaluation", description=__doc__)
     parser.add_argument("--base", type=Path, default=RACINE / "out" / "kifesh.db")
+    parser.add_argument("--vecteurs", action="store_true", help="calculer aussi les vecteurs des questions")
+    parser.add_argument("--modeles", type=Path, default=RACINE / "out" / "modeles")
+    parser.add_argument("--cache", type=Path, default=RACINE / "out" / "cache" / "vecteurs.sqlite")
     args = parser.parse_args(argv)
     try:
         jeu = charger()
@@ -160,6 +174,19 @@ def main(argv: list[str] | None = None) -> int:
     RAPPORT.write_text(rapport(jeu), encoding="utf-8")
     print(f"{len(jeu.questions)} questions vérifiées → {EXPORT}")
     print(f"rapport : {RAPPORT} ({len(sans_marqueur(jeu))} questions en darija sans marqueur)")
+    if args.vecteurs:
+        try:
+            cache = vecteurs.Cache(args.cache, vecteurs.EMBEDDINGGEMMA)
+            try:
+                calculer = vecteurs.Vectoriseur(vecteurs.obtenir_modele(args.modeles))
+                contenu = contenu_vecteurs(jeu, lambda t: cache.vecteur(t, calculer), vecteurs.EMBEDDINGGEMMA)
+            finally:
+                cache.fermer()
+        except vecteurs.ErreurModele as erreur:
+            print(f"ÉCHEC : {erreur}", file=sys.stderr)
+            return 1
+        EXPORT_VECTEURS.write_text(contenu, encoding="utf-8")
+        print(f"vecteurs des questions → {EXPORT_VECTEURS}")
     return 0
 
 

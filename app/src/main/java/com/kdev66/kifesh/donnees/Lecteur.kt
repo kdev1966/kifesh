@@ -12,4 +12,5 @@ interface Lecteur {
 interface Ligne {
     fun texte(colonne: Int): String?
     fun entier(colonne: Int): Long?
+    fun octets(colonne: Int): ByteArray?
 }
