@@ -1,5 +1,10 @@
 package com.kdev66.kifesh.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,18 +27,26 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.kdev66.kifesh.R
 import com.kdev66.kifesh.donnees.Apercu
+import com.kdev66.kifesh.llm.EtatTelechargement
+import com.kdev66.kifesh.llm.ModeleSens
 import com.kdev66.kifesh.recherche.Cas
 import com.kdev66.kifesh.recherche.Lieu
 
@@ -48,6 +61,7 @@ fun EcranRecherche(
     cas: Cas?,
     casProposes: List<Cas>,
     telephoneEnFrancais: Boolean,
+    modele: ModeleProposition,
     changerQuestion: (String) -> Unit,
     choisirLieu: (Lieu?) -> Unit,
     choisirCas: (Cas?) -> Unit,
@@ -83,6 +97,7 @@ fun EcranRecherche(
                 },
             )
         }
+        if (modele.carteVisible) item { CarteModele(modele) }
         when {
             chargement -> item {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -105,6 +120,74 @@ fun EcranRecherche(
                     items(resultats, key = { it.id }) { apercu ->
                         CarteResultat(apercu, telephoneEnFrancais) { ouvrir(apercu.id) }
                     }
+                }
+            }
+        }
+        if (modele.lienVisible) {
+            item {
+                TextButton(onClick = { modele.telecharger(false) }) {
+                    Text(stringResource(R.string.modele_lien, (ModeleSens.TAILLE / 1_000_000).toInt()))
+                }
+            }
+        }
+    }
+}
+
+/** Le modèle de sens et ce que la personne peut en faire (PRD § 10, téléchargement des modèles). */
+class ModeleProposition(
+    val present: Boolean,
+    val etat: EtatTelechargement,
+    val masquee: Boolean,
+    val telecharger: (donneesMobiles: Boolean) -> Unit,
+    val annuler: () -> Unit,
+    val masquer: () -> Unit,
+) {
+    /** Proposé tant que le modèle manque, sauf après « plus tard » ; toujours visible pendant le téléchargement. */
+    val carteVisible get() = !present && (etat.enCours || !masquee)
+    val lienVisible get() = !present && !etat.enCours && masquee
+}
+
+@Composable
+private fun CarteModele(modele: ModeleProposition) {
+    val contexte = LocalContext.current
+    // Gardé à travers la demande de permission (l'écran peut se recomposer pendant le dialogue).
+    val donneesMobiles = remember { booleanArrayOf(false) }
+    // Android 13+ : la notification de progression demande une permission ; le téléchargement part quelle que soit
+    // la réponse.
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        modele.telecharger(donneesMobiles[0])
+    }
+    val lancer = { mobiles: Boolean ->
+        donneesMobiles[0] = mobiles
+        val aDemander = Build.VERSION.SDK_INT >= 33 && contexte.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        if (aDemander) permission.launch(Manifest.permission.POST_NOTIFICATIONS) else modele.telecharger(mobiles)
+    }
+    val totalMo = (ModeleSens.TAILLE / 1_000_000).toInt()
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.modele_titre), style = MaterialTheme.typography.titleSmall)
+            val etat = modele.etat
+            if (etat.enCours) {
+                if (etat.enAttente) {
+                    Text(stringResource(R.string.modele_attente))
+                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                } else {
+                    Text(stringResource(R.string.modele_progression, (etat.recu / 1_000_000).toInt(), totalMo))
+                    LinearProgressIndicator(progress = { etat.recu.toFloat() / etat.total }, modifier = Modifier.fillMaxWidth())
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (etat.enAttente) OutlinedButton(onClick = { lancer(true) }) { Text(stringResource(R.string.modele_donnees)) }
+                    TextButton(onClick = modele.annuler) { Text(stringResource(R.string.modele_annuler)) }
+                }
+            } else {
+                Text(stringResource(R.string.modele_texte, totalMo), style = MaterialTheme.typography.bodyMedium)
+                etat.message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { lancer(false) }) { Text(stringResource(R.string.modele_wifi)) }
+                    OutlinedButton(onClick = { lancer(true) }) { Text(stringResource(R.string.modele_donnees)) }
+                    TextButton(onClick = modele.masquer) { Text(stringResource(R.string.modele_plus_tard)) }
                 }
             }
         }

@@ -16,8 +16,8 @@ android {
         applicationId = "com.kdev66.kifesh"
         minSdk = 26          // exigence du kdev Store (Android 8+)
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.0.2"   // étape 2 : base livrée, recherche par les mots, écran de fiche
+        versionCode = 3
+        versionName = "0.0.3"   // étape 4 : modèle de sens téléchargé, recherche mots + sens
 
         ndk { abiFilters += "arm64-v8a" }
 
@@ -89,6 +89,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.6")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    // Téléchargement du modèle de sens (étape 4) : tâche de fond reprise après coupure, HTTP avec Range.
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
     // Lecture du JSON des sections, sans plugin de compilation (parseToJsonElement).
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 

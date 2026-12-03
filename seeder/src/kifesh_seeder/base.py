@@ -1,4 +1,4 @@
-"""Écriture de `kifesh.db` (PRD § 7.1). La table `embeddings` est créée vide : les vecteurs arrivent à l'étape 4."""
+"""Écriture de `kifesh.db` (PRD § 7.1). La table `embeddings` est créée vide : `kifesh-vecteurs` la remplit."""
 
 from __future__ import annotations
 

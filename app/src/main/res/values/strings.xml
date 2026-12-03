@@ -12,4 +12,15 @@
     <string name="lieu_question">أين تقوم بالإجراء؟</string>
     <string name="cas_question">هل هي أول مرة، تجديد، أم ضياع؟</string>
     <string name="retour">رجوع</string>
+    <string name="modele_canal">تنزيل النموذج</string>
+    <string name="modele_notification">كيفاش: تنزيل نموذج البحث بالمعنى</string>
+    <string name="modele_titre">بحث أدقّ بالمعنى</string>
+    <string name="modele_texte">نزّل نموذج EmbeddingGemma (%1$d م.ب) ليفهم التطبيق سؤالك حتى بكلمات مختلفة. يعمل بعدها دون إنترنت.</string>
+    <string name="modele_wifi">تنزيل عبر الواي فاي</string>
+    <string name="modele_donnees">استعمال بيانات الهاتف</string>
+    <string name="modele_plus_tard">لاحقًا</string>
+    <string name="modele_attente">في انتظار الواي فاي…</string>
+    <string name="modele_progression">تنزيل النموذج: %1$d / %2$d م.ب</string>
+    <string name="modele_annuler">إلغاء</string>
+    <string name="modele_lien">تنزيل نموذج البحث بالمعنى (%1$d م.ب)</string>
 </resources>

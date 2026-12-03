@@ -16,6 +16,8 @@ data class Candidat(
      * connaît pas du tout compte au maximum : « ضاعلي البرمي » n'est couvert qu'à moitié par le duplicata du passeport.
      */
     val couverture: Double = 1.0,
+    /** Cosinus avec la question (EmbeddingGemma), si la fiche est parmi les plus proches par le sens. */
+    val sens: Double? = null,
 )
 
 /** Où est la personne : sert à écarter les fiches de l'autre public (PRD § 5.2, clarification). */
@@ -55,6 +57,11 @@ class Recherche(
     private val lecteur: Lecteur,
     /** Couverture minimale pour ouvrir une fiche directement ; réglée sur le jeu d'évaluation (étape 3). */
     private val couvertureMinimale: Double = COUVERTURE_MINIMALE,
+    /** Vecteurs des fiches (étape 4) ; sans eux, ou sans vecteur de question, la recherche se fait par les mots seuls. */
+    private val sens: Sens? = null,
+    /** Poids de la liste « sens » dans la fusion (RRF), et cosinus minimal pour qu'une fiche y entre. */
+    private val poidsSens: Double = POIDS_SENS,
+    private val seuilSens: Double = SEUIL_SENS,
 ) {
 
     private val nombreDeFiches: Int =
@@ -86,8 +93,15 @@ class Recherche(
     /**
      * @param lieu si connu, seules les fiches de ce public et celles pour tous sont gardées.
      * @param cas si connu, les fiches d'un autre cas sont écartées (celles sans cas restent).
+     * @param vecteur vecteur EmbeddingGemma de la question (complet), si le modèle de sens est là.
      */
-    fun chercher(question: String, lieu: Lieu? = null, cas: Cas? = null, maximum: Int = 5): Resultat {
+    fun chercher(
+        question: String,
+        lieu: Lieu? = null,
+        cas: Cas? = null,
+        maximum: Int = 5,
+        vecteur: FloatArray? = null,
+    ): Resultat {
         val scores = HashMap<String, Candidat>()
         for (variante in Normalisation.variantesQuestion(question)) {
             for (candidat in classer(variante)) {
@@ -96,12 +110,20 @@ class Recherche(
             }
         }
         // À score égal, une fiche pour la Tunisie passe avant une fiche pour l'étranger.
+        fun garder(id: String) = (lieu == null || audiences[id] == lieu.code || audiences[id] == "tous") &&
+            (cas == null || casDesFiches[id].let { c -> c == null || cas in c })
         val tries = scores.values
-            .filter { lieu == null || audiences[it.id] == lieu.code || audiences[it.id] == "tous" }
-            .filter { cas == null || casDesFiches[it.id].let { c -> c == null || cas in c } }
+            .filter { garder(it.id) }
             .sortedWith(compareByDescending<Candidat> { it.score }.thenBy { AUDIENCES.indexOf(audiences[it.id]) }.thenBy { it.id })
+        val parSens = if (vecteur != null && sens != null) {
+            sens.proches(vecteur, CANDIDATS_SENS, ::garder).filter { it.second >= seuilSens }
+        } else {
+            emptyList()
+        }
+        val classement = if (parSens.isEmpty()) tries.take(maximum) else fusionner(tries, parSens).take(maximum)
+        // La décision (ouvrir, demander le lieu ou le cas) reste celle des mots : le sens classe et complète la liste.
         val premiers = tries.take(maximum)
-        val tete = premiers.firstOrNull() ?: return Resultat(emptyList(), evident = false)
+        val tete = premiers.firstOrNull() ?: return Resultat(classement, evident = false)
         val proches = premiers.filter { it.score >= PROCHE * tete.score }
         val publics = proches.map { audiences[it.id] }
         val lieuAPreciser = lieu == null && "tunisie" in publics && "etranger" in publics
@@ -123,8 +145,27 @@ class Recherche(
         } else {
             emptyList()
         }
-        val evident = !lieuAPreciser && sur
-        return Resultat(premiers, evident, lieuAPreciser, casAPreciser)
+        // Avec le sens, la fiche ouverte doit aussi rester en tête après la fusion.
+        val evident = !lieuAPreciser && sur && classement.first().id == tete.id
+        return Resultat(classement, evident, lieuAPreciser, casAPreciser)
+    }
+
+    /**
+     * Fusion par rang réciproque (RRF, PRD § 5.2, étape 4) : chaque liste donne 1 / ([RRF_K] + rang) à ses fiches, la
+     * liste « sens » avec le poids [poidsSens]. À égalité, le score des mots départage.
+     */
+    private fun fusionner(parMots: List<Candidat>, parSens: List<Pair<String, Double>>): List<Candidat> {
+        val cosinus = parSens.toMap()
+        val fusion = HashMap<String, Double>()
+        parMots.forEachIndexed { i, c -> fusion.merge(c.id, 1.0 / (RRF_K + i + 1), Double::plus) }
+        parSens.forEachIndexed { i, (id, _) -> fusion.merge(id, poidsSens / (RRF_K + i + 1), Double::plus) }
+        val connus = parMots.associateBy { it.id }
+        return fusion.entries
+            .sortedWith(compareByDescending<Map.Entry<String, Double>> { it.value }.thenByDescending { connus[it.key]?.score ?: 0.0 })
+            .map { (id, _) ->
+                connus[id]?.copy(sens = cosinus[id])
+                    ?: Candidat(id, score = 0.0, parTitreOuAlias = false, aliasEntier = false, couverture = 0.0, sens = cosinus[id])
+            }
     }
 
     private fun classer(variante: String): List<Candidat> {
@@ -173,6 +214,12 @@ class Recherche(
 
         /** Voir [Candidat.couverture]. */
         const val COUVERTURE_MINIMALE = 0.6
+
+        /** Fusion (étape 4) : constante du rang réciproque, poids du sens, cosinus minimal, fiches lues par le sens. */
+        const val RRF_K = 60.0
+        const val POIDS_SENS = 1.0
+        const val SEUIL_SENS = 0.7
+        private const val CANDIDATS_SENS = 20
 
         /** Une candidate « proche » de la première : au moins cette part de son score. */
         private const val PROCHE = 0.4

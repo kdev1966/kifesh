@@ -11,11 +11,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 import java.sql.DriverManager
+import java.util.Base64
 import java.util.Locale
 
 /**
- * Joue le jeu d'évaluation (PRD § 8, étape 3) avec la recherche « mots seuls » de l'app, sur la vraie base, et
- * enregistre le score dans `seeder/rapports/evaluation-mots.md` et `.json`.
+ * Joue le jeu d'évaluation (PRD § 8) avec la recherche de l'app, sur la vraie base : « mots seuls » (étape 3,
+ * `seeder/rapports/evaluation-mots.md` et `.json`), puis « mots + sens » (étape 4, `evaluation-sens.*`) avec les
+ * vecteurs des questions calculés par le seeder (`kifesh-evaluation --vecteurs`) et ceux des fiches dans la base.
  *
  * Le test n'échoue pas sur le score : les seuils d'acceptation se fixent après la première mesure (PRD § 8). Il échoue
  * seulement si le jeu est mal formé (fiche attendue absente de la base).
@@ -70,15 +72,46 @@ class EvaluationTest {
             val absentes = questions.flatMap { q -> q.attendu.filter { depot.fiche(it) == null }.map { "q${q.numero} $it" } }
             assertTrue("fiches attendues absentes de la base : $absentes", absentes.isEmpty())
 
-            val issues = questions.map { q ->
-                val r = recherche.chercher(q.q, q.lieu)
-                Issue(q, r.candidats.map { it.id }, r.evident, r.lieuAPreciser || r.casAPreciser.isNotEmpty())
-            }
+            val issues = jouer(recherche, questions)
             val seed = lecteur.lignes("SELECT value FROM meta WHERE key = 'seed_date'") { it.texte(0)!! }.single()
             val dossier = File(System.getProperty("kifesh.rapports") ?: error("propriété kifesh.rapports absente"))
-            File(dossier, "evaluation-mots.md").writeText(markdown(issues, relu, seed, depot))
-            File(dossier, "evaluation-mots.json").writeText(resume(issues, relu, seed))
-            println(File(dossier, "evaluation-mots.md").readText().lines().take(16).joinToString("\n"))
+            ecrire(dossier, MOTS, issues, relu, seed, depot)
+
+            // Mots + sens : seulement si la base a des vecteurs et que l'export des questions vient du même modèle.
+            val sens = Sens(lecteur)
+            val export = javaClass.getResource("/evaluation/vecteurs-questions.json")?.readText()?.let { Json.parseToJsonElement(it).jsonObject }
+            if (sens.disponible && export != null) {
+                val modele = export.getValue("modele").jsonPrimitive.content
+                assertTrue("vecteurs des questions ($modele) et des fiches (${sens.modele}) de modèles différents", modele == sens.modele)
+                val decodeur = Base64.getDecoder()
+                val vecteurs = export.getValue("vecteurs").jsonObject.mapValues { Sens.depuisOctets(decodeur.decode(it.value.jsonPrimitive.content)) }
+                val absents = questions.filter { it.q !in vecteurs }.map { it.numero }
+                assertTrue("questions sans vecteur (relancer kifesh-evaluation --vecteurs) : $absents", absents.isEmpty())
+                ecrire(dossier, SENS, jouer(Recherche(lecteur, sens = sens), questions, vecteurs), relu, seed, depot)
+
+                // Balayage des réglages de la fusion (sortie de test seulement). La base est en 256 dimensions : 768
+                // ne se compare qu'avec une base produite avec vecteurs.DIMENSION = 768 (fait le 03/12/2026 : à égalité).
+                val avecFiche = questions.filter { it.attendu.isNotEmpty() }
+                val horsSujet = questions.filter { it.attendu.isEmpty() }
+                for (dimension in listOf(sens.dimension, 128).distinct()) {
+                    val s = Sens(lecteur, dimension)
+                    for (poids in listOf(0.5, 1.0, 2.0)) for (seuil in listOf(0.6, 0.7, 0.75)) {
+                        val r = Recherche(lecteur, sens = s, poidsSens = poids, seuilSens = seuil)
+                        val res = jouer(r, avecFiche, vecteurs)
+                        val hs = jouer(r, horsSujet, vecteurs)
+                        println(
+                            "dim $dimension, poids $poids, seuil $seuil : 1re ${pourcent(res.count { it.premier }, res.size)}, " +
+                                "3 premières ${pourcent(res.count { it.dansLesTrois }, res.size)}, " +
+                                "aucune ${pourcent(res.count { it.aucune }, res.size)}, " +
+                                "ouverture juste ${pourcent(res.count { it.ouvertureJuste }, res.size)}, " +
+                                "fausse ${pourcent(res.count { it.ouvertureFausse }, res.size)}, " +
+                                "hors sujet avec candidates ${hs.count { it.ids.isNotEmpty() }}/${hs.size}",
+                        )
+                    }
+                }
+            } else {
+                println("mots + sens non joué : vecteurs absents de la base ou de l'export")
+            }
 
             // Balayage du seuil de couverture, pour le réglage (sortie de test seulement, rien n'est écrit).
             val avecFiche = questions.filter { it.attendu.isNotEmpty() }
@@ -92,6 +125,20 @@ class EvaluationTest {
         }
     }
 
+    private data class Mode(val code: String, val titre: String, val description: String)
+
+    private fun jouer(recherche: Recherche, questions: List<Question>, vecteurs: Map<String, FloatArray>? = null) =
+        questions.map { q ->
+            val r = recherche.chercher(q.q, q.lieu, vecteur = vecteurs?.getValue(q.q))
+            Issue(q, r.candidats.map { it.id }, r.evident, r.lieuAPreciser || r.casAPreciser.isNotEmpty())
+        }
+
+    private fun ecrire(dossier: File, mode: Mode, issues: List<Issue>, relu: Boolean, seed: String, depot: DepotFiches) {
+        File(dossier, "evaluation-${mode.code}.md").writeText(markdown(mode, issues, relu, seed, depot))
+        File(dossier, "evaluation-${mode.code}.json").writeText(resume(mode, issues, relu, seed))
+        println(File(dossier, "evaluation-${mode.code}.md").readText().lines().take(16).joinToString("\n"))
+    }
+
     private fun pourcent(n: Int, total: Int) = if (total == 0) "–" else String.format(Locale.ROOT, "%.0f %%", 100.0 * n / total)
 
     private fun ligne(nom: String, issues: List<Issue>): String {
@@ -101,7 +148,7 @@ class EvaluationTest {
             "${pourcent(issues.count { it.ouvertureFausse }, n)} | ${pourcent(issues.count { it.clarification }, n)} |"
     }
 
-    private fun markdown(issues: List<Issue>, relu: Boolean, seed: String, depot: DepotFiches): String {
+    private fun markdown(mode: Mode, issues: List<Issue>, relu: Boolean, seed: String, depot: DepotFiches): String {
         val avecFiche = issues.filter { it.question.attendu.isNotEmpty() }
         val horsSujet = issues - avecFiche.toSet()
         val titres = depot.apercus(issues.flatMap { it.ids.take(3) + it.question.attendu }.distinct())
@@ -109,11 +156,11 @@ class EvaluationTest {
         val ratees = avecFiche.filter { !it.premier || it.ouvertureFausse }
 
         return buildString {
-            appendLine("# Évaluation de la recherche : mots seuls")
+            appendLine("# Évaluation de la recherche : ${mode.titre}")
             appendLine()
             appendLine("Base du $seed, ${issues.size} questions (${horsSujet.size} hors sujet). " +
                 if (relu) "Jeu relu." else "**Jeu non relu par un locuteur tunisien : score provisoire.**")
-            appendLine("Produit par `EvaluationTest` (app, recherche FTS + alias). Le lieu de chaque question est celui " +
+            appendLine("Produit par `EvaluationTest` (app, ${mode.description}). Le lieu de chaque question est celui " +
                 "déjà choisi dans l'app ; le cas n'est jamais fourni.")
             appendLine()
             appendLine("| Langue | Questions | 1re place | 3 premières | Aucune réponse | Ouverture juste | Ouverture fausse | Clarification |")
@@ -141,13 +188,13 @@ class EvaluationTest {
         }
     }
 
-    private fun resume(issues: List<Issue>, relu: Boolean, seed: String): String {
+    private fun resume(mode: Mode, issues: List<Issue>, relu: Boolean, seed: String): String {
         val avecFiche = issues.filter { it.question.attendu.isNotEmpty() }
         val horsSujet = issues - avecFiche.toSet()
         fun taux(n: Int) = String.format(Locale.ROOT, "%.4f", n.toDouble() / avecFiche.size)
         return """
             {
-             "mode": "mots",
+             "mode": "${mode.code}",
              "seed_date": "$seed",
              "jeu_relu": $relu,
              "questions": ${avecFiche.size},
@@ -161,5 +208,10 @@ class EvaluationTest {
              "hors_sujet_ouverts": ${horsSujet.count { it.evident }}
             }
         """.trimIndent() + "\n"
+    }
+
+    private companion object {
+        val MOTS = Mode("mots", "mots seuls", "recherche FTS + alias")
+        val SENS = Mode("sens", "mots + sens", "FTS + alias, EmbeddingGemma 2, fusion RRF")
     }
 }

@@ -354,7 +354,7 @@ Java_com_kdev66_kifesh_llm_LlamaBridge_nativeUnload(JNIEnv *, jobject) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Second modèle : embeddings (Granite-embedding-97M-multilingual-R2, décision du 13/09/2026).
+// Second modèle : embeddings (EmbeddingGemma 2 ; vecteur de llama_model_n_embd_out valeurs, 768).
 // État séparé, avec son propre verrou : un calcul de vecteur ne bloque pas la génération de Gemma.
 // ---------------------------------------------------------------------------------------------
 static std::mutex      g_embd_mutex;
