@@ -35,8 +35,6 @@
     <string name="dalil_reessayer">إعادة المحاولة</string>
     <string name="voix_bouton">الإملاء الصوتي</string>
     <string name="voix_ecoute">تكلّم… سيظهر سؤالك في الخانة ويبدأ البحث حين تتوقّف.</string>
-    <string name="voix_arabe">دارجة / عربية</string>
-    <string name="voix_francais">Français</string>
     <string name="voix_arreter">انتهيت</string>
     <string name="voix_annuler">إلغاء</string>
     <string name="voix_vie_privee">يمرّ الإملاء عبر خدمة الصوت في هاتفك (Google)، وقد تُرسله عبر الإنترنت.</string>

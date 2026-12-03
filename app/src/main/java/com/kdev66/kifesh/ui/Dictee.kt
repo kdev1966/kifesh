@@ -16,23 +16,23 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 
-/** Langue de la dictée (PRD § 3.1) : darija ou arabe d'abord en `ar-TN`, l'arabe générique si le service ne l'a pas. */
-enum class LangueDictee(val codes: List<String>) {
-    ARABE(listOf("ar-TN", "ar")),
-    FRANCAIS(listOf("fr-FR")),
-}
+/**
+ * Langue de la dictée (PRD § 3.1), celle de l'interface : en arabe, darija ou arabe d'abord en `ar-TN`, l'arabe
+ * générique si le service ne l'a pas ; en français, le français. La reconnaissance d'Android ne détecte pas la langue
+ * parlée avant Android 14 : il n'y a donc pas de choix à faire sous le micro.
+ */
+private fun codesDictee(langue: LangueApp): List<String> =
+    if (langue == LangueApp.FR) listOf("fr-FR") else listOf("ar-TN", "ar")
 
 /**
  * Dictée par le `SpeechRecognizer` du téléphone (PRD § 5.2, entrée ; étape 6). Le texte reconnu remplace la question,
  * qui reste modifiable avant d'être cherchée. À utiliser sur le fil principal (exigence d'Android).
  */
-class Dictee(private val context: Context, private val surTexte: (String, Boolean) -> Unit) {
+class Dictee(private val context: Context, langue: LangueApp, private val surTexte: (String, Boolean) -> Unit) {
 
     var ecoute by mutableStateOf(false)
         private set
-    /** Dernière langue choisie, gardée ; la première fois, celle du téléphone (français ou, sinon, arabe). */
-    var langue by mutableStateOf(langueGardee(context))
-        private set
+    private val codes = codesDictee(langue)
 
     /** Dernière erreur, à afficher ; `null` s'il n'y en a pas. */
     var erreur by mutableStateOf<Int?>(null)
@@ -41,34 +41,19 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
     val disponible: Boolean = SpeechRecognizer.isRecognitionAvailable(context)
 
     private var reconnaisseur: SpeechRecognizer? = null
-    private var essai = 0 // indice dans langue.codes
+    private var essai = 0 // indice dans codes
     private var pret = false // le service a ouvert le micro : il a donc accepté la langue
 
-    fun demarrer(choisie: LangueDictee = langue) {
+    fun demarrer() {
         if (!disponible) return
         arreter()
-        garderLangue(choisie)
         essai = 0
         erreur = null
         lancer()
     }
 
-    /** Change la langue ; pendant une écoute, elle reprend dans la nouvelle langue. */
-    fun choisirLangue(choisie: LangueDictee) {
-        if (ecoute) demarrer(choisie) else garderLangue(choisie)
-    }
-
-    private fun garderLangue(choisie: LangueDictee) {
-        if (choisie == langue) return
-        // Le service de Google peut garder la langue de la session annulée : un reconnaisseur neuf.
-        reconnaisseur?.destroy()
-        reconnaisseur = null
-        langue = choisie
-        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).edit().putString(CLE_LANGUE, choisie.name).apply()
-    }
-
     private fun lancer() {
-        val code = langue.codes[essai]
+        val code = codes[essai]
         val r = reconnaisseur ?: SpeechRecognizer.createSpeechRecognizer(context).also {
             it.setRecognitionListener(ecouteur)
             reconnaisseur = it
@@ -120,12 +105,12 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
         }
 
         override fun onError(code: Int) {
-            Log.w(TAG, "dictée en ${langue.codes[essai]} : erreur $code")
+            Log.w(TAG, "dictée en ${codes[essai]} : erreur $code")
             // `ar-TN` refusé par le service (Android 12+ le dit ; avant, « client » ou « serveur » avant même d'ouvrir
             // le micro) : essayer `ar`. Après l'ouverture du micro, « client » vient de « J'ai fini » sans parole.
             val langueRefusee = code == ERREUR_LANGUE_NON_GEREE || code == ERREUR_LANGUE_INDISPONIBLE ||
                 (!pret && essai == 0 && (code == SpeechRecognizer.ERROR_CLIENT || code == SpeechRecognizer.ERROR_SERVER))
-            if (langueRefusee && essai + 1 < langue.codes.size) {
+            if (langueRefusee && essai + 1 < codes.size) {
                 essai++
                 lancer()
                 return
@@ -149,26 +134,21 @@ class Dictee(private val context: Context, private val surTexte: (String, Boolea
 
     companion object {
         private const val TAG = "KifeshDictee" // en avertissement : MIUI masque les journaux d'information des apps
-        private const val PREFERENCES = "dictee"
-        private const val CLE_LANGUE = "langue"
-
-        private fun langueGardee(context: Context): LangueDictee {
-            val gardee = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).getString(CLE_LANGUE, null)
-            return LangueDictee.entries.firstOrNull { it.name == gardee }
-                ?: if (context.resources.configuration.locales[0].language == "fr") LangueDictee.FRANCAIS else LangueDictee.ARABE
-        }
         // SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED et ERROR_LANGUAGE_UNAVAILABLE (API 31), valeurs fixes.
         private const val ERREUR_LANGUE_NON_GEREE = 12
         private const val ERREUR_LANGUE_INDISPONIBLE = 13
     }
 }
 
-/** Une [Dictee] liée à l'écran : libérée quand il disparaît. [surTexte] reçoit le texte et s'il est définitif. */
+/**
+ * Une [Dictee] liée à l'écran : libérée quand il disparaît. [surTexte] reçoit le texte et s'il est définitif.
+ * Recréée quand la langue de l'interface change : la dictée se fait dans cette langue.
+ */
 @Composable
-fun rememberDictee(surTexte: (String, Boolean) -> Unit): Dictee {
+fun rememberDictee(langue: LangueApp, surTexte: (String, Boolean) -> Unit): Dictee {
     val contexte = LocalContext.current
     val rappel by rememberUpdatedState(surTexte)
-    val dictee = remember { Dictee(contexte) { t, fin -> rappel(t, fin) } }
+    val dictee = remember(langue) { Dictee(contexte, langue) { t, fin -> rappel(t, fin) } }
     DisposableEffect(dictee) { onDispose { dictee.liberer() } }
     return dictee
 }

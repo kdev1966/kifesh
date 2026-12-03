@@ -97,6 +97,14 @@ class RechercheTest {
 
     @Test fun `darija carte perdue`() = ouvre("ضاعتلي بطاقة التعريف", "interieur:01-4")
 
+    /** « est-ce obligatoire ? » ne compte pas : la question parle de la démarche, en arabe comme en français. */
+    @Test
+    fun `copie conforme obligatoire, en arabe et en français`() {
+        ouvre("النسخة المطابقة للأصل وجوبية", "interieur:07-2")
+        ouvre("هل نسخة مطابقة للأصل إجبارية", "interieur:07-2")
+        ouvre("La copie conforme est obligatoire", "interieur:07-2")
+    }
+
     @Test
     fun `darija renouveler la carte, choix entre modification et perte`() {
         // La carte nationale n'expire pas : « renouveler » = changer une donnée (01-3) ou remplacer (01-4).
