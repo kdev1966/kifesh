@@ -234,7 +234,12 @@ class Recherche(
                 "je veux voudrais dois faut ai suis " +
                 // arabe et darija
                 "في من علي الي عن او ما لا هل مع ان التي الذي هذا هذه كيفاش كيف شنوه شنوا شنيه باش نحب نجم وين " +
-                "قداش علاش امتي"
+                "قداش علاش امتي " +
+                // « est-ce obligatoire ? », « faut-il encore… ? » : ce qu'on veut savoir, pas la démarche. Sans eux,
+                // « النسخة المطابقة للأصل وجوبية » n'était couverte qu'à moitié par sa fiche et n'était pas sûre.
+                "obligatoire obligatoires oblige obligee necessaire necessaires besoin exige exigee requis requise " +
+                "toujours encore " +
+                "وجوبي وجوبيه اجباري اجباريه ضروري ضروريه لازم لازمه لازمني يلزم يلزمني واجب واجبه مازال مازالت مزال"
             ).split(' ').filter { it.isNotEmpty() }.toSet()
 
         /**
