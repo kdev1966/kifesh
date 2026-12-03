@@ -20,10 +20,11 @@ kifesh-seeder = "kifesh_seeder.cli:main"
 kifesh-cas-normalisation = "kifesh_seeder.cas_normalisation:main"
 kifesh-evaluation = "kifesh_seeder.evaluation:main"
 kifesh-vecteurs = "kifesh_seeder.vecteurs:main"
+kifesh-arbitrage = "kifesh_seeder.arbitrage:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
-# Vecteurs de sens (kifesh-vecteurs, kifesh-evaluation --vecteurs) : llama.cpp compilé sur la machine, version
+# Vecteurs de sens (kifesh-vecteurs, kifesh-evaluation --vecteurs) et arbitrage Gemma (kifesh-arbitrage) : llama.cpp compilé sur la machine, version
 # assez récente pour l'architecture d'EmbeddingGemma 2 (gemma-embedding2).
 vecteurs = ["llama-cpp-python==0.3.38"]
 

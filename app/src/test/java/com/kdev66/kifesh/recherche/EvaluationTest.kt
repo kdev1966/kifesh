@@ -2,6 +2,12 @@ package com.kdev66.kifesh.recherche
 
 import com.kdev66.kifesh.donnees.DepotFiches
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
@@ -88,6 +94,7 @@ class EvaluationTest {
                 val absents = questions.filter { it.q !in vecteurs }.map { it.numero }
                 assertTrue("questions sans vecteur (relancer kifesh-evaluation --vecteurs) : $absents", absents.isEmpty())
                 ecrire(dossier, SENS, jouer(Recherche(lecteur, sens = sens), questions, vecteurs), relu, seed, depot)
+                exporterCandidats(File(dossier, "candidats-sens.json"), Recherche(lecteur, sens = sens), questions, vecteurs, seed)
 
                 // Balayage des réglages de la fusion (sortie de test seulement). La base est en 256 dimensions : 768
                 // ne se compare qu'avec une base produite avec vecteurs.DIMENSION = 768 (fait le 03/12/2026 : à égalité).
@@ -123,6 +130,32 @@ class EvaluationTest {
                 println("couverture ≥ $seuil : ouverture juste ${pourcent(juste, avecFiche.size)}, fausse ${pourcent(fausse, avecFiche.size)}")
             }
         }
+    }
+
+    /**
+     * Candidates « mots + sens » de chaque question, pour l'arbitrage par Gemma 3 1B (étape 7) : le seeder
+     * (`kifesh-arbitrage`) les relit, demande à Gemma de choisir dans les cas non évidents et recalcule le score.
+     */
+    private fun exporterCandidats(fichier: File, recherche: Recherche, questions: List<Question>, vecteurs: Map<String, FloatArray>, seed: String) {
+        val lignes = questions.map { q ->
+            val r = recherche.chercher(q.q, q.lieu, vecteur = vecteurs.getValue(q.q))
+            buildJsonObject {
+                put("numero", q.numero)
+                put("q", q.q)
+                put("langue", q.langue)
+                put("lieu", q.lieu.code)
+                putJsonArray("attendu") { q.attendu.forEach { add(it) } }
+                putJsonArray("candidats") { r.candidats.forEach { add(it.id) } }
+                put("evident", r.evident)
+                put("lieu_a_preciser", r.lieuAPreciser)
+                putJsonArray("cas_a_preciser") { r.casAPreciser.forEach { add(it.name) } }
+            }
+        }
+        val racine = buildJsonObject {
+            put("seed_date", seed)
+            put("questions", JsonArray(lignes))
+        }
+        fichier.writeText(Json { prettyPrint = true }.encodeToString(JsonObject.serializer(), racine) + "\n")
     }
 
     private data class Mode(val code: String, val titre: String, val description: String)
