@@ -31,7 +31,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -284,10 +283,9 @@ private fun ChampQuestion(
 }
 
 /**
- * Langue de la dictée, fin ou annulation pendant l'écoute, raison d'un échec, et d'où passe la voix.
- * [surFonce] : dans la carte sarcelle de l'accueil.
+ * Fin ou annulation pendant l'écoute, raison d'un échec, et d'où passe la voix ; la dictée se fait dans la langue
+ * de l'interface. [surFonce] : dans la carte sarcelle de l'accueil.
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EtatDictee(dictee: Dictee, surFonce: Boolean) {
     val texte = if (surFonce) Color.White else Couleurs.texte
@@ -304,29 +302,6 @@ fun EtatDictee(dictee: Dictee, surFonce: Boolean) {
                 color = if (surFonce) Couleurs.ambre else MaterialTheme.colorScheme.error,
                 fontWeight = FontWeight.SemiBold,
             )
-        }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(LangueDictee.ARABE to R.string.voix_arabe, LangueDictee.FRANCAIS to R.string.voix_francais).forEach { (l, libelle) ->
-                // La langue choisie est pleine : celle de Material par défaut se confond avec le fond.
-                FilterChip(
-                    selected = dictee.langue == l,
-                    onClick = { dictee.choisirLangue(l) },
-                    label = { Text(stringResource(libelle)) },
-                    colors = if (surFonce) {
-                        FilterChipDefaults.filterChipColors(
-                            labelColor = Color.White,
-                            selectedContainerColor = Color.White,
-                            selectedLabelColor = Couleurs.sarcelle,
-                        )
-                    } else {
-                        FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = Couleurs.sarcelle,
-                            selectedLabelColor = Color.White,
-                        )
-                    },
-                    border = if (surFonce) FilterChipDefaults.filterChipBorder(true, dictee.langue == l, borderColor = Color.White.copy(alpha = 0.6f)) else null,
-                )
-            }
         }
         if (dictee.ecoute || dictee.erreur != null) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

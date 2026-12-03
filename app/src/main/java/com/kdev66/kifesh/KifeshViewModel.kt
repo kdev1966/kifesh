@@ -23,7 +23,6 @@ import com.kdev66.kifesh.llm.TelechargementModele
 import com.kdev66.kifesh.recherche.Cas
 import com.kdev66.kifesh.recherche.Lieu
 import com.kdev66.kifesh.recherche.Recherche
-import com.kdev66.kifesh.ui.Dictee
 import com.kdev66.kifesh.ui.LangueApp
 import com.kdev66.kifesh.ui.Raccourcis
 import com.kdev66.kifesh.ui.Resume
@@ -346,7 +345,6 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun changerLangue(choix: LangueApp) {
-        if (choix != langue) Dictee.suivreInterface(getApplication(), choix)
         langue = choix
         preferences.edit().putString(CLE_LANGUE, choix.code).apply()
     }

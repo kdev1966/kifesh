@@ -31,8 +31,6 @@
     <string name="dalil_reessayer">Réessayer</string>
     <string name="voix_bouton">Dicter la question</string>
     <string name="voix_ecoute">Parlez… votre question s\'écrit dans le champ et la recherche part dès que vous vous arrêtez.</string>
-    <string name="voix_arabe">Darija / arabe</string>
-    <string name="voix_francais">Français</string>
     <string name="voix_arreter">J\'ai fini</string>
     <string name="voix_annuler">Annuler</string>
     <string name="voix_vie_privee">La dictée passe par le service vocal du téléphone (Google), qui peut l\'envoyer en ligne.</string>
@@ -43,7 +41,7 @@
     <!-- Direction D : accueil, onglets, fiche, réglages -->
     <string name="accueil_bienvenue">Bonjour 👋</string>
     <string name="accueil_question">Quelle démarche voulez-vous faire ?</string>
-    <string name="micro_appuyer">Appuyez et parlez, en français ou en darija</string>
+    <string name="micro_appuyer">Appuyez et parlez en français</string>
     <string name="voix_ecoute_court">Je vous écoute… touchez quand vous avez fini</string>
     <string name="accueil_ecrire">Ou écrivez votre question ici</string>
     <string name="accueil_hors_ligne">Fonctionne sans Internet</string>
