@@ -1,0 +1,931 @@
+# Rapprochements services.gov.tn → Dalil, écrits par `kifesh-services-gov` (voir services_gov.py).
+# Relire chaque entrée : le titre du portail (titre_fr) et la fiche Dalil (dalil_titre) décrivent-ils la même
+# démarche ? Passer `statut` à `valide` ou `rejete`. `service_en_ligne` peut être corrigé ou supprimé.
+# Seules les entrées `valide` entrent dans la base : titre français, service en ligne, page du portail en source.
+
+- titre_fr: Demande d’autorisation pour l’utilisation gratuite des sites archéologiques, monuments historiques et musées en vue d’organiser un événement culturel
+  page: https://services.gov.tn/affaires-culturelles/
+  dalil: dalil:8c60fbec-aa6c-442a-9299-213d5d8b44b6
+  dalil_titre: الترخيص لزيارة المواقع الأثرية و المعالم التاريخية و المتاحف من طرف مجموعات لا تنتمي إلى مؤسسات تربوية
+  score: 0.786
+  service_en_ligne: https://www.patrimoinedetunisie.com.tn/ar/e-services/demande-de-location-espace/
+  statut: rejete
+- titre_fr: Authentification de signature
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:e5e50c5d-4cb2-404e-ae2f-ecbb7afe6bc5
+  dalil_titre: التعريف بالإمضاء
+  score: 0.778
+  statut: valide
+- titre_fr: 'Carte consulaire : inscription consulaire – renouvellement de la carte consulaire'
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:12b4f38e-5ab3-49cf-9004-ea72b0a61db8
+  dalil_titre: بطاقة ترسيم قنصلي
+  score: 0.819
+  statut: valide
+- titre_fr: Carte d’identité nationale
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:de8a61d8-b38c-4ebe-9972-94b39d07d4d5
+  dalil_titre: بطاقة التعريف الوطنية
+  score: 0.873
+  statut: valide
+- titre_fr: Casier judiciaire (B3)
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:42fbb946-5b76-45dd-9f09-cbaae66272a3
+  dalil_titre: بطاقة السوابق العدلية عدد 3
+  score: 0.808
+  statut: valide
+- titre_fr: Certificat de mouvements frontaliers
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:0438fed1-8dd7-4dcd-9d8e-0d7e52287df5
+  dalil_titre: شهادة في التحركات الحدودية
+  score: 0.823
+  statut: valide
+- titre_fr: Conflits conjugaux
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:cbf9227c-b3b8-4d9a-a84c-936eb78b28c5
+  dalil_titre: فض الخلافات الزوجية
+  score: 0.784
+  statut: valide
+- titre_fr: Célébration du mariage auprès de la mission diplomatique/consulaire
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:0baefea5-c774-4685-90a8-8cca484cb6c8
+  dalil_titre: شهادة عرف في الزواج
+  score: 0.836
+  statut: rejete
+- titre_fr: Demande de créances
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:ee91a4d5-adb2-4336-9691-36937895d77e
+  dalil_titre: قبول مطالب التأشيرات
+  score: 0.784
+  statut: rejete
+- titre_fr: Demande de dispense du service militaire
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:3fc86541-88d7-434f-9225-8ca5604ebbb9
+  dalil_titre: شهادة تأجيل من الخدمة العسكرية
+  score: 0.809
+  statut: rejete
+- titre_fr: Demande de recherche et d’orientation au profit des familles
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:75b89dfe-6dd0-4df6-b083-8708296c4dab
+  dalil_titre: البحث لفائدة العائلات
+  score: 0.764
+  statut: valide
+- titre_fr: Demande de succession pour les Tunisiens décédés à l’étranger
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:cd9e3c0a-482f-440a-bc26-b48d59016b3f
+  dalil_titre: تركات التونسيين المتوفين بالخارج
+  score: 0.846
+  statut: valide
+- titre_fr: Délivrance de passeport
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:38d8c022-a172-4b8c-a9cc-2c00d88825f3
+  dalil_titre: جواز السفر
+  score: 0.837
+  statut: valide
+- titre_fr: Enregistrement de décès
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:c78f6324-1dae-4ec2-9f68-146745b027a4
+  dalil_titre: مضمون وفاة
+  score: 0.885
+  statut: valide
+- titre_fr: Enregistrement de naissance
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:fb188bd8-1beb-4dc4-8335-4335e5137efc
+  dalil_titre: مضمون ولادة
+  score: 0.838
+  statut: valide
+- titre_fr: Enregistrement du divorce
+  page: https://services.gov.tn/affaires-etrangeres/
+  dalil: dalil:675893fb-7d3a-4589-b390-a28fa5a729c3
+  dalil_titre: إدراج الزواج
+  score: 0.807
+  statut: rejete
+- titre_fr: Certificat d’enregistrement d’une opération foncière
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:1ce480f9-93bd-48db-bde1-8879e9f64a47
+  dalil_titre: إصلاح حكم تسجيل
+  score: 0.773
+  service_en_ligne: https://www.cpf.gov.tn/CPFWebSite/Arabe/index.php?Action=0
+  statut: rejete
+- titre_fr: Consultation d’un titre foncier
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:b737d001-340c-4899-a62f-3016d7326ab3
+  dalil_titre: التنصيص على مطلب تحيين
+  score: 0.764
+  service_en_ligne: https://www.cpf.gov.tn/CPFWebSite/Arabe/index.php?Action=0
+  statut: rejete
+- titre_fr: Copie conforme d’un document archivé
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:c9992701-6599-418f-ae0b-c7d0ad296c44
+  dalil_titre: نسخة من وثيقة محفوظة
+  score: 0.778
+  statut: valide
+- titre_fr: Copie conforme d’un titre foncier dont la situation juridique est définitive
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:548f6115-23df-4571-b7f5-af1759cad5da
+  dalil_titre: نسخة من رسم عقاري
+  score: 0.782
+  statut: valide
+- titre_fr: Copie simplifiée d’un titre foncier dont la situation juridique n’est pas définitive
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:3a3bad9c-bfb7-4f67-8c57-9932781c490c
+  dalil_titre: التنصيص على شروط فسخية
+  score: 0.783
+  service_en_ligne: https://www.cpf.gov.tn/CPFWebSite/Arabe/index.php?Action=0
+  statut: rejete
+- titre_fr: Dépôt des documents des associations
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:0dc1d28e-7718-4fd8-9932-48cbda66d84c
+  dalil_titre: عقد معاوضة (ملف نظرت فيه لجان الإسناد سابقا)
+  score: 0.772
+  statut: rejete
+- titre_fr: Enregistrement du décès pour les citoyens tunisiens
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:314f5cfb-ed4d-4541-8d35-134702150c46
+  dalil_titre: المخلفات الشاغرة والتي لاوارث لها
+  score: 0.779
+  statut: rejete
+- titre_fr: Enregistrement du décès pour les ressortissants étrangers
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:0686de64-895a-40a9-a950-7eb21a950746
+  dalil_titre: تسليم مضامين من قـــرارات الإسناد على وجه الإنزال بدون إشهار
+  score: 0.776
+  statut: rejete
+- titre_fr: Vente d’un bien en copropriété indivise
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:84293455-a506-46c8-ba4a-091e756246d7
+  dalil_titre: عقد بيع عقار دولي غير فلاحي بالمراكنة
+  score: 0.759
+  statut: rejete
+- titre_fr: Établissement des titres fonciers en exécution d’un jugement d’enregistrement
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:ce4151c2-7af6-4282-96dd-a19a7a1cd099
+  dalil_titre: كتب توضيحي
+  score: 0.776
+  statut: rejete
+- titre_fr: Établissement des titres fonciers suite à une demande d’extraction
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:fb616809-3e7d-43a1-8b31-9acd9b846977
+  dalil_titre: المصادقة على مطلب تقسيم لاستخراج عقار دولي الأصل مفوت فيه بمقتضى عقد بيع إداري
+  score: 0.762
+  statut: rejete
+- titre_fr: Établissement des titres fonciers suite à une division verticale
+  page: https://services.gov.tn/affaires-foncieres/
+  dalil: dalil:948ccfa2-6ede-4f43-81f7-41066f75cae9
+  dalil_titre: كتب تكميلي لعقد بيع عقار
+  score: 0.761
+  statut: rejete
+- titre_fr: Inscription à distance pour accomplir le Hajj
+  page: https://services.gov.tn/affaires-religieuses-2/
+  dalil: dalil:9da36eea-fbfd-4e12-9a1f-c956bad3e4cf
+  dalil_titre: التسجيل في الحج
+  score: 0.791
+  service_en_ligne: https://hajj.affaires-religieuses.tn/hajj
+  statut: valide
+- titre_fr: Participation au Prix mondial de la Tunisie pour la mémorisation, l’interprétation et la récitation du Coran
+  page: https://services.gov.tn/affaires-religieuses-2/
+  dalil: dalil:a334bf7d-2a16-4c3c-b311-eef0dd4d7d99
+  dalil_titre: جائزة تونس العالمية في حفظ القرآن الكريم وتفسيره وتجويده
+  score: 0.798
+  statut: valide
+- titre_fr: Participation au Prix mondial de la Tunisie pour les études islamiques
+  page: https://services.gov.tn/affaires-religieuses-2/
+  dalil: dalil:ecdfb1fd-b36b-4ff8-9893-4f91e5f66221
+  dalil_titre: جائزة تونس العالمية للدراسات الإسلامية
+  score: 0.8
+  statut: valide
+- titre_fr: Autorisation pour l’agrandissement, la restauration et l’aménagement d’un site religieux
+  page: https://services.gov.tn/affaires-religieuses/
+  dalil: dalil:bd9b5d91-2829-4e40-a48f-25a1ecd2765d
+  dalil_titre: الترخيص في توسعة وترميم وتهيئة معلم ديني
+  score: 0.759
+  statut: valide
+- titre_fr: Obtention du certificat annuel de l’impôt sur le revenu
+  page: https://services.gov.tn/affaires-sociales-2/
+  dalil: dalil:51526b92-4183-47e3-ba0c-140d52b13c0b
+  dalil_titre: شهادة في وضعية عامل غير أجير.
+  score: 0.778
+  service_en_ligne: https://affilie.cnrps.nat.tn/pension/impot
+  statut: rejete
+- titre_fr: Consultation de la pension estimative
+  page: https://services.gov.tn/affaires-sociales/
+  dalil: dalil:c47fcb5c-3df0-470f-9aa2-a0326d67d7e3
+  dalil_titre: الاستشارات القانونية
+  score: 0.782
+  service_en_ligne: https://www.cnss.tn/fr/web/salarie/login
+  statut: rejete
+- titre_fr: Demande de recours pour l’obtention de médicaments spécialisés
+  page: https://services.gov.tn/affaires-sociales/
+  dalil: dalil:5d16d417-21fb-4118-a744-ba6dc53ef0d1
+  dalil_titre: طلب إختبار طبّي لدواء خصوصيّ
+  score: 0.773
+  service_en_ligne: https://www.social.gov.tn/fr/demande-dobtention-m%C3%A9dicaments-pour-usage-sp%C3%A9cifique
+  statut: rejete
+- titre_fr: Demande de soustraction des pénalités de retard exigées au titre de régimes de sécurité sociale
+  page: https://services.gov.tn/affaires-sociales/
+  dalil: dalil:b64c48ca-2065-4fcf-bcb2-66928bba2ec8
+  dalil_titre: ملف مراجعة جراية
+  score: 0.753
+  service_en_ligne: https://www.social.gov.tn/fr/demande-de-soustraction-des-p%C3%A9nalit%C3%A9s-de-retard-exig%C3%A9es-au-titre-de-r%C3%A9gimes-de-s%C3%A9curit%C3%A9-sociale
+  statut: rejete
+- titre_fr: Consultation des programmes et acquisition des billets pour les festivals organisés par le ministère.
+  page: https://services.gov.tn/culture/
+  dalil: dalil:63be0205-41a6-4ec7-8e0e-661ce7d3375f
+  dalil_titre: بلاغ/اعلان
+  score: 0.776
+  statut: rejete
+- titre_fr: Consultation du fonds audiovisuel de la Trésorerie nationale des enregistrements sonores
+  page: https://services.gov.tn/culture/
+  dalil: dalil:125e1b25-86dc-4a29-85d1-1a6bf02b5eac
+  dalil_titre: شهادة في استغلال مصنف من التراث الموسيقي
+  score: 0.751
+  service_en_ligne: https://phonotheque.cmam.tn/archives/full_access_items/
+  statut: rejete
+- titre_fr: Demande de certificat à caractère culturel
+  page: https://services.gov.tn/culture/
+  dalil: dalil:f5a3fdd9-c38e-450f-8c73-f3626a8223e9
+  dalil_titre: شهادة الإحتراف الفني في الموسيقى والرقص والفنون الشّعبيّة تسمح بالإنخراط بالصّندوق القومي للضّمان الإجتماعي
+  score: 0.822
+  service_en_ligne: https://www.culture.gov.tn/?page_id=150074
+  statut: rejete
+- titre_fr: Demande d’autorisation pour l’exploitation gratuite des sites archéologiques, monuments historiques et musées en vue d’organiser une manifestation culturelle
+  page: https://services.gov.tn/culture/
+  dalil: dalil:382eeacc-1586-4df7-92d8-442cd42b9c5c
+  dalil_titre: ترخيص في استغلال المواقع الأثرية و المعالم التاريخية والمتاحف بمعلوم قصد إقامة تظاهرة ثقافية
+  score: 0.778
+  service_en_ligne: https://www.patrimoinedetunisie.com.tn/ar/e-services/demande-de-location-espace/
+  statut: rejete
+- titre_fr: Exploitation de l’un des espaces du Palais de la Star de Zahra via le remplissage du formulaire de demande d’exploitation
+  page: https://services.gov.tn/culture/
+  dalil: dalil:c6068515-81c9-4e1f-a485-b4d4635dfedc
+  dalil_titre: كراء فضاءات
+  score: 0.775
+  service_en_ligne: https://www.cmam.tn/content/fr/35/Privatisation.html
+  statut: rejete
+- titre_fr: Inscription pour obtenir une aide à la production, à l’équipement ou à la gestion au profit des structures de production professionnelles et des salles de spectacle privées
+  page: https://services.gov.tn/culture/
+  dalil: dalil:a6a33a49-a983-4d9e-acf7-e0a3c2c8cd36
+  dalil_titre: منح المساعدة على الانتاج او التجهيز او التسيير لفائدة هياكل الانتاج المحترفة و الفضاءات المسرحية الخاصة
+  score: 0.769
+  statut: valide
+- titre_fr: Inscription à distance pour bénéficier des bourses de soutien à la production cinématographique
+  page: https://services.gov.tn/culture/
+  dalil: dalil:4e95858d-deca-46a0-8d64-c9c16026f478
+  dalil_titre: كراس شروط إحداث مؤسسة خاصّة لتوريد الإنتاج السمعي البصري وتوزيعه
+  score: 0.775
+  statut: rejete
+- titre_fr: Visite du musée du patrimoine écrit
+  page: https://services.gov.tn/culture/
+  dalil: dalil:234762d1-7915-4f25-8eae-a24676e28848
+  dalil_titre: زيارة مقر ذو طابع فني أو جمالي
+  score: 0.771
+  statut: rejete
+- titre_fr: Recrutements
+  page: https://services.gov.tn/defense-nationale-2/
+  dalil: dalil:db9b060c-2a40-4842-803e-1ae00f06d8cc
+  dalil_titre: إسناد القائمة الوصفية والخدمات العسكرية
+  score: 0.865
+  service_en_ligne: https://b3.interieur.gov.tn/demande
+  statut: rejete
+- titre_fr: Certificat de service accompli – Exemption pour raisons de santé
+  page: https://services.gov.tn/defense-nationale/
+  dalil: dalil:42078b39-ba58-4989-8ddf-e4adae7bbc7c
+  dalil_titre: الإعفاء من أداء الخدمة الوطنية بسبب العمل والإقامة بالخارج بعد سن الثامنة والعشرين
+  score: 0.874
+  statut: rejete
+- titre_fr: Concours de recrutement des élèves sous-officiers en vue de les former pour l’obtention de la licence nationale au profit de la marine nationale.
+  page: https://services.gov.tn/defense-nationale/
+  dalil: dalil:c28c1e9a-3284-4adb-80d2-86d97ad48e3a
+  dalil_titre: مناظرة خارجية بالملفات والإختبارات لإنتداب تلامذة ضباط صف قصد تكوينهم للحصول على الشهادة الوطنية للإجازة لفائدة جيش البحر
+  score: 0.852
+  statut: valide
+- titre_fr: Recrutements – Recrutement des élèves-officiers médecins
+  page: https://services.gov.tn/defense-nationale/
+  dalil: dalil:1ca75e7c-52a3-4251-9f88-447101505fe9
+  dalil_titre: مناظرة خارجية بالملفات والإختبارات لإنتداب تقني سامي للصحة العسكرية برتبة وكيل مباشر
+  score: 0.847
+  statut: rejete
+- titre_fr: Recrutements – Recrutements réservés aux cadres paramédicaux
+  page: https://services.gov.tn/defense-nationale/
+  dalil: dalil:78df17cc-a1b2-4489-b45b-2fa80b8e26ea
+  dalil_titre: استخراج بطاقة علاج عسكرية لأول مرة خاصة بـالقرين العامل للعسكريين المباشرين و الملحقين
+  score: 0.812
+  statut: rejete
+- titre_fr: Recrutements – Recrutements réservés aux médecins spécialistes au grade de capitaine médecin principal
+  page: https://services.gov.tn/defense-nationale/
+  dalil: dalil:135d08a3-6814-4750-95f3-c7f196a2ff21
+  dalil_titre: مناظرة خارجية بالملفات والإختبارات لإنتداب ضباط برتبة ملازم أول مباشر متحصلين على الشهادة الوطنية للماجستير
+  score: 0.824
+  statut: rejete
+- titre_fr: Recrutements – Recrutements réservés aux techniciens supérieurs au grade d’agent principal
+  page: https://services.gov.tn/defense-nationale/
+  dalil: dalil:7db520bd-0cd4-4f97-b12a-48cfc8cfa233
+  dalil_titre: مناظرة خارجية بالملفات والإختبارات لإنتداب ضباط صف برتبة وكيل مباشر متحصلين على الشهادة الوطنية للإجازة أو تقني سامي
+  score: 0.817
+  statut: rejete
+- titre_fr: Régularisation temporaire par report – Report en raison d’un frère en service militaire
+  page: https://services.gov.tn/defense-nationale/
+  dalil: dalil:abb4e318-c425-4e57-9996-ca3738c14784
+  dalil_titre: تأجيل من أداء الخدمة الوطنية لكفالة أخ على الأقل سنه دون العشرين عاما أو مزاولا للتعليم بصفة منتظمة
+  score: 0.848
+  statut: rejete
+- titre_fr: Certificat de contrat dans le cadre de la coopération technique
+  page: https://services.gov.tn/economie-et-planification/
+  dalil: dalil:04421c8e-0e82-482d-a076-386720f2ad37
+  dalil_titre: شهادة تعاقد في نطاق التعاون الفني
+  score: 0.83
+  statut: valide
+- titre_fr: Certificat d’exonération de la taxe de voyage
+  page: https://services.gov.tn/economie-et-planification/
+  dalil: dalil:7094791b-f409-49a0-bcda-791f4334af77
+  dalil_titre: شهادة اعفاء من المعلوم على السفر
+  score: 0.798
+  statut: valide
+- titre_fr: Inscription pour passer les examens de fin du cycle de l’enseignement de base général et technique
+  page: https://services.gov.tn/education-2/
+  dalil: dalil:30e51732-c04e-4747-9c02-970c3b8365f8
+  dalil_titre: امتحان شهادة ختم التعليم الأساسي العام والتقني
+  score: 0.799
+  statut: valide
+- titre_fr: Accompagnement des porteurs de projets à toutes les étapes de la création de leurs projets, de l’idée à l’après-création
+  page: https://services.gov.tn/emploi-et-formation/
+  dalil: dalil:82cf108b-ad5c-4055-bcb3-9b1e27507985
+  dalil_titre: رتب مراحل إنجاز مشروعك
+  score: 0.771
+  service_en_ligne: https://www.moubader.tn/register/entrepreneur
+  statut: rejete
+- titre_fr: Accès aux ressources électroniques de la Bibliothèque centrale de recherche avec possibilité d’impression des articles
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:eab93c1b-dd80-439e-aae5-2cea1fd00b02
+  dalil_titre: استغلال الموارد الالكترونية على الصعيد الوطني بالمركز الوطني الجامعي للتوثيق العلمي والتقني
+  score: 0.782
+  statut: valide
+- titre_fr: Accès à l’espace utilisateur du portail des bibliothèques universitaires
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:02b96b1e-b5ee-479c-99f7-eecb0eb54bbd
+  dalil_titre: بوابات ومخازن المعلومات العلمية والتقنية بالمركز الوطني الجامعي للتوثيق العلمي والتقني
+  score: 0.763
+  service_en_ligne: https://www.biruni.tn/v-ar/home.php
+  statut: rejete
+- titre_fr: Attribution de prêts universitaires pour des études à l’étranger
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:39297da9-f0f2-4c03-b1e0-650ade8ae93c
+  dalil_titre: المنح الجامعية للمتفوقين في امتحان البكالوريا للدراسة بالخارج
+  score: 0.818
+  service_en_ligne: https://best.rnu.tn/dgaemuet/index.jsp
+  statut: rejete
+- titre_fr: Demande de logement dans un internat universitaire
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:c9a21222-7c5f-4b02-9732-c0d4b5ae793c
+  dalil_titre: السكن الجامعي للطلبة الجدد
+  score: 0.836
+  service_en_ligne: https://www.ooun.rnu.tn/fr/etudiant/login
+  statut: valide
+- titre_fr: Demande d’approvisionnement en documents depuis l’étranger
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:a8e1dbc7-9d13-46d4-b0b5-14d5ec4e0b19
+  dalil_titre: القروض الجامعية بالخارج
+  score: 0.774
+  service_en_ligne: https://cnudst.rnrt.tn/ar/produits-et-services/services/commande-de-documents-a-letranger-ar/
+  statut: rejete
+- titre_fr: Demande d’obtention de documents depuis l’étranger
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:44d9a225-8dcf-46e3-8a5f-588666b42d6a
+  dalil_titre: منح الطلبة من ابناء العائلات المقيمة بالخارج
+  score: 0.792
+  service_en_ligne: https://cnudst.rnrt.tn/ar/produits-et-services/services/commande-de-documents-a-letranger-ar/
+  statut: rejete
+- titre_fr: Dossier de participation au concours de reprise des études pour l’admission aux instituts supérieurs des études technologiques
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:669f450f-1655-4aa9-8630-ce06689384a4
+  dalil_titre: المناظرة بالملفات لتمكين حاملي شهادة الدراسات التكنولوجية العليا من التسجيل في السنة الثالثة من الإجازات المطابقة لاختصاصاتهم
+  score: 0.797
+  statut: rejete
+- titre_fr: Délivrance d’un certificat de non-bénéfice d’une bourse universitaire à l’étranger
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:ed4f092c-66e7-4df8-81f0-7d3690dbebc4
+  dalil_titre: شهادة في عدم التمتع بمنحة بالخارج
+  score: 0.824
+  service_en_ligne: https://best.rnu.tn/dgaemuet/index.jsp
+  statut: valide
+- titre_fr: Effectuer une recherche bibliographique dans les bases de données du centre et consulter les documents originaux avec possibilité de reproduction
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:be9cdabf-93dc-4251-b4fe-f097841af001
+  dalil_titre: بحث بيبليوغرافي على قواعد معطيات المركز الوطني الجامعي للتوثيق العلمي والتقني
+  score: 0.8
+  statut: valide
+- titre_fr: Numérisation et traitement des documents
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:be934b90-672d-493a-9676-0fce1be9c639
+  dalil_titre: رقمنة الوثائق ومعالجتها بالمركز الوطني الجامعي للتوثيق العلمي والتقني
+  score: 0.799
+  statut: valide
+- titre_fr: Portail tunisien de l’information scientifique et technique
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:8bb4dd5d-13c6-4a57-b2ae-7215def34c9f
+  dalil_titre: التكوين المجاني في مجال التوثيق والاعلام العلمي والتقني بالمركز الوطني الجامعي للتوثيق العلمي والتقني
+  score: 0.764
+  service_en_ligne: https://www.pist.tn/?ln=fr
+  statut: rejete
+- titre_fr: Remplissage de la fiche de choix lors de la session des élèves excellents
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:78dd3093-2040-477d-96c2-9bf742a12a38
+  dalil_titre: برنامج تثمين مشاريع ختم دروس الطلبة
+  score: 0.752
+  statut: rejete
+- titre_fr: Souscrire un abonnement annuel aux services de la Bibliothèque centrale de recherche (recherche documentaire, navigation sur Internet, consultation des documents, impression et photocopie)
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique-2/
+  dalil: dalil:a0b1389e-4b4b-4f83-a67c-de22e906f944
+  dalil_titre: اشتراك سنوي بخدمات المكتبة المركزية للبحث بالمركز الوطني الجامعي للتوثيق العلمي والتقني
+  score: 0.839
+  statut: valide
+- titre_fr: Consultation des résultats de la session finale de l’orientation universitaire
+  page: https://services.gov.tn/enseignement-superieur-et-recherche-scientifique/
+  dalil: dalil:d680543c-f917-4b81-855e-108993050515
+  dalil_titre: التوجيه الجامعي للناجحين الجدد في البكالوريا
+  score: 0.788
+  service_en_ligne: https://www.orientation.tn/orientation/authrestr1.jsp
+  statut: rejete
+- titre_fr: Décision relative à l’alignement des propriétés situées le long du domaine public maritime
+  page: https://services.gov.tn/equipement-et-logement/
+  dalil: dalil:99fc2288-2fe1-4e6e-b51e-e1ef04d598ae
+  dalil_titre: قرار تصفيف العقارات المحاذية للملك العمومي البحري غير المحدد
+  score: 0.818
+  statut: valide
+- titre_fr: Accord préalable pour la démolition, la rénovation d’un bien immobilier ou l’extension d’une construction existante
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:9a6691f9-7487-44a0-bf3d-252bbc2e5935
+  dalil_titre: تجديد رخصة إستغلال مقطع من الصنف الصناعي
+  score: 0.77
+  service_en_ligne: https://www.mehat.gov.tn/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%af%d9%84%d9%8a%d9%84-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d9%8a%d8%a9/
+  statut: rejete
+- titre_fr: Agréments des entreprises de construction et de travaux publics pour les catégories 3, 4 et 5, ainsi que la catégorie unique (sans plafond) et supérieure
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:3e90dcc8-b231-4419-bd17-93c0d4c04d48
+  dalil_titre: ترخيص يؤهل مقاولات البناء والأشغال العمومية في الأصناف 3 و4 و5 والأعلى و الوحيد (الأسس الخاصة و السبر الجيولوجي التقني) و الأعلى للمشاركة في إنجاز الصفقات العمومية
+  score: 0.792
+  statut: valide
+- titre_fr: Autorisation pour réaliser des travaux de photographie aérienne
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:85e267d5-ee8c-47db-af52-fcf6cca4bb20
+  dalil_titre: رخصة للقيام بأعمال التصوير الجوي
+  score: 0.857
+  statut: valide
+- titre_fr: Cahier des charges pour l’exercice de la profession de promoteur immobilier
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:62f96639-460e-47d8-bd80-2106f6dec3d4
+  dalil_titre: تحيين قرار ترخيص أو كراس الشروط المتعلق بممارسة نشاط البعث العقاري
+  score: 0.76
+  service_en_ligne: https://www.mehat.gov.tn/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%af%d9%84%d9%8a%d9%84-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d9%8a%d8%a9/
+  statut: rejete
+- titre_fr: Cahier des charges relatif au prélèvement d’échantillons de matériaux de coupe
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:cd28cefa-0752-45d4-826f-bd6a13d4a694
+  dalil_titre: نسخة من مثال هندسي
+  score: 0.752
+  service_en_ligne: https://www.mehat.gov.tn/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%af%d9%84%d9%8a%d9%84-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d9%8a%d8%a9/
+  statut: rejete
+- titre_fr: Cahier des charges relatif à l’exercice de l’activité de contrôleur technique
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:130a4b1b-0e91-4749-8426-a7acd4b94718
+  dalil_titre: تغيير مستغل مقطع
+  score: 0.779
+  service_en_ligne: https://www.mehat.gov.tn/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%af%d9%84%d9%8a%d9%84-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d9%8a%d8%a9/
+  statut: rejete
+- titre_fr: Cahier des charges relatif à l’exploitation des unités de concassage et de criblage des matériaux de construction
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:570a6dcb-eb2a-4e86-8eaa-e8e7340c656b
+  dalil_titre: كراس الشروط المتعلق بنشاط إستغلال وحدات تكسير وغربلة المواد الإنشائية (تجديد استغلال وحدة تكسير وغربلة)
+  score: 0.765
+  service_en_ligne: https://www.mehat.gov.tn/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%af%d9%84%d9%8a%d9%84-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d9%8a%d8%a9/
+  statut: rejete
+- titre_fr: Exercice de la profession d’ingénieur-conseil
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:35e9faf2-5835-4dd4-a5e7-32039bb68087
+  dalil_titre: ممارسة مهنة المهندس المستشار
+  score: 0.789
+  statut: valide
+- titre_fr: Exercice d’une activité d’entrepreneur dans le domaine de la construction et des travaux publics des catégories 1 et 2 et d’une seule catégorie (à l’exception des spécialistes en fondations spéciales et en sondages géotechniques
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:cafefab5-a31b-486d-a177-13117ba409a1
+  dalil_titre: كراس الشروط المتعلق بممارسة نشاط مقاولة في ميدان البناء والأشغال العمومية
+  score: 0.797
+  statut: valide
+- titre_fr: Occupation du domaine public routier
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:9b91906e-5121-4655-b611-bf01ab271d7e
+  dalil_titre: ترخيص في إشغال وقتي لملك الدولة العمومي للطرقات
+  score: 0.776
+  statut: valide
+- titre_fr: Subvention du Fonds National d’Amélioration de l’Habitat
+  page: https://services.gov.tn/equipement/
+  dalil: dalil:dd859f61-eb98-4ec6-b59f-9bb796fcceb4
+  dalil_titre: ممارسة نشاط مكتب الدراسات
+  score: 0.761
+  service_en_ligne: https://www.mehat.gov.tn/%d8%ae%d8%af%d9%85%d8%a7%d8%aa/%d8%af%d9%84%d9%8a%d9%84-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%af%d8%a7%d8%b1%d9%8a%d8%a9/
+  statut: rejete
+- titre_fr: Consultation des impôts et taxes appliqués aux véhicules
+  page: https://services.gov.tn/finances-2/
+  dalil: dalil:0e7f8892-7e2b-424e-aa20-748afc7024e6
+  dalil_titre: اعفاء اقتناءات الدولة بمقابل أو دون مقابل للعقارات من معاليم التسجيل
+  score: 0.78
+  statut: rejete
+- titre_fr: Demande de permis de circulation
+  page: https://services.gov.tn/finances-2/
+  dalil: dalil:f15e5d4a-46fb-49de-a15e-0c303cedbeca
+  dalil_titre: الترخيص في السياقة للسيارات المسجلة تحت نظام "ن ت" لشركات الخدمات المصدرة كليا
+  score: 0.791
+  statut: rejete
+- titre_fr: Déclaration d’entrée pour la navigation de plaisance
+  page: https://services.gov.tn/finances-2/
+  dalil: dalil:a3d5c8d9-bc69-4771-ab64-0fc16c209d70
+  dalil_titre: الترخيص بنقل السلع تحت نظام النقل البحري الساحلي
+  score: 0.76
+  statut: rejete
+- titre_fr: Achat du timbre électronique
+  page: https://services.gov.tn/finances/
+  dalil: dalil:a3bf0d4f-9771-4aac-9d76-0797ac0165bd
+  dalil_titre: دفع المعاليم بواسطة الطوابع الجبائية الإلكترونية
+  score: 0.76
+  service_en_ligne: https://e-timbres.finances.gov.tn/fr/timbreselectroniques/
+  statut: valide
+- titre_fr: Calcul des taxes à distance et paiement au bureau des finances
+  page: https://services.gov.tn/finances/
+  dalil: dalil:f4449eae-4c52-4bc2-9b0a-81a09c6cba4a
+  dalil_titre: التصرف في بطاقات الدفع الوطنية
+  score: 0.794
+  service_en_ligne: https://jibaya.tn/blog/la-tele-liquidation-fiscale/
+  statut: rejete
+- titre_fr: Consultation de la situation fiscale
+  page: https://services.gov.tn/finances/
+  dalil: dalil:f799a56a-c481-4ea7-9ad3-72628b82efe7
+  dalil_titre: التصريح بطباعة الفواتير
+  score: 0.789
+  service_en_ligne: https://jibaya.tn/blog/e-situation-fiscale/
+  statut: rejete
+- titre_fr: Documents relatifs aux déclarations et au contrôle fiscal
+  page: https://services.gov.tn/finances/
+  dalil: dalil:ea7a9bc7-2234-4adb-9834-d8695530e459
+  dalil_titre: التصريح السنوي المتعلق بأسعار التحويل
+  score: 0.797
+  service_en_ligne: https://jibaya.tn/formulaires-a-telecharger/
+  statut: rejete
+- titre_fr: Dépôt du dossier fiscal
+  page: https://services.gov.tn/finances/
+  dalil: dalil:fd665bf6-5f21-4e48-be30-43df5e699581
+  dalil_titre: إيداع التصريح حسب كل دولة
+  score: 0.805
+  service_en_ligne: https://jibaya.tn/blog/depot-dematerialise-de-la-liasse-fiscale/
+  statut: rejete
+- titre_fr: Plateforme d’échange à des fins fiscales
+  page: https://services.gov.tn/finances/
+  dalil: dalil:10682d2d-0e94-4efd-8118-85deca8f87a5
+  dalil_titre: رخصة بيع بواسطة الإجراء المبسط ( وصل التسليم )
+  score: 0.787
+  service_en_ligne: https://jibaya.tn/blog/fatca-tunisie/
+  statut: rejete
+- titre_fr: Suivi des demandes d’autorisation pour la main-d’œuvre étrangère (emploi des étrangers)
+  page: https://services.gov.tn/je-cherche-un-emploi/
+  dalil: dalil:0c8c89df-7d5e-420e-b40f-98905e5bb92a
+  dalil_titre: الإعفاء من معلوم السفرات للعمل بالخارج
+  score: 0.79
+  service_en_ligne: http://moe.mfpe.gov.tn/fr/login
+  statut: rejete
+- titre_fr: Assurance des services médicaux pour les sportifs au Centre National et dans les Centres Régionaux de Médecine et des Sciences du Sport
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:2ecf4175-400e-47ff-89ee-bf417ede1307
+  dalil_titre: تأمين الخدمات العلاجية للرياضيين بالمركز الوطني والمراكز الجهوية للطب وعلوم الرياضة
+  score: 0.797
+  statut: valide
+- titre_fr: Attribution de subventions au profit des associations sportives
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:ea3949f8-e410-4b69-ae0f-351c66d53b4d
+  dalil_titre: إسناد منح لفائدة الجمعيات الرياضية
+  score: 0.815
+  statut: valide
+- titre_fr: Attribution d’une exonération fiscale aux fédérations et associations sportives pour l’importation d’équipements
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:21809037-9a46-47aa-ac94-63daac10e1e7
+  dalil_titre: إسناد إعفاء جبائي للجامعات والجمعيات الرياضية بعنوان توريد تجهيزات
+  score: 0.82
+  statut: valide
+- titre_fr: Attribution d’une exonération fiscale aux structures publiques pour l’acquisition d’équipements sportifs et d’équipements d’animation éducative et sociale fabriqués localement
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:941cfe16-bb6c-4edf-8330-d9ce2be8c18d
+  dalil_titre: إسناد اعفاء جبائي للهياكل العمومية بعنوان إقتناء تجهيزات رياضية وتجهيزات تنشيط تربوي وإجتماعي مصنعة محليا
+  score: 0.795
+  statut: valide
+- titre_fr: Dépôt du cahier des charges pour la création de centres de stages et de formation des sportifs par des privés
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:8a7b564c-1aed-412f-aa57-19540831aadf
+  dalil_titre: إيداع كراس شروط لبعث مراكز التربصات وتكوين الرياضيين من قبل الخواص
+  score: 0.821
+  statut: valide
+- titre_fr: Dépôt du cahier des charges pour la création de salles de sport privées
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:a7b2dc8b-af6f-4b57-a865-3efdc216dbc9
+  dalil_titre: إيداع كراس شروط لإحداث القاعات الخاصة للرياضة
+  score: 0.827
+  statut: valide
+- titre_fr: Dépôt du cahier des charges pour la création d’espaces récréatifs pour enfants et jeunes par des privés
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:8243dc28-3af1-4aa8-bcc2-1f0a4f7cbe4d
+  dalil_titre: إيداع كراس شروط لإحداث الفضاءات الترفيهية للأطفال والشباب من قبل الخواص
+  score: 0.845
+  statut: valide
+- titre_fr: Dépôt du cahier des charges pour la création d’établissements privés pour la jeunesse
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:5e9a0818-af3d-48eb-a5ff-a943f5453214
+  dalil_titre: إيداع كراس شروط لإحداث مؤسسات الشباب الخاصّة
+  score: 0.83
+  statut: valide
+- titre_fr: Dépôt du cahier des charges pour l’organisation d’activités récréatives destinées aux jeunes
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:97c56409-0bfe-4c79-9e83-c8c9c15d2211
+  dalil_titre: إيداع كراس شروط لتنظيم الأنشطة الترفيهية الموجهة للشباب
+  score: 0.843
+  statut: valide
+- titre_fr: Exploitation des infrastructures sportives
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:71c3be39-e64b-4174-bf8c-ba94f1255b34
+  dalil_titre: إستغلال المنشآت الرياضية لفائدة المنتخبات الوطنية
+  score: 0.839
+  statut: rejete
+- titre_fr: Participation et organisation d’un stage en Tunisie
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:a333eab0-c414-4561-81cb-08f40e9067b6
+  dalil_titre: المشاركة أو تنظيم التربصات لفائدة الجامعات الرياضية بتونس
+  score: 0.798
+  statut: valide
+- titre_fr: Regroupement des services
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:ca50241a-38d1-409d-96f7-9bfc5c4457d9
+  dalil_titre: ضم الخدمات
+  score: 0.762
+  statut: valide
+- titre_fr: Réservation dans les centres d’hébergement de la jeunesse
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:3a7c6043-e3be-4dfe-93b4-bd7472f3e0c5
+  dalil_titre: الحجز بمراكز الإقامة بالمؤسسات الشبابية
+  score: 0.882
+  statut: valide
+- titre_fr: Visa sur la liste des équipements envisagés pour acquisition sur le marché local pour les activités de soutien
+  page: https://services.gov.tn/jeunesse-et-sport-2/
+  dalil: dalil:cd93b969-99bd-4462-85c4-55129b384f63
+  dalil_titre: التأشير على قائمة التجهيزات المزمع إقتناؤها من السوق المحلية بالنسبة لأنشطة المساندة
+  score: 0.85
+  statut: valide
+- titre_fr: Admission à l’Institut Sportif Pierre de Coubertin et aux sections sportives régionales
+  page: https://services.gov.tn/jeunesse-et-sport/
+  dalil: dalil:b96b4517-6aa9-47a7-a5a1-54ed8b1a4033
+  dalil_titre: الإلتحاق بالمعاهد الرياضية
+  score: 0.803
+  statut: valide
+- titre_fr: Autorisation d’utilisation de substances et moyens interdits en sport à des fins thérapeutiques
+  page: https://services.gov.tn/jeunesse-et-sport/
+  dalil: dalil:479bcc14-74ae-49b4-80b5-6844baf9a150
+  dalil_titre: الترخيص لإستعمال المواد والوسائل المحظورة في مجال الرياضة لأغراض علاجية
+  score: 0.824
+  statut: valide
+- titre_fr: Autorisation pour l’organisation d’une manifestation sportive
+  page: https://services.gov.tn/jeunesse-et-sport/
+  dalil: dalil:94699262-1025-47a6-8f2d-6b1cc75cb37e
+  dalil_titre: ترخيص في إقامة تظاهرة رياضية
+  score: 0.841
+  statut: valide
+- titre_fr: Création des associations sportives
+  page: https://services.gov.tn/jeunesse-et-sport/
+  dalil: dalil:5b7ad64c-a3ac-42c3-9a46-8889580057f5
+  dalil_titre: تكوين الجمعيات الرياضية
+  score: 0.818
+  statut: valide
+- titre_fr: Financement public des associations dans le cadre de la demande directe
+  page: https://services.gov.tn/jeunesse-et-sport/
+  dalil: dalil:85a53a42-a705-435a-8c08-d21c999dba7b
+  dalil_titre: التمويل العمومي للجمعيات في إطار الطلب المباشر
+  score: 0.772
+  statut: valide
+- titre_fr: Financement public des associations dans le cadre d’une convention de partenariat
+  page: https://services.gov.tn/jeunesse-et-sport/
+  dalil: dalil:15a94170-3cc8-453c-9376-49fc540faa2f
+  dalil_titre: التمويل العمومي للجمعيات في إطار الدعوة للترشح
+  score: 0.831
+  statut: rejete
+- titre_fr: Ouverture d’un point de vente de cartes Promosport
+  page: https://services.gov.tn/jeunesse-et-sport/
+  dalil: dalil:156d68ba-3710-41ea-b5ae-bbdf68c509e8
+  dalil_titre: فتح نقطة بيع بطاقات البروموسبور
+  score: 0.792
+  statut: valide
+- titre_fr: Participation à une manifestation ou un stage à l’étranger
+  page: https://services.gov.tn/jeunesse-et-sport/
+  dalil: dalil:1961e4da-c23e-4d0a-8fc6-d036b05dc6d9
+  dalil_titre: المشاركة في تظاهرة أو تربص بالخارج لفائدة الجامعات الرياضية
+  score: 0.798
+  statut: valide
+- titre_fr: Inscription pour passer l’examen du baccalauréat
+  page: https://services.gov.tn/jinscris-mon-enfant-a-lecole/
+  dalil: dalil:dd0b8ff3-29af-44bf-94ad-5732d14c8e62
+  dalil_titre: الحصول على نظير من بيان أعداد امتحان البكالوريا باللغة العربية
+  score: 0.774
+  statut: rejete
+- titre_fr: Service de demande en ligne pour l’obtention du casier judiciaire n°3
+  page: https://services.gov.tn/justice/
+  dalil: dalil:bc4f03c1-ef03-4cec-b95e-ba18e4b5053c
+  dalil_titre: التعريف بالإمضاء
+  score: 0.76
+  statut: rejete
+- titre_fr: Placement familial des personnes âgées
+  page: https://services.gov.tn/la-famille-la-femme-lenfance-et-les-personnes-agees/
+  dalil: dalil:66c31cd8-91b9-49c7-be68-2cfbde7cb891
+  dalil_titre: الإيداع العائلي لكبار السن الفاقدين للسند العائلي لدى أسر حاضنة
+  score: 0.752
+  statut: valide
+- titre_fr: Demande d’obtention du certificat de compétence professionnelle
+  page: https://services.gov.tn/recrutement-et-formation-professionnelle/
+  dalil: dalil:ae233bcf-b521-416c-bf0c-cf52443b1610
+  dalil_titre: المصادقة على شهادات التكوين وكافة الوثائق المعنية بالمصادقة
+  score: 0.837
+  service_en_ligne: https://www.emploi.gov.tn/ar/68/shhadt-athbat-alkfat-almhnyt
+  statut: rejete
+- titre_fr: Obtention d’un certificat de formation continue pour les fonctionnaires ou pour les personnes remplissant les conditions requises.
+  page: https://services.gov.tn/recrutement-et-formation-professionnelle/
+  dalil: dalil:9ee0d899-bdd6-41ff-afd8-8fd695ac1a0d
+  dalil_titre: التكوين المستمر لتطوير الكفاءات
+  score: 0.762
+  statut: rejete
+- titre_fr: Apposition du label de qualité sur les produits traditionnels
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:b0894c0e-a14e-47c7-8dfc-cbf24424d215
+  dalil_titre: وضع علامة الجودة على المنتوجات التقليدية
+  score: 0.824
+  statut: valide
+- titre_fr: Carte de maître artisan
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:7c6dd89a-ddf2-4756-a80e-2b70a2825482
+  dalil_titre: المشاركة في المسابقات الوطنية للابتكار في الصناعات التقليدية
+  score: 0.765
+  statut: rejete
+- titre_fr: Certificat de cessation définitive d’activité
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:b479c4d4-8857-4386-b5dd-8b2f6c1ed782
+  dalil_titre: شهادة التوقف النهائي عن النشاط
+  score: 0.828
+  statut: valide
+- titre_fr: Certificat de contrôle technique à l’exportation
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:55c987ef-acc8-4ca4-9d66-b3d4fc74d03c
+  dalil_titre: شهادة مراقبة فنية عند التصدير لمنتجات الصناعات التقليدية
+  score: 0.813
+  statut: valide
+- titre_fr: Certificat de dépôt de déclaration d’investissement
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:8cc50d61-44cf-4747-940d-9a7016248263
+  dalil_titre: شهادة إيداع تصريح بالاستثمار
+  score: 0.854
+  statut: valide
+- titre_fr: Certificat de modification des composantes du projet
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:ef068785-a2a5-44dd-9539-112db12bf116
+  dalil_titre: شهادة إدخال تغيير على مكونات المشروع
+  score: 0.825
+  statut: valide
+- titre_fr: Certificat d’exonération fiscale pour l’achat de matières premières sur le marché extérieur
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:9238ddce-6965-4834-8d0c-34e008a39344
+  dalil_titre: شهادة امتياز جبائي بالنسبة لشراءات المواد الأولية من السوق الخارجية
+  score: 0.818
+  statut: valide
+- titre_fr: Certificat d’obtention du poinçon d’usage pour les objets en argent
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:72dd775b-2339-4953-b001-05f2287b492b
+  dalil_titre: شهادة في استخراج طابع العرف خاص بالمصنوعات من الفضة
+  score: 0.852
+  statut: valide
+- titre_fr: Distribution de modèles de tapis tissés et de différents textiles
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:3a0f4996-ed88-4b6f-a014-906c455c1ae7
+  dalil_titre: توزيع نماذج تنقيلات الزربية والنسيج المختلف
+  score: 0.788
+  statut: valide
+- titre_fr: Prêt de fonds de roulement
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:87451561-466f-4371-969a-73df15d7702a
+  dalil_titre: قرض المال المتداول
+  score: 0.814
+  statut: valide
+- titre_fr: Reçu d'enregistrement d'artisan dans l'artisanat traditionnel
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:b66bf54b-b800-466b-b5f2-e91b73933bb7
+  dalil_titre: وصل تسجيل حرفي في الصناعات التقليدية
+  score: 0.852
+  statut: valide
+- titre_fr: Reçu d'enregistrement d'une entreprise artisanale ou d'un centre de services de fourniture et de promotion des produits des artisans dans l'artisanat traditionnel
+  page: https://services.gov.tn/tourisme/
+  dalil: dalil:14b4311d-8bd3-4300-8527-1694de9ee7e6
+  dalil_titre: وصل تسجيل مؤسسة حرفية أو مجمع خدمات تزويد وترويج منتجات الحرفيين في الصناعات التقليدية
+  score: 0.849
+  statut: valide
+- titre_fr: Abonnements scolaires et universitaires – Société régionale de transport de Jendouba
+  page: https://services.gov.tn/transport-et-vehicules/
+  dalil: dalil:1c3f71a7-0847-4f9a-aaea-abf5ead1e90b
+  dalil_titre: التصريح المتعلق بتتشغيل مركزيات نقل البضائع
+  score: 0.79
+  service_en_ligne: https://abonnement.srtj.com.tn/fr/abonne
+  statut: rejete
+- titre_fr: Abonnements scolaires et universitaires – Société régionale de transport de Sfax
+  page: https://services.gov.tn/transport-et-vehicules/
+  dalil: dalil:8f8b17f1-4f0f-456c-8dd4-40ffa72fbc04
+  dalil_titre: منح استثناء للعمل على متن السفن التجارية وسفن الصيد البحري
+  score: 0.789
+  service_en_ligne: https://soretras.com.tn/abonnement_scolaire
+  statut: rejete
+- titre_fr: Consultation et inscription aux concours – Société régionale de transport de Sfax
+  page: https://services.gov.tn/transport-et-vehicules/
+  dalil: dalil:cf88a671-231c-45af-b839-3a9913ac0e5d
+  dalil_titre: إجراء معاينة استثنائية للسفينة
+  score: 0.76
+  service_en_ligne: https://soretras.com.tn/recrutement
+  statut: rejete
+- titre_fr: Demande d’abonnements ordinaires – Société régionale de transport de Sfax
+  page: https://services.gov.tn/transport-et-vehicules/
+  dalil: dalil:9b6b6de9-de69-4267-b8f6-a1d937844f17
+  dalil_titre: تجديد إجازة السفينة ورسم الجنسية عند الإقتضاء إثر التلف
+  score: 0.766
+  service_en_ligne: https://soretras.com.tn/abonnement_civil
+  statut: rejete
+- titre_fr: Horaires de départ des navettes – Société de transport en Tunisie
+  page: https://services.gov.tn/transport-et-vehicules/
+  dalil: dalil:18de0c15-58a8-4d42-82b1-f7ee7ffc4379
+  dalil_titre: ضبط حجم سفينة
+  score: 0.779
+  statut: rejete
+- titre_fr: Mise à disposition du public pour consulter le contenu des rapports d’activité – Société de transport en Tunisie
+  page: https://services.gov.tn/transport-et-vehicules/
+  dalil: dalil:5390c54d-93b1-43e5-943f-5e82f5959e00
+  dalil_titre: تحرير كتب نقل ملكية سفينة تونسية
+  score: 0.805
+  service_en_ligne: https://www.transtu.tn/ar/0022-%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9.html
+  statut: rejete
+- titre_fr: Réception des réclamations et suggestions – Société régionale de transport de Gafsa
+  page: https://services.gov.tn/transport-et-vehicules/
+  dalil: dalil:0d6f990f-bc44-4947-ba5e-1b612c6d2aed
+  dalil_titre: بطاقات إستغلال عربة معدة للنقل السياحي (تاسيس أول- تعويض عربة)
+  score: 0.789
+  service_en_ligne: https://www.srtgouafel.com.tn/contact-us
+  statut: rejete
+- titre_fr: Réservation et consultation des horaires des lignes – Société régionale de transport de Gafsa
+  page: https://services.gov.tn/transport-et-vehicules/
+  dalil: dalil:c232ae92-4681-4226-8f7f-c759cc66b303
+  dalil_titre: بطاقات إستغلال العربات المستغلة في نشاط النقل السياحي ( نظير - تجديد)
+  score: 0.794
+  service_en_ligne: https://www.srtgouafel.com.tn/horaire
+  statut: rejete
+- titre_fr: Attestation de détention du permis de conduire
+  page: https://services.gov.tn/transport/
+  dalil: dalil:578b15d5-e83c-4e6e-a5ca-e0947fb5758f
+  dalil_titre: ترخيص مؤقت للتدريب على السياقة وإجراء الاختبار التطبيقي لامتحان رخصة السياقة
+  score: 0.794
+  service_en_ligne: https://transport.khadamet.gov.tn/PortailTN.Guichet/workflow_url?ECITIZ_ACTIVITY_PATH=Citoyen&IDORG=ATTT&TS=SVE&TASK=CREATE&THEMATIQUE=BA7851C950&ECITIZ_RECONNECTION_ACTION=CREATE_NEW_WORKFLOW&LANG=fr
+  statut: rejete
+- titre_fr: Autorisation pour travaux temporaires sur le domaine public
+  page: https://services.gov.tn/transport/
+  dalil: dalil:5db16f69-fd06-48e9-a2cd-aedabfb49f25
+  dalil_titre: إيداع طلب ترخيص إشغال وقتي للملك العمومي المينائي للموانئ البحريّة التجاريّة
+  score: 0.805
+  service_en_ligne: https://www.ommp.nat.tn/ترخيص-في-الاشغال-الوقتي-للملك-العمومي/?lang=ar
+  statut: rejete
+- titre_fr: Demande de certificat de situation administrative d’un véhicule
+  page: https://services.gov.tn/transport/
+  dalil: dalil:7eaf87e8-f9ce-4848-a3c2-6128b2af34fe
+  dalil_titre: تسليم وثائق الطائرات للطائرات المدنية
+  score: 0.767
+  service_en_ligne: https://transport.khadamet.gov.tn/PortailTN.Guichet/workflow_url?ECITIZ_ACTIVITY_PATH=Citoyen&IDORG=ATTT&TS=SVE&TASK=CREATE&THEMATIQUE=1098C71F85&ECITIZ_RECONNECTION_ACTION=CREATE_NEW_WORKFLOW&LANG=fr
+  statut: rejete
+- titre_fr: Demande d’accès temporaire au port commercial
+  page: https://services.gov.tn/transport/
+  dalil: dalil:622a52d5-3f70-4c1f-af20-88325a47d546
+  dalil_titre: تسليم إقرار يؤكد الاعتراف بشهادة كفاءة للبحرية التجارية
+  score: 0.788
+  service_en_ligne: https://www.ommp.nat.tn/مطلب-دخول-وقتي-إلى-الميناء-التجار/?lang=ar
+  statut: rejete
+- titre_fr: Demande d’effectuer une modification majeure sur un véhicule
+  page: https://services.gov.tn/transport/
+  dalil: dalil:1fa6d435-633a-455b-aa3f-90a9b8515ffa
+  dalil_titre: مطلب إدخال تغيير جوهري على عربة
+  score: 0.78
+  service_en_ligne: https://transport.khadamet.gov.tn/PortailTN.Guichet/workflow_url?ECITIZ_ACTIVITY_PATH=Citoyen&IDORG=ATTT&TS=SVE&TASK=CREATE&THEMATIQUE=0EBD46A497&ECITIZ_RECONNECTION_ACTION=CREATE_NEW_WORKFLOW&LANG=fr
+  statut: valide
+- titre_fr: Demande d’exercice d’une activité portuaire dans les ports maritimes commerciaux
+  page: https://services.gov.tn/transport/
+  dalil: dalil:c6bdb149-ab78-461e-aea7-4c1a1a1ca047
+  dalil_titre: إيداع كراس شروط ممارسة مهنة رفع الأدباش بالمحطات البحريّة بالموانئ البحرية التجارية
+  score: 0.871
+  service_en_ligne: https://www.ommp.nat.tn/%d9%85%d8%b7%d9%84%d8%a8-%d9%81%d9%8a-%d9%85%d9%85%d8%a7%d8%b1%d8%b3%d8%a9-%d9%85%d9%87%d9%86%d8%a9-%d9%85%d9%8a%d9%86%d8%a7%d8%a6%d9%8a%d8%a9-%d8%a8%d8%a7%d9%84%d9%85%d9%88%d8%a7%d9%86%d8%a6-%d8%a7/?lang=ar
+  statut: rejete
+- titre_fr: Transfert de propriété d’un véhicule
+  page: https://services.gov.tn/transport/
+  dalil: dalil:570d45a1-496a-4c79-80c5-09f908a34dd5
+  dalil_titre: التصريح المتعلق بتعاطي نشاط كراء السيارات الخاصة والمزدوجة والشاحنات الخفيفة / تغيير الممثل القانوني
+  score: 0.821
+  statut: rejete

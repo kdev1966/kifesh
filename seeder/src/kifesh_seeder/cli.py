@@ -1,4 +1,4 @@
-"""`kifesh-seeder` : collecte les trois sources, écrit `kifesh.db` avec son rapport, puis les vecteurs (PRD § 4)."""
+"""`kifesh-seeder` : collecte les trois sources (et les compléments relus de services.gov.tn), écrit `kifesh.db` avec son rapport, puis les vecteurs (PRD § 4)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from kifesh_seeder import alias as module_alias
-from kifesh_seeder import base, dalil, interieur, manuel, rapport, vecteurs
+from kifesh_seeder import base, dalil, interieur, manuel, rapport, services_gov, vecteurs
 from kifesh_seeder.reseau import Client, ErreurSource
 
 RACINE = Path(__file__).resolve().parents[2]  # le dossier seeder/
@@ -22,11 +22,13 @@ def construire(args: argparse.Namespace) -> int:
 
     manuelles = manuel.charger(RACINE / "fiches", fetched_at)  # d'abord : une erreur de YAML coûte zéro appel réseau
     tous_alias = module_alias.charger(RACINE / "alias.yaml")
+    propositions = services_gov.charger()
     fiches_interieur = interieur.collecter(client, fetched_at)
     collecte_dalil = dalil.collecter(client, fetched_at)
 
     fiches = collecte_dalil.fiches + fiches_interieur + manuelles.fiches
     manuel.appliquer_notes(fiches, manuelles.notes)
+    enrichies = services_gov.appliquer(fiches, propositions)
 
     ids = {f.id for f in fiches}
     en_attente = {f"manuel:{Path(n).stem}" for n in manuelles.a_relire}
@@ -74,6 +76,7 @@ def construire(args: argparse.Namespace) -> int:
     taille = args.sortie.stat().st_size / 1e6
     print(f"{args.sortie} : {len(fiches)} fiches {dict(r.par_source())}, {len(alias_livres)} alias, {taille:.1f} Mo")
     print(f"rapport : {RACINE / 'rapports' / 'collecte.md'}")
+    print(f"services.gov.tn : {enrichies} fiches Dalil enrichies ({services_gov.PROPOSITIONS.name})")
     if manuelles.a_relire:
         print(f"en attente de relecture (non livrées) : {', '.join(manuelles.a_relire)}")
     if args.sans_vecteurs:
@@ -93,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return construire(args)
-    except (ErreurSource, manuel.FicheInvalide, module_alias.AliasInvalide) as erreur:
+    except (ErreurSource, manuel.FicheInvalide, module_alias.AliasInvalide, services_gov.PropositionsInvalides) as erreur:
         print(f"ÉCHEC : {erreur}", file=sys.stderr)
         return 1
 
