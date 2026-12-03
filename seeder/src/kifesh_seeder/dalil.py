@@ -17,6 +17,13 @@ API = "https://dalil.gov.tn/api-gateway/frontoffice-service"
 REQUETES = {
     "ministeres": f"{API}/request/public/json-data/99",
     "par_ministere": f"{API}/elastic-request/public/json-data/206",
+    # Utilisées par l'app (PRD § 6) : recherche d'une question manquée, rafraîchissement d'une fiche par uuid.
+    "recherche": f"{API}/elastic-request/public/json-data/176",
+    "entete": f"{API}/request/public/json-data/110",
+    "conditions": f"{API}/request/public/json-data/113",
+    "documents": f"{API}/request/public/json-data/114",
+    "etapes": f"{API}/request/public/json-data/115",
+    "lois": f"{API}/request/public/json-data/116",
 }
 INDEX = "pnpa_procedure"
 LIEN_FICHE = "https://dalil.gov.tn/frontoffice/map/procedure/{uuid}"

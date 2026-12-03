@@ -16,8 +16,8 @@ android {
         applicationId = "com.kdev66.kifesh"
         minSdk = 26          // exigence du kdev Store (Android 8+)
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.0.3"   // étape 4 : modèle de sens téléchargé, recherche mots + sens
+        versionCode = 4
+        versionName = "0.0.4"   // étape 5 : cache Dalil (Wi-Fi, données mobiles, hors ligne)
 
         ndk { abiFilters += "arm64-v8a" }
 

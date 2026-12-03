@@ -237,6 +237,20 @@ class Recherche(
                 "قداش علاش امتي"
             ).split(' ').filter { it.isNotEmpty() }.toSet()
 
+        /**
+         * Texte à envoyer à la recherche de Dalil (PRD § 6) : les mots arabes utiles de la question normalisée, sans les
+         * mots-outils. `null` pour une question en lettres latines : Dalil ne cherche qu'en arabe, et le passage en
+         * lettres arabes d'une question française (ou d'arabizi) ne donne pas les mots de ses fiches.
+         */
+        fun requeteDalil(question: String): String? {
+            val variante = Normalisation.variantesQuestion(question).singleOrNull() ?: return null
+            return Normalisation.texteFts(variante).split(' ')
+                .filter { estArabe(it) && estInformatif(cle(it)) }
+                .distinct()
+                .takeIf { it.isNotEmpty() }
+                ?.joinToString(" ")
+        }
+
         /** Mots normalisés pour la comparaison : texte FTS, puis sans l'article `ال`. */
         internal fun cles(texte: String): List<String> =
             Normalisation.texteFts(texte).split(' ').filter { it.isNotEmpty() }.map(::cle)

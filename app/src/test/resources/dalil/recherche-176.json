@@ -1,0 +1,315 @@
+{
+ "data": [
+  {
+   "legal_name_ar": "الحصول على رخصة جولان للعربات التي تكون حمولتها النافعة بين 2 طن و 5 طن (نقل فلاحي)",
+   "version_label": "1.0",
+   "code": "10-08-0077",
+   "publication_date": 1792745930820,
+   "procedure_fee": false,
+   "seq_number": 77,
+   "deactivated": true,
+   "procedure_processing_deadline": "في الحين",
+   "tariff_table_link": "حسب قيمة الحمولة النافعة لخلاص المعلوم الوحيد التعويضي على النقل بالطرقات صنف نقل فلاحي بالإضافة إلى معلوم قدره 3 د قيمة رخصة الجولان.",
+   "follow_up_notification_method": "حضوري",
+   "procedure_validity_duration": "دائمة",
+   "uuid": "6081d3af-8af2-40f7-b9db-70deb9b0aec6",
+   "payment_proof_method": [
+    {
+     "value": 870,
+     "code": "4",
+     "label": "وصل"
+    },
+    {
+     "value": 873,
+     "code": "7",
+     "label": "طابع جبائي"
+    }
+   ],
+   "fee_type": [
+    {
+     "value": "variable",
+     "code": "variable",
+     "label": "جدول التعريفات"
+    }
+   ],
+   "ministry": [
+    {
+     "value": "b4c94c77-055f-4d18-a904-80a8e7eae826",
+     "code": "10",
+     "label": "وزارة المالية"
+    }
+   ],
+   "structure": [
+    {
+     "value": "3717ca26-200d-4698-925e-7633ec312ec8",
+     "code": "08",
+     "label": "الإدارة العامة للمحاسبة العمومية والاستخلاص"
+    }
+   ],
+   "target_people": [
+    {
+     "value": 149425,
+     "label": "مواطن"
+    }
+   ],
+   "completion_stage": [
+    {
+     "procedure_completion_stage": "معالجة المطلب",
+     "display_order": 2
+    },
+    {
+     "procedure_completion_stage": "إصدار الاجراء",
+     "display_order": 3
+    },
+    {
+     "procedure_completion_stage": "إيداع المطلب  لدى القباضة المالية مرجع نظر العقار الفلاحي أو مكان استخراج رخصة الصيد البحري لخلاص المعلوم الوحيد التعويضي على النقل بالطرقات",
+     "display_order": 1
+    }
+   ],
+   "legal_reference": [
+    {
+     "procedure_legal_reference": "قانون عدد 113 لسنة 1983 مؤرخ في 30 ديسمبر 1983 يتعلق بقانون المالية لتصرف 1984: الفصل 40",
+     "display_order": 1,
+     "type": [
+      {
+       "value": 1218,
+       "code": "01",
+       "label": "قانون"
+      }
+     ]
+    },
+    {
+     "procedure_legal_reference": "قانون عدد 2 لسنة 1984 المؤرخ في 21 مارس 1984 : الفصل 24",
+     "display_order": 2,
+     "type": [
+      {
+       "value": 1218,
+       "code": "01",
+       "label": "قانون"
+      }
+     ]
+    },
+    {
+     "procedure_legal_reference": "مجلة الحقوق والإجراءات الجبائية : الفصل 109 ثالثا ، الفصل 23 ، الفصل 24",
+     "display_order": 3,
+     "type": [
+      {
+       "value": 1218,
+       "code": "01",
+       "label": "قانون"
+      }
+     ]
+    },
+    {
+     "procedure_legal_reference": "الفصل 53 من قانون المالية لسنة 2017",
+     "display_order": 4,
+     "type": [
+      {
+       "value": 1218,
+       "code": "01",
+       "label": "قانون"
+      }
+     ]
+    },
+    {
+     "procedure_legal_reference": "مجلة معاليم التسجيل والطابع الجبائي: الفصل 117",
+     "display_order": 5,
+     "type": [
+      {
+       "value": 1218,
+       "code": "01",
+       "label": "قانون"
+      }
+     ]
+    }
+   ],
+   "required_document": [
+    {
+     "procedure_required_document": "رخصة صيد",
+     "attachment": true,
+     "type": [
+      {
+       "value": 749,
+       "code": "2",
+       "label": "وثيقة مطلوبة"
+      }
+     ]
+    },
+    {
+     "procedure_required_document": "تقديم البطاقة الرمادية الأصلية للعربة أو نسخة منها .    ملاحظة :  يمكن خلاص هذا الصنف من المعلوم عند بعد بعد الحصول على رخصة جولان من القباضة المالية مرجع النظر)",
+     "attachment": true,
+     "type": [
+      {
+       "value": 749,
+       "code": "2",
+       "label": "وثيقة مطلوبة"
+      }
+     ]
+    }
+   ],
+   "necessary_condition": [
+    {
+     "procedure_necessary_condition": "التثبت من وجود مخالفات مرورية تخص العربة والتثبت من تسوية الوضعية الجبائية بالنسبة لأصحاب المعرفات الجبائية"
+    },
+    {
+     "procedure_necessary_condition": "استغلال عقار فلاحي أو الحصول على رخصة صيد"
+    }
+   ],
+   "rel_structure_receiving": [
+    {
+     "receiving_structure": [
+      {
+       "label": "القباضة المالية الحي الإداري بجمال",
+       "value": "01acf4e0-9c54-4808-9c6d-f9667213b8a2"
+      }
+     ]
+    },
+    {
+     "receiving_structure": [
+      {
+       "label": "القباضة البلدية مقرين",
+       "value": "01b0e6f9-5d25-4a66-8dc4-8a0a94b14c60"
+      }
+     ]
+    },
+    {
+     "receiving_structure": [
+      {
+       "label": "القباضة البلدية ببن عروس",
+       "value": "023b4b39-dd76-474a-a3ed-21b94bdde62e"
+      }
+     ]
+    },
+    {
+     "receiving_structure": [
+      {
+       "label": "القباضة البلدية بزغوان",
+       "value": "0243e7c0-4853-48fc-b42e-5cbea8eea168"
+      }
+     ]
+    },
+    {
+     "receiving_structure": [
+      {
+       "label": "قباضة التصرف في وكالات المقابيض",
+       "value": "02596232-1f44-4304-8dca-3ad212b58439"
+      }
+     ]
+    }
+   ],
+   "_score": 16.112198
+  },
+  {
+   "legal_name_ar": "إسناد رخصة نموذج عربة ورخصة نموذج عينة لعربة",
+   "version_label": "2.0",
+   "code": "15-02-0001",
+   "publication_date": 1794829852832,
+   "procedure_fee": true,
+   "seq_number": 1,
+   "deactivated": true,
+   "procedure_processing_deadline": "لا توجد آجال قانونية",
+   "follow_up_notification_method": "عبر الهاتف أو عبر البريد الألكتروني",
+   "procedure_validity_duration": "إلى غاية 31 ديسمبر من السنة الجارية بالنسبة لرخصة نموذج عربة  و أربعة (04) أشهر بالنسبة لرخصة نموذج عينة لعربة",
+   "uuid": "0a8223f5-f2af-4046-9eb8-44a0c9613c40",
+   "ministry": [
+    {
+     "value": "0adbcb15-d7f6-459f-8a2f-8ead1a31edce",
+     "code": "15",
+     "label": "وزارة التجارة وتنمية الصادرات"
+    }
+   ],
+   "structure": [
+    {
+     "value": "96844a40-926c-4174-8c8b-020bac752cca",
+     "code": "02",
+     "label": "الديوان التونسي للتجارة"
+    }
+   ],
+   "target_people": [
+    {
+     "value": 149426,
+     "label": "مؤسسة"
+    }
+   ],
+   "completion_stage": [
+    {
+     "procedure_completion_stage": "إيداع المطلب بمكتب الضبط المركزي للديوان التونسي للتجارة",
+     "display_order": 1
+    },
+    {
+     "procedure_completion_stage": "دراسة المطلب من قبل اللجنة المشتركة بين الوزارات على مستوى الديوان التونسي للتجارة",
+     "display_order": 2
+    },
+    {
+     "procedure_completion_stage": "إسناد رخصة نموذج عربة أو رخصة نموذج عينة لعربة في صورة الموافقة",
+     "display_order": 3
+    }
+   ],
+   "required_document": [
+    {
+     "procedure_required_document": "مطلب",
+     "attachment": true,
+     "type": [
+      {
+       "value": 749,
+       "code": "2",
+       "label": "وثيقة مطلوبة"
+      }
+     ]
+    },
+    {
+     "procedure_required_document": "رخصة وكيل تجاري للمعدات السيارة",
+     "attachment": true,
+     "type": [
+      {
+       "value": 749,
+       "code": "2",
+       "label": "وثيقة مطلوبة"
+      }
+     ]
+    },
+    {
+     "procedure_required_document": "محضر قبول عربة مسلمة من قبل الوكالة الفنية للنقل البري (بالنسبة لرخصة نموذج عربة)",
+     "attachment": true,
+     "type": [
+      {
+       "value": 749,
+       "code": "2",
+       "label": "وثيقة مطلوبة"
+      }
+     ]
+    },
+    {
+     "procedure_required_document": "وثائق فنية",
+     "attachment": true,
+     "type": [
+      {
+       "value": 749,
+       "code": "2",
+       "label": "وثيقة مطلوبة"
+      }
+     ]
+    }
+   ],
+   "necessary_condition": [
+    {
+     "procedure_necessary_condition": "رخصة وكيل تجاري للمعدات السيارة سارية المفعول"
+    }
+   ],
+   "rel_structure_receiving": [
+    {
+     "receiving_structure": [
+      {
+       "label": "الديوان التونسي للتجارة",
+       "value": "f1686e5b-b7ed-4a82-a5c0-b4fea98528c1"
+      }
+     ]
+    }
+   ],
+   "_score": 15.92143
+  }
+ ],
+ "total": 197,
+ "hasNext": false,
+ "hasPrevious": false
+}

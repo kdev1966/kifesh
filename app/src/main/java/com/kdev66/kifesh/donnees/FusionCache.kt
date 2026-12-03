@@ -1,0 +1,59 @@
+package com.kdev66.kifesh.donnees
+
+/**
+ * Mise à jour de la base livrée (PRD § 7.2) : la nouvelle base remplace les fiches livrées ; les fiches en cache de
+ * l'ancienne (`is_preseeded = 0`) sont gardées si elles manquent à la nouvelle ou si leur copie est plus récente,
+ * avec leur texte plein texte, et leur vecteur s'il vient du même modèle et de la même dimension. Les fiches
+ * consultées et les questions en attente suivent.
+ */
+object FusionCache {
+    const val ANCIENNE = "ancienne"
+
+    /**
+     * À appeler sur la nouvelle base, l'ancienne attachée sous le nom [ANCIENNE] (ATTACH se fait hors transaction).
+     * Renvoie le nombre de fiches en cache gardées ; 0 si les schémas diffèrent (rien n'est copié).
+     */
+    fun fusionner(base: Base): Int {
+        val versions = listOf("main", ANCIENNE).map { schema ->
+            base.lignes("PRAGMA $schema.user_version") { it.entier(0) }.single()
+        }
+        if (versions[0] != versions[1]) return 0
+        base.executer("PRAGMA foreign_keys = OFF") // les DELETE ci-dessous ne doivent pas emporter les alias livrés
+        base.executer(CacheFiches.SCHEMA_APP)
+        return base.transaction {
+            base.executer("DROP TABLE IF EXISTS temp.gardees")
+            base.executer(
+                "CREATE TEMP TABLE gardees AS SELECT a.id FROM $ANCIENNE.procedures a " +
+                    "LEFT JOIN main.procedures m ON m.id = a.id " +
+                    "WHERE a.is_preseeded = 0 AND (m.id IS NULL OR a.fetched_at > m.fetched_at)",
+            )
+            val n = base.lignes("SELECT count(*) FROM temp.gardees") { it.entier(0)!!.toInt() }.single()
+            base.executer("DELETE FROM main.procedures WHERE id IN (SELECT id FROM temp.gardees)")
+            base.executer("INSERT INTO main.procedures SELECT * FROM $ANCIENNE.procedures WHERE id IN (SELECT id FROM temp.gardees)")
+            base.executer("DELETE FROM main.procedures_fts WHERE procedure_id IN (SELECT id FROM temp.gardees)")
+            base.executer(
+                "INSERT INTO main.procedures_fts (procedure_id, text_norm) SELECT procedure_id, text_norm " +
+                    "FROM $ANCIENNE.procedures_fts WHERE procedure_id IN (SELECT id FROM temp.gardees)",
+            )
+            base.executer("DELETE FROM main.embeddings WHERE procedure_id IN (SELECT id FROM temp.gardees)")
+            base.executer(
+                "INSERT INTO main.embeddings SELECT e.* FROM $ANCIENNE.embeddings e " +
+                    "WHERE e.procedure_id IN (SELECT id FROM temp.gardees) " +
+                    "AND EXISTS (SELECT 1 FROM main.embeddings m WHERE m.model = e.model AND m.dim = e.dim)",
+            )
+            base.executer(
+                "INSERT INTO main.pending_queries (query_text, query_norm, created_at, status) " +
+                    "SELECT query_text, query_norm, created_at, status FROM $ANCIENNE.pending_queries WHERE status = ?",
+                listOf(CacheFiches.EN_ATTENTE),
+            )
+            val consultations = base.lignes(
+                "SELECT 1 FROM $ANCIENNE.sqlite_master WHERE type = 'table' AND name = 'consultations'",
+            ) { true }.isNotEmpty()
+            if (consultations) {
+                base.executer("INSERT OR REPLACE INTO main.consultations SELECT * FROM $ANCIENNE.consultations")
+            }
+            base.executer("DROP TABLE temp.gardees")
+            n
+        }
+    }
+}

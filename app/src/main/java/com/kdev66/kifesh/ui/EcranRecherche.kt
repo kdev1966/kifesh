@@ -43,7 +43,9 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.kdev66.kifesh.EtatDalil
 import com.kdev66.kifesh.R
+import com.kdev66.kifesh.dalil.FicheDalil
 import com.kdev66.kifesh.donnees.Apercu
 import com.kdev66.kifesh.llm.EtatTelechargement
 import com.kdev66.kifesh.llm.ModeleSens
@@ -62,11 +64,15 @@ fun EcranRecherche(
     casProposes: List<Cas>,
     telephoneEnFrancais: Boolean,
     modele: ModeleProposition,
+    dalil: EtatDalil,
     changerQuestion: (String) -> Unit,
     choisirLieu: (Lieu?) -> Unit,
     choisirCas: (Cas?) -> Unit,
     chercher: () -> Unit,
     ouvrir: (String) -> Unit,
+    chercherDalil: () -> Unit,
+    garderDalil: () -> Unit,
+    ouvrirDalil: (FicheDalil) -> Unit,
 ) {
     val clavier = LocalSoftwareKeyboardController.current
     val lancer = {
@@ -121,6 +127,7 @@ fun EcranRecherche(
                         CarteResultat(apercu, telephoneEnFrancais) { ouvrir(apercu.id) }
                     }
                 }
+                partieDalil(dalil, telephoneEnFrancais, chercherDalil, garderDalil, ouvrirDalil)
             }
         }
         if (modele.lienVisible) {
@@ -273,6 +280,52 @@ private fun CarteResultat(apercu: Apercu, telephoneEnFrancais: Boolean, ouvrir: 
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+    }
+}
+
+/** Dalil après une recherche locale (PRD § 6) : bouton, attente, résultats, ou question gardée hors ligne. */
+private fun androidx.compose.foundation.lazy.LazyListScope.partieDalil(
+    etat: EtatDalil,
+    telephoneEnFrancais: Boolean,
+    chercher: () -> Unit,
+    garder: () -> Unit,
+    ouvrir: (FicheDalil) -> Unit,
+) {
+    when (etat) {
+        EtatDalil.Rien -> Unit
+        is EtatDalil.Proposer -> item {
+            OutlinedButton(onClick = chercher, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(if (etat.donneesMobiles) R.string.dalil_chercher_mobile else R.string.dalil_chercher))
+            }
+        }
+        EtatDalil.ProposerGarder -> item {
+            OutlinedButton(onClick = garder, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.dalil_garder)) }
+        }
+        EtatDalil.EnCours -> item {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.dalil_en_cours))
+                LinearProgressIndicator(Modifier.fillMaxWidth())
+            }
+        }
+        EtatDalil.Aucun -> item { Text(stringResource(R.string.dalil_aucun)) }
+        is EtatDalil.Erreur -> item {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.dalil_erreur, etat.message), color = MaterialTheme.colorScheme.error)
+                TextButton(onClick = chercher) { Text(stringResource(R.string.dalil_reessayer)) }
+            }
+        }
+        EtatDalil.Gardee -> item {
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+                Text(stringResource(R.string.dalil_gardee), modifier = Modifier.padding(12.dp))
+            }
+        }
+        is EtatDalil.Resultats -> {
+            item { Text(stringResource(R.string.dalil_titre), style = MaterialTheme.typography.titleSmall) }
+            items(etat.fiches, key = { "dalil-" + it.first.id }) { (trouvee, audience) ->
+                val apercu = Apercu(trouvee.id, "dalil", trouvee.titreAr, null, trouvee.ministereAr.ifEmpty { null }, audience)
+                CarteResultat(apercu, telephoneEnFrancais) { ouvrir(trouvee) }
+            }
         }
     }
 }

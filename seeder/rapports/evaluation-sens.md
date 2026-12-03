@@ -1,6 +1,6 @@
 # Évaluation de la recherche : mots + sens
 
-Base du 2026-12-02T23:08:50+00:00, 120 questions (3 hors sujet). **Jeu non relu par un locuteur tunisien : score provisoire.**
+Base du 2026-12-03T00:44:13+00:00, 120 questions (3 hors sujet). **Jeu non relu par un locuteur tunisien : score provisoire.**
 Produit par `EvaluationTest` (app, FTS + alias, EmbeddingGemma 2, fusion RRF). Le lieu de chaque question est celui déjà choisi dans l'app ; le cas n'est jamais fourni.
 
 | Langue | Questions | 1re place | 3 premières | Aucune réponse | Ouverture juste | Ouverture fausse | Clarification |
