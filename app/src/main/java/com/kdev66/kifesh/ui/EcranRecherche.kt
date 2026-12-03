@@ -46,12 +46,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kdev66.kifesh.EtatDalil
@@ -60,6 +63,7 @@ import com.kdev66.kifesh.R
 import com.kdev66.kifesh.dalil.FicheDalil
 import com.kdev66.kifesh.donnees.Apercu
 import com.kdev66.kifesh.donnees.Dossier
+import com.kdev66.kifesh.donnees.Fiche
 import com.kdev66.kifesh.recherche.Cas
 import com.kdev66.kifesh.recherche.Lieu
 
@@ -76,6 +80,8 @@ class EtatRecherche(
     val dalil: EtatDalil,
     val essentielles: List<Essentielle>,
     val dernierDossier: Pair<Apercu, Dossier>?,
+    /** Recherche évidente : la fiche résumée en tête des résultats. */
+    val ficheEnBref: Fiche? = null,
 )
 
 class ActionsRecherche(
@@ -194,8 +200,19 @@ fun EcranRecherche(etat: EtatRecherche, actions: ActionsRecherche, langue: Langu
             if (resultats.isEmpty()) {
                 item { Text(stringResource(R.string.aucun_resultat), modifier = Modifier.padding(horizontal = 16.dp)) }
             } else {
-                item { TitreDeSection(stringResource(R.string.propositions), Modifier.padding(horizontal = 16.dp)) }
-                items(resultats, key = { it.id }) { apercu -> CarteResultat(apercu, langue) { actions.ouvrir(apercu.id) } }
+                val enBref = etat.ficheEnBref
+                val apercuEnBref = enBref?.let { f -> resultats.firstOrNull { it.id == f.id } }
+                if (enBref != null && apercuEnBref != null) {
+                    item(key = "en-bref") { CarteEnBref(enBref, apercuEnBref, langue) { actions.ouvrir(enBref.id) } }
+                    val autres = resultats.filter { it.id != enBref.id }
+                    if (autres.isNotEmpty()) {
+                        item { TitreDeSection(stringResource(R.string.autres_demarches), Modifier.padding(horizontal = 16.dp)) }
+                        items(autres, key = { it.id }) { apercu -> CarteResultat(apercu, langue) { actions.ouvrir(apercu.id) } }
+                    }
+                } else {
+                    item { TitreDeSection(stringResource(R.string.propositions), Modifier.padding(horizontal = 16.dp)) }
+                    items(resultats, key = { it.id }) { apercu -> CarteResultat(apercu, langue) { actions.ouvrir(apercu.id) } }
+                }
             }
             partieDalil(etat.dalil, langue, actions.chercherDalil, actions.garderDalil, actions.ouvrirDalil)
         }
@@ -388,6 +405,64 @@ private fun CarteResultat(apercu: Apercu, langue: LangueApp, ouvrir: () -> Unit)
             Pastille(libelles.audience(apercu.audience), Couleurs.fond, Couleurs.texteDoux)
         }
         Text(titre(apercu, langue), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp)
+    }
+}
+
+/**
+ * « La réponse en bref » (recherche évidente) : une phrase modèle et les faits essentiels de la fiche, repris tels
+ * quels (voir [recapitulatif]) ; la fiche complète reste à un geste. Les lignes de contenu gardent le sens de leur
+ * langue (l'arabe de droite à gauche même dans l'interface en français).
+ */
+@Composable
+private fun CarteEnBref(fiche: Fiche, apercu: Apercu, langue: LangueApp, ouvrir: () -> Unit) {
+    val r = recapitulatif(fiche, langue)
+    val libelles = if (langue == LangueApp.FR) Libelles.FR else Libelles.AR
+    val contenuFr = langue == LangueApp.FR && fiche.sectionsFr != null
+    val ouvrirLien = ouvreurDeLien()
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .background(Couleurs.sarcelleClaire, RoundedCornerShape(20.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Pastille(stringResource(R.string.recap_titre), Couleurs.sarcelle, Color.White)
+        Text(titre(apercu, langue), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, lineHeight = 22.sp, color = Couleurs.texte)
+        ministere(apercu, langue)?.let { Text(it, fontSize = 13.sp, color = Couleurs.texteDoux) }
+        r.phrase?.let {
+            Text(it, fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.Medium, color = Couleurs.sarcelleFoncee)
+        }
+        CompositionLocalProvider(LocalLayoutDirection provides if (contenuFr) LayoutDirection.Ltr else LayoutDirection.Rtl) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                r.lieu?.let { LigneEnBref(if (contenuFr) Libelles.FR.lieu else Libelles.AR.lieu, it) }
+                if (r.premieresPieces.isNotEmpty()) {
+                    Text(
+                        if (contenuFr) Libelles.FR.documents else Libelles.AR.documents,
+                        fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Couleurs.texteDoux,
+                    )
+                    r.premieresPieces.forEach { Text("• $it", fontSize = 14.sp, lineHeight = 20.sp, color = Couleurs.texte) }
+                    val reste = r.pieces - r.premieresPieces.size
+                    if (reste > 0) {
+                        Text(stringResource(R.string.pieces_en_plus, reste), fontSize = 13.sp, color = Couleurs.texteDoux)
+                    }
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Button(onClick = ouvrir) { Text(stringResource(R.string.voir_fiche), fontWeight = FontWeight.SemiBold) }
+            r.enLigne?.let { url ->
+                OutlinedButton(onClick = { ouvrirLien(url) }) { Text(libelles.enLigne) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LigneEnBref(libelle: String, texte: String) {
+    Column {
+        Text(libelle, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Couleurs.texteDoux)
+        Text(texte, fontSize = 14.sp, lineHeight = 20.sp, color = Couleurs.texte)
     }
 }
 

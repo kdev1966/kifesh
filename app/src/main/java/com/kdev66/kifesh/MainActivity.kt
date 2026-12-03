@@ -126,6 +126,7 @@ private fun Onglets(vm: KifeshViewModel, modele: ModeleProposition) {
                         dalil = vm.dalil,
                         essentielles = vm.essentielles,
                         dernierDossier = vm.mesDossiers.firstOrNull(),
+                        ficheEnBref = vm.ficheEnBref,
                     ),
                     actions = ActionsRecherche(
                         changerQuestion = vm::changerQuestion,

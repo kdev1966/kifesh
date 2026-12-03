@@ -114,6 +114,10 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
     var dalil by mutableStateOf<EtatDalil>(EtatDalil.Rien)
         private set
 
+    /** La fiche sûre de la question (recherche évidente) : résumée en tête des résultats, « la réponse en bref ». */
+    var ficheEnBref by mutableStateOf<Fiche?>(null)
+        private set
+
     /** Le fichier d'EmbeddingGemma est là (téléchargé et vérifié). */
     var modelePresent by mutableStateOf(ModeleSens.fichier(application).isFile)
         private set
@@ -190,6 +194,7 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
 
     /** Nouvelle question : le cas choisi et la recherche Dalil de la précédente ne valent plus. */
     fun chercher() {
+        ficheEnBref = null
         cas = null
         casProposes = emptyList()
         tacheDalil?.cancel()
@@ -222,7 +227,8 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
             if (choisi == null) casProposes = resultatBrut.casAPreciser
             resultats = apercus
             if (nouvelleQuestion) deciderDalil(texte, apercus.isEmpty(), resultatBrut.evident)
-            if (aOuvrir != null) ouvrirFiche(aOuvrir)
+            // Recherche évidente : la réponse en bref en tête, les fiches proches en dessous (plus d'ouverture directe).
+            ficheEnBref = aOuvrir
         }
     }
 
@@ -349,6 +355,7 @@ class KifeshViewModel(application: Application) : AndroidViewModel(application) 
         tacheDalil?.cancel()
         question = ""
         resultats = null
+        ficheEnBref = null
         cas = null
         casProposes = emptyList()
         lieuAPreciser = false
