@@ -1307,6 +1307,26 @@
   "fts": "نصحح الامضاء"
  },
  {
+  "entree": "ليجاليزاسيون",
+  "arabe": "ليجاليزاسيون",
+  "francais": "ليجاليزاسيون",
+  "vers_arabe": "ليجاليزاسيون",
+  "variantes": [
+   "ليجاليزاسيون"
+  ],
+  "fts": "ليجاليزاسيون"
+ },
+ {
+  "entree": "لاليجاليزاسيون",
+  "arabe": "لاليجاليزاسيون",
+  "francais": "لاليجاليزاسيون",
+  "vers_arabe": "لاليجاليزاسيون",
+  "variantes": [
+   "لاليجاليزاسيون"
+  ],
+  "fts": "لاليجاليزاسيون"
+ },
+ {
   "entree": "ta3rif bel imdha",
   "arabe": "ta3rif bel imdha",
   "francais": "ta3rif bel imdha",
@@ -1371,6 +1391,26 @@
   "fts": "نطابق نسخه"
  },
  {
+  "entree": "كوبي كونفورم",
+  "arabe": "كوبي كونفورم",
+  "francais": "كوبي كونفورم",
+  "vers_arabe": "كوبي كونفورم",
+  "variantes": [
+   "كوبي كونفورم"
+  ],
+  "fts": "كوبي كونفورم"
+ },
+ {
+  "entree": "لاكوبي كونفورم",
+  "arabe": "لاكوبي كونفورم",
+  "francais": "لاكوبي كونفورم",
+  "vers_arabe": "لاكوبي كونفورم",
+  "variantes": [
+   "لاكوبي كونفورم"
+  ],
+  "fts": "لاكوبي كونفورم"
+ },
+ {
   "entree": "copie conforme",
   "arabe": "copie conforme",
   "francais": "copie conforme",
@@ -1391,6 +1431,89 @@
    "كرتيفير كنفرم"
   ],
   "fts": "certifier conforme"
+ },
+ {
+  "entree": "عرس",
+  "arabe": "عرس",
+  "francais": "عرس",
+  "vers_arabe": "عرس",
+  "variantes": [
+   "عرس"
+  ],
+  "fts": "عرس"
+ },
+ {
+  "entree": "رخصة عرس",
+  "arabe": "رخصه عرس",
+  "francais": "رخصة عرس",
+  "vers_arabe": "رخصة عرس",
+  "variantes": [
+   "رخصه عرس"
+  ],
+  "fts": "رخصه عرس"
+ },
+ {
+  "entree": "نعمل عرس",
+  "arabe": "نعمل عرس",
+  "francais": "نعمل عرس",
+  "vers_arabe": "نعمل عرس",
+  "variantes": [
+   "نعمل عرس"
+  ],
+  "fts": "نعمل عرس"
+ },
+ {
+  "entree": "حفل عائلي",
+  "arabe": "حفل عايلي",
+  "francais": "حفل عايلي",
+  "vers_arabe": "حفل عائلي",
+  "variantes": [
+   "حفل عايلي"
+  ],
+  "fts": "حفل عايلي"
+ },
+ {
+  "entree": "رخصة حفلة",
+  "arabe": "رخصه حفله",
+  "francais": "رخصة حفلة",
+  "vers_arabe": "رخصة حفلة",
+  "variantes": [
+   "رخصه حفله"
+  ],
+  "fts": "رخصه حفله"
+ },
+ {
+  "entree": "autorisation fête",
+  "arabe": "autorisation fête",
+  "francais": "autorisation fete",
+  "vers_arabe": "اوتريستيون فêت",
+  "variantes": [
+   "autorisation fete",
+   "اوتريستيون فêت"
+  ],
+  "fts": "autorisation fete"
+ },
+ {
+  "entree": "autorisation de mariage fête",
+  "arabe": "autorisation de mariage fête",
+  "francais": "autorisation de mariage fete",
+  "vers_arabe": "اوتريستيون د مرياڨ فêت",
+  "variantes": [
+   "autorisation de mariage fete",
+   "اوتريستيون د مرياڨ فêت"
+  ],
+  "fts": "autorisation de mariage fete"
+ },
+ {
+  "entree": "fête de mariage",
+  "arabe": "fête de mariage",
+  "francais": "fete de mariage",
+  "vers_arabe": "فêت د مرياڨ",
+  "variantes": [
+   "fete de mariage",
+   "فêت د مرياڨ"
+  ],
+  "fts": "fete de mariage"
  },
  {
   "entree": "مضمون ولادة من البلدية",
@@ -1538,5 +1661,544 @@
    "مضمون الولاده الممضي الكترونيا"
   ],
   "fts": "مضمون الولاده الممضي الكترونيا"
+ },
+ {
+  "entree": "البرمي",
+  "arabe": "البرمي",
+  "francais": "البرمي",
+  "vers_arabe": "البرمي",
+  "variantes": [
+   "البرمي"
+  ],
+  "fts": "البرمي"
+ },
+ {
+  "entree": "نجدد البرمي",
+  "arabe": "نجدد البرمي",
+  "francais": "نجدد البرمي",
+  "vers_arabe": "نجدد البرمي",
+  "variantes": [
+   "نجدد البرمي"
+  ],
+  "fts": "نجدد البرمي"
+ },
+ {
+  "entree": "تجديد البرمي",
+  "arabe": "تجديد البرمي",
+  "francais": "تجديد البرمي",
+  "vers_arabe": "تجديد البرمي",
+  "variantes": [
+   "تجديد البرمي"
+  ],
+  "fts": "تجديد البرمي"
+ },
+ {
+  "entree": "رخصة السياقة",
+  "arabe": "رخصه السياقه",
+  "francais": "رخصة السياقة",
+  "vers_arabe": "رخصة السياقة",
+  "variantes": [
+   "رخصه السياقه"
+  ],
+  "fts": "رخصه السياقه"
+ },
+ {
+  "entree": "permi",
+  "arabe": "permi",
+  "francais": "permi",
+  "vers_arabe": "برمي",
+  "variantes": [
+   "permi",
+   "برمي"
+  ],
+  "fts": "permi"
+ },
+ {
+  "entree": "nejjded el permi",
+  "arabe": "nejjded el permi",
+  "francais": "nejjded el permi",
+  "vers_arabe": "نججدد ال برمي",
+  "variantes": [
+   "nejjded el permi",
+   "نججدد ال برمي"
+  ],
+  "fts": "nejjded el permi"
+ },
+ {
+  "entree": "permis de conduire",
+  "arabe": "permis de conduire",
+  "francais": "permis de conduire",
+  "vers_arabe": "برميس د كندوير",
+  "variantes": [
+   "permis de conduire",
+   "برميس د كندوير"
+  ],
+  "fts": "permis de conduire"
+ },
+ {
+  "entree": "renouvellement permis de conduire",
+  "arabe": "renouvellement permis de conduire",
+  "francais": "renouvellement permis de conduire",
+  "vers_arabe": "رنوڥللمنت برميس د كندوير",
+  "variantes": [
+   "renouvellement permis de conduire",
+   "رنوڥللمنت برميس د كندوير"
+  ],
+  "fts": "renouvellement permis de conduire"
+ },
+ {
+  "entree": "renouveler permis de conduire",
+  "arabe": "renouveler permis de conduire",
+  "francais": "renouveler permis de conduire",
+  "vers_arabe": "رنوڥلر برميس د كندوير",
+  "variantes": [
+   "renouveler permis de conduire",
+   "رنوڥلر برميس د كندوير"
+  ],
+  "fts": "renouveler permis de conduire"
+ },
+ {
+  "entree": "renouveler son permis",
+  "arabe": "renouveler son permis",
+  "francais": "renouveler son permis",
+  "vers_arabe": "رنوڥلر سن برميس",
+  "variantes": [
+   "renouveler son permis",
+   "رنوڥلر سن برميس"
+  ],
+  "fts": "renouveler son permis"
+ },
+ {
+  "entree": "ضاعلي البرمي",
+  "arabe": "ضاعلي البرمي",
+  "francais": "ضاعلي البرمي",
+  "vers_arabe": "ضاعلي البرمي",
+  "variantes": [
+   "ضاعلي البرمي"
+  ],
+  "fts": "ضاعلي البرمي"
+ },
+ {
+  "entree": "البرمي ضاع",
+  "arabe": "البرمي ضاع",
+  "francais": "البرمي ضاع",
+  "vers_arabe": "البرمي ضاع",
+  "variantes": [
+   "البرمي ضاع"
+  ],
+  "fts": "البرمي ضاع"
+ },
+ {
+  "entree": "نظير البرمي",
+  "arabe": "نظير البرمي",
+  "francais": "نظير البرمي",
+  "vers_arabe": "نظير البرمي",
+  "variantes": [
+   "نظير البرمي"
+  ],
+  "fts": "نظير البرمي"
+ },
+ {
+  "entree": "duplicata permis de conduire",
+  "arabe": "duplicata permis de conduire",
+  "francais": "duplicata permis de conduire",
+  "vers_arabe": "دوبليكتا برميس د كندوير",
+  "variantes": [
+   "duplicata permis de conduire",
+   "دوبليكتا برميس د كندوير"
+  ],
+  "fts": "duplicata permis de conduire"
+ },
+ {
+  "entree": "perte permis de conduire",
+  "arabe": "perte permis de conduire",
+  "francais": "perte permis de conduire",
+  "vers_arabe": "برت برميس د كندوير",
+  "variantes": [
+   "perte permis de conduire",
+   "برت برميس د كندوير"
+  ],
+  "fts": "perte permis de conduire"
+ },
+ {
+  "entree": "permis perdu",
+  "arabe": "permis perdu",
+  "francais": "permis perdu",
+  "vers_arabe": "برميس بردو",
+  "variantes": [
+   "permis perdu",
+   "برميس بردو"
+  ],
+  "fts": "permis perdu"
+ },
+ {
+  "entree": "الكارت قريز",
+  "arabe": "الكارت قريز",
+  "francais": "الكارت قريز",
+  "vers_arabe": "الكارت قريز",
+  "variantes": [
+   "الكارت قريز"
+  ],
+  "fts": "الكارت قريز"
+ },
+ {
+  "entree": "لاكارت قريز",
+  "arabe": "لاكارت قريز",
+  "francais": "لاكارت قريز",
+  "vers_arabe": "لاكارت قريز",
+  "variantes": [
+   "لاكارت قريز"
+  ],
+  "fts": "لاكارت قريز"
+ },
+ {
+  "entree": "كارت قريز",
+  "arabe": "كارت قريز",
+  "francais": "كارت قريز",
+  "vers_arabe": "كارت قريز",
+  "variantes": [
+   "كارت قريز"
+  ],
+  "fts": "كارت قريز"
+ },
+ {
+  "entree": "البطاقة الرمادية",
+  "arabe": "البطاقه الرماديه",
+  "francais": "البطاقة الرمادية",
+  "vers_arabe": "البطاقة الرمادية",
+  "variantes": [
+   "البطاقه الرماديه"
+  ],
+  "fts": "البطاقه الرماديه"
+ },
+ {
+  "entree": "carte grise",
+  "arabe": "carte grise",
+  "francais": "carte grise",
+  "vers_arabe": "كرت ڨريس",
+  "variantes": [
+   "carte grise",
+   "كرت ڨريس"
+  ],
+  "fts": "carte grise"
+ },
+ {
+  "entree": "la carte grise",
+  "arabe": "la carte grise",
+  "francais": "la carte grise",
+  "vers_arabe": "لا كرت ڨريس",
+  "variantes": [
+   "la carte grise",
+   "لا كرت ڨريس"
+  ],
+  "fts": "la carte grise"
+ },
+ {
+  "entree": "certificat d'immatriculation",
+  "arabe": "certificat d'immatriculation",
+  "francais": "certificat d'immatriculation",
+  "vers_arabe": "كرتيفيكت د'يممتريكولتيون",
+  "variantes": [
+   "certificat d'immatriculation",
+   "كرتيفيكت د'يممتريكولتيون"
+  ],
+  "fts": "certificat d immatriculation"
+ },
+ {
+  "entree": "immatriculation voiture",
+  "arabe": "immatriculation voiture",
+  "francais": "immatriculation voiture",
+  "vers_arabe": "يممتريكولتيون ڥويتور",
+  "variantes": [
+   "immatriculation voiture",
+   "يممتريكولتيون ڥويتور"
+  ],
+  "fts": "immatriculation voiture"
+ },
+ {
+  "entree": "ضاعتلي الكارت قريز",
+  "arabe": "ضاعتلي الكارت قريز",
+  "francais": "ضاعتلي الكارت قريز",
+  "vers_arabe": "ضاعتلي الكارت قريز",
+  "variantes": [
+   "ضاعتلي الكارت قريز"
+  ],
+  "fts": "ضاعتلي الكارت قريز"
+ },
+ {
+  "entree": "نظير الكارت قريز",
+  "arabe": "نظير الكارت قريز",
+  "francais": "نظير الكارت قريز",
+  "vers_arabe": "نظير الكارت قريز",
+  "variantes": [
+   "نظير الكارت قريز"
+  ],
+  "fts": "نظير الكارت قريز"
+ },
+ {
+  "entree": "الكارت قريز ضاعت",
+  "arabe": "الكارت قريز ضاعت",
+  "francais": "الكارت قريز ضاعت",
+  "vers_arabe": "الكارت قريز ضاعت",
+  "variantes": [
+   "الكارت قريز ضاعت"
+  ],
+  "fts": "الكارت قريز ضاعت"
+ },
+ {
+  "entree": "duplicata carte grise",
+  "arabe": "duplicata carte grise",
+  "francais": "duplicata carte grise",
+  "vers_arabe": "دوبليكتا كرت ڨريس",
+  "variantes": [
+   "duplicata carte grise",
+   "دوبليكتا كرت ڨريس"
+  ],
+  "fts": "duplicata carte grise"
+ },
+ {
+  "entree": "perte carte grise",
+  "arabe": "perte carte grise",
+  "francais": "perte carte grise",
+  "vers_arabe": "برت كرت ڨريس",
+  "variantes": [
+   "perte carte grise",
+   "برت كرت ڨريس"
+  ],
+  "fts": "perte carte grise"
+ },
+ {
+  "entree": "carte grise perdue",
+  "arabe": "carte grise perdue",
+  "francais": "carte grise perdue",
+  "vers_arabe": "كرت ڨريس بردو",
+  "variantes": [
+   "carte grise perdue",
+   "كرت ڨريس بردو"
+  ],
+  "fts": "carte grise perdue"
+ },
+ {
+  "entree": "نحل شركة",
+  "arabe": "نحل شركه",
+  "francais": "نحل شركة",
+  "vers_arabe": "نحل شركة",
+  "variantes": [
+   "نحل شركه"
+  ],
+  "fts": "نحل شركه"
+ },
+ {
+  "entree": "نسجل شركة",
+  "arabe": "نسجل شركه",
+  "francais": "نسجل شركة",
+  "vers_arabe": "نسجل شركة",
+  "variantes": [
+   "نسجل شركه"
+  ],
+  "fts": "نسجل شركه"
+ },
+ {
+  "entree": "الرني",
+  "arabe": "الرني",
+  "francais": "الرني",
+  "vers_arabe": "الرني",
+  "variantes": [
+   "الرني"
+  ],
+  "fts": "الرني"
+ },
+ {
+  "entree": "سوسيتي",
+  "arabe": "سوسيتي",
+  "francais": "سوسيتي",
+  "vers_arabe": "سوسيتي",
+  "variantes": [
+   "سوسيتي"
+  ],
+  "fts": "سوسيتي"
+ },
+ {
+  "entree": "société",
+  "arabe": "société",
+  "francais": "societe",
+  "vers_arabe": "سكيéتé",
+  "variantes": [
+   "societe",
+   "سكيéتé"
+  ],
+  "fts": "societe"
+ },
+ {
+  "entree": "nhel société",
+  "arabe": "nhel société",
+  "francais": "nhel societe",
+  "vers_arabe": "نهل سكيéتé",
+  "variantes": [
+   "nhel societe",
+   "نهل سكيéتé"
+  ],
+  "fts": "nhel societe"
+ },
+ {
+  "entree": "créer une société",
+  "arabe": "créer une société",
+  "francais": "creer une societe",
+  "vers_arabe": "كرéر ون سكيéتé",
+  "variantes": [
+   "creer une societe",
+   "كرéر ون سكيéتé"
+  ],
+  "fts": "creer une societe"
+ },
+ {
+  "entree": "création de société",
+  "arabe": "création de société",
+  "francais": "creation de societe",
+  "vers_arabe": "كرéتيون د سكيéتé",
+  "variantes": [
+   "creation de societe",
+   "كرéتيون د سكيéتé"
+  ],
+  "fts": "creation de societe"
+ },
+ {
+  "entree": "créer une SARL",
+  "arabe": "créer une SARL",
+  "francais": "creer une sarl",
+  "vers_arabe": "كرéر ون سرل",
+  "variantes": [
+   "creer une sarl",
+   "كرéر ون سرل"
+  ],
+  "fts": "creer une sarl"
+ },
+ {
+  "entree": "créer une SUARL",
+  "arabe": "créer une SUARL",
+  "francais": "creer une suarl",
+  "vers_arabe": "كرéر ون سوارل",
+  "variantes": [
+   "creer une suarl",
+   "كرéر ون سوارل"
+  ],
+  "fts": "creer une suarl"
+ },
+ {
+  "entree": "registre de commerce",
+  "arabe": "registre de commerce",
+  "francais": "registre de commerce",
+  "vers_arabe": "رڨيستر د كممرك",
+  "variantes": [
+   "registre de commerce",
+   "رڨيستر د كممرك"
+  ],
+  "fts": "registre de commerce"
+ },
+ {
+  "entree": "RNE",
+  "arabe": "RNE",
+  "francais": "rne",
+  "vers_arabe": "رن",
+  "variantes": [
+   "rne",
+   "رن"
+  ],
+  "fts": "rne"
+ },
+ {
+  "entree": "registre national des entreprises",
+  "arabe": "registre national des entreprises",
+  "francais": "registre national des entreprises",
+  "vers_arabe": "رڨيستر نتيونل دس انتربريسس",
+  "variantes": [
+   "registre national des entreprises",
+   "رڨيستر نتيونل دس انتربريسس"
+  ],
+  "fts": "registre national des entreprises"
+ },
+ {
+  "entree": "الماتريكول فيسكال",
+  "arabe": "الماتريكول فيسكال",
+  "francais": "الماتريكول فيسكال",
+  "vers_arabe": "الماتريكول فيسكال",
+  "variantes": [
+   "الماتريكول فيسكال"
+  ],
+  "fts": "الماتريكول فيسكال"
+ },
+ {
+  "entree": "ماتريكول فيسكال",
+  "arabe": "ماتريكول فيسكال",
+  "francais": "ماتريكول فيسكال",
+  "vers_arabe": "ماتريكول فيسكال",
+  "variantes": [
+   "ماتريكول فيسكال"
+  ],
+  "fts": "ماتريكول فيسكال"
+ },
+ {
+  "entree": "باتيندة",
+  "arabe": "باتينده",
+  "francais": "باتيندة",
+  "vers_arabe": "باتيندة",
+  "variantes": [
+   "باتينده"
+  ],
+  "fts": "باتينده"
+ },
+ {
+  "entree": "الباتيندة",
+  "arabe": "الباتينده",
+  "francais": "الباتيندة",
+  "vers_arabe": "الباتيندة",
+  "variantes": [
+   "الباتينده"
+  ],
+  "fts": "الباتينده"
+ },
+ {
+  "entree": "matricule fiscal",
+  "arabe": "matricule fiscal",
+  "francais": "matricule fiscal",
+  "vers_arabe": "متريكول فيسكل",
+  "variantes": [
+   "matricule fiscal",
+   "متريكول فيسكل"
+  ],
+  "fts": "matricule fiscal"
+ },
+ {
+  "entree": "patente",
+  "arabe": "patente",
+  "francais": "patente",
+  "vers_arabe": "بتنت",
+  "variantes": [
+   "patente",
+   "بتنت"
+  ],
+  "fts": "patente"
+ },
+ {
+  "entree": "identifiant fiscal",
+  "arabe": "identifiant fiscal",
+  "francais": "identifiant fiscal",
+  "vers_arabe": "يدنتيفيانت فيسكل",
+  "variantes": [
+   "identifiant fiscal",
+   "يدنتيفيانت فيسكل"
+  ],
+  "fts": "identifiant fiscal"
+ },
+ {
+  "entree": "matricule fiscal société",
+  "arabe": "matricule fiscal société",
+  "francais": "matricule fiscal societe",
+  "vers_arabe": "متريكول فيسكل سكيéتé",
+  "variantes": [
+   "matricule fiscal societe",
+   "متريكول فيسكل سكيéتé"
+  ],
+  "fts": "matricule fiscal societe"
  }
 ]

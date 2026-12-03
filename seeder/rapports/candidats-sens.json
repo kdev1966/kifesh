@@ -1,5 +1,5 @@
 {
-    "seed_date": "2026-12-03T00:44:13+00:00",
+    "seed_date": "2026-12-03T17:43:33+00:00",
     "questions": [
         {
             "numero": 1,
@@ -178,7 +178,7 @@
                 "dalil:4248b283-f21c-4401-88df-44a03ec4b08f",
                 "interieur:01-1",
                 "dalil:190f7de9-bb3a-4eaa-a35b-bf5eafe83e26",
-                "interieur:01-2"
+                "dalil:8b3249f6-674d-416a-a502-19b85eb9c277"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -412,9 +412,9 @@
             "candidats": [
                 "interieur:02-1",
                 "dalil:d526750a-2d7d-4bbd-92ca-e6e7b39e1ee7",
+                "interieur:07-3",
                 "dalil:42078b39-ba58-4989-8ddf-e4adae7bbc7c",
-                "interieur:02-5",
-                "dalil:f36a289e-dbc8-406e-b048-791eda212cf5"
+                "interieur:02-5"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -451,8 +451,8 @@
                 "interieur:02-2",
                 "interieur:02-4",
                 "interieur:02-6",
-                "dalil:7f7254bf-8c46-4816-b94e-5cf23b6abd87",
-                "dalil:469008b8-c8b8-4567-b686-2b2dbd9ec76e"
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
+                "dalil:7f7254bf-8c46-4816-b94e-5cf23b6abd87"
             ],
             "evident": true,
             "lieu_a_preciser": false,
@@ -470,7 +470,7 @@
                 "interieur:02-2",
                 "interieur:02-4",
                 "interieur:02-6",
-                "dalil:81512f32-6c38-4aae-b620-d9af1eddba15",
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
                 "dalil:f63f2b4d-4e48-425f-b59c-a490c029423c"
             ],
             "evident": true,
@@ -489,8 +489,8 @@
                 "interieur:02-5",
                 "interieur:02-1",
                 "dalil:42078b39-ba58-4989-8ddf-e4adae7bbc7c",
-                "interieur:02-3",
-                "dalil:26927cd7-3400-4904-a555-2697af9141fa"
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf",
+                "interieur:02-3"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -770,8 +770,8 @@
                 "interieur:05-1",
                 "interieur:08-1",
                 "interieur:08-3",
-                "interieur:08-5",
-                "interieur:01-1"
+                "interieur:01-1",
+                "interieur:08-5"
             ],
             "evident": true,
             "lieu_a_preciser": false,
@@ -996,12 +996,12 @@
             ],
             "candidats": [
                 "interieur:07-3",
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf",
                 "dalil:0ad9bb6c-b04c-4523-b2ac-06d0046dc0bf",
                 "dalil:8749fc73-74b6-49d0-b646-9024e4bcfb8d",
-                "dalil:a51f1340-b89b-4dc2-96c2-b828f0e36114",
-                "dalil:8df510a3-e323-4b20-bce2-57a77cb3327a"
+                "dalil:a51f1340-b89b-4dc2-96c2-b828f0e36114"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -1117,7 +1117,10 @@
             ],
             "evident": false,
             "lieu_a_preciser": false,
-            "cas_a_preciser": []
+            "cas_a_preciser": [
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
         },
         {
             "numero": 57,
@@ -1150,7 +1153,7 @@
                 "interieur:08-4",
                 "interieur:05-1",
                 "dalil:10d88e15-c56f-4116-bb42-7e2a3d893a15",
-                "interieur:08-1",
+                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3",
                 "dalil:1ed1025a-61b7-4b05-b92e-8bbb657f4e16"
             ],
             "evident": true,
@@ -1380,11 +1383,11 @@
                 "dalil:97aebf2f-b831-45c7-9d12-ace5bc666883"
             ],
             "candidats": [
-                "dalil:6273201d-cdb0-4245-86c7-83c60edbc64a",
+                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3",
                 "dalil:0baefea5-c774-4685-90a8-8cca484cb6c8",
-                "dalil:941cfe16-bb6c-4edf-8330-d9ce2be8c18d",
+                "dalil:6273201d-cdb0-4245-86c7-83c60edbc64a",
                 "dalil:97aebf2f-b831-45c7-9d12-ace5bc666883",
-                "dalil:c6f6ea6f-7d32-4fa5-a7fa-131b977e2d07"
+                "dalil:941cfe16-bb6c-4edf-8330-d9ce2be8c18d"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -1461,8 +1464,8 @@
                 "interieur:01-1",
                 "interieur:01-3",
                 "interieur:05-1",
-                "dalil:01a99591-3de0-45be-a49e-b65e27ab2980",
-                "interieur:08-1"
+                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3",
+                "dalil:01a99591-3de0-45be-a49e-b65e27ab2980"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -1477,17 +1480,15 @@
                 "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc"
             ],
             "candidats": [
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf",
                 "interieur:01-3",
                 "interieur:01-4",
                 "interieur:02-1"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
-            "cas_a_preciser": [
-                "PREMIERE_FOIS",
-                "RENOUVELLEMENT",
-                "PERTE"
-            ]
+            "cas_a_preciser": []
         },
         {
             "numero": 76,
@@ -1498,19 +1499,15 @@
                 "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc"
             ],
             "candidats": [
-                "interieur:02-1",
                 "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
-                "interieur:08-8",
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf",
                 "dalil:e520c27d-f369-49a4-990b-ab6927e1bbbf",
-                "interieur:01-3"
+                "interieur:02-1",
+                "interieur:08-8"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
-            "cas_a_preciser": [
-                "PREMIERE_FOIS",
-                "RENOUVELLEMENT",
-                "PERTE"
-            ]
+            "cas_a_preciser": []
         },
         {
             "numero": 77,
@@ -1521,10 +1518,12 @@
                 "dalil:86745ba1-e207-4747-8697-bd4a483720cf"
             ],
             "candidats": [
-                "interieur:02-5",
-                "dalil:ea7cd215-9b5e-4a0e-9c32-30418bf4e3ca"
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf",
+                "dalil:ea7cd215-9b5e-4a0e-9c32-30418bf4e3ca",
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
+                "interieur:02-5"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -1537,15 +1536,18 @@
                 "dalil:86745ba1-e207-4747-8697-bd4a483720cf"
             ],
             "candidats": [
-                "interieur:02-5",
-                "interieur:08-6",
-                "interieur:08-8",
                 "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
-                "interieur:08-9"
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf",
+                "interieur:08-6",
+                "interieur:02-5",
+                "dalil:570d45a1-496a-4c79-80c5-09f908a34dd5"
             ],
             "evident": false,
             "lieu_a_preciser": false,
-            "cas_a_preciser": []
+            "cas_a_preciser": [
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
         },
         {
             "numero": 79,
@@ -1575,11 +1577,11 @@
                 "dalil:8b3249f6-674d-416a-a502-19b85eb9c277"
             ],
             "candidats": [
-                "interieur:01-4",
+                "dalil:8b3249f6-674d-416a-a502-19b85eb9c277",
                 "dalil:a6815032-582d-4187-9c65-bdf46f149258",
+                "interieur:01-4",
                 "dalil:c3829600-5d85-4fd5-aa2b-0a00cebcd36c",
-                "dalil:58d01be5-6d04-40df-9fb3-ab7b44a95222",
-                "dalil:6503b9aa-4aff-4d30-bb82-8eab59d190e6"
+                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -1594,19 +1596,15 @@
                 "dalil:8b3249f6-674d-416a-a502-19b85eb9c277"
             ],
             "candidats": [
-                "interieur:02-5",
+                "dalil:8b3249f6-674d-416a-a502-19b85eb9c277",
                 "dalil:f15e5d4a-46fb-49de-a15e-0c303cedbeca",
-                "interieur:01-1",
+                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3",
                 "dalil:1a636565-41a7-4166-9bb1-8ee483ebbd0a",
-                "interieur:01-2"
+                "interieur:02-5"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
-            "cas_a_preciser": [
-                "PREMIERE_FOIS",
-                "RENOUVELLEMENT",
-                "PERTE"
-            ]
+            "cas_a_preciser": []
         },
         {
             "numero": 82,
@@ -1617,19 +1615,15 @@
                 "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc"
             ],
             "candidats": [
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
                 "interieur:08-8",
                 "interieur:02-1",
-                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
-                "interieur:01-3",
-                "interieur:08-6"
+                "interieur:08-6",
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
-            "cas_a_preciser": [
-                "PREMIERE_FOIS",
-                "RENOUVELLEMENT",
-                "PERTE"
-            ]
+            "cas_a_preciser": []
         },
         {
             "numero": 83,
@@ -1783,7 +1777,7 @@
                 "dalil:68b70440-55de-4dc6-a109-a9c02b46f503",
                 "dalil:dbf97ed3-ad6b-4d54-b495-5db31f492c48",
                 "dalil:1aac316e-70cc-418a-bbe9-30f7b434135d",
-                "dalil:5128b8cc-aa06-4342-a7f9-3344e46ac2b3",
+                "dalil:04a4ed45-de4e-4453-bbf7-c9c3d0834a1a",
                 "dalil:e6171ea0-8fa6-432c-b5d1-b2cc8a415c3d"
             ],
             "evident": false,
@@ -1935,11 +1929,11 @@
                 "dalil:a97ae09d-17bf-4a80-bd5b-b72a7dfcc524"
             ],
             "candidats": [
-                "interieur:08-9",
+                "dalil:04a4ed45-de4e-4453-bbf7-c9c3d0834a1a",
                 "dalil:a97ae09d-17bf-4a80-bd5b-b72a7dfcc524",
-                "dalil:6ab65c09-d4f6-4899-a1a9-d787edfa576b",
+                "interieur:08-9",
                 "dalil:ad7a8c7d-a92d-4c69-9a01-78be5b6ca31c",
-                "dalil:b36f7a6a-3efb-4e28-8845-9bc763798cbb"
+                "dalil:6ab65c09-d4f6-4899-a1a9-d787edfa576b"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -1995,11 +1989,11 @@
                 "dalil:f0323062-4fad-4cea-bf4a-8cc482c7f2fb"
             ],
             "candidats": [
-                "dalil:1d3677fd-f74b-4749-b19f-7b1d57437a0b",
+                "dalil:f0323062-4fad-4cea-bf4a-8cc482c7f2fb",
                 "dalil:bd122f99-772a-46a1-8932-b32c13899723",
-                "dalil:8da219e4-548f-4b3c-9d4e-6e64eaf1aacd",
+                "interieur:07-3",
                 "dalil:820d3cc7-f528-4659-a6ed-2627dfabfb38",
-                "dalil:d3d9118b-9d52-4120-8fbc-c7c5bf12c3c7"
+                "dalil:1d3677fd-f74b-4749-b19f-7b1d57437a0b"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -2015,11 +2009,11 @@
                 "dalil:f0323062-4fad-4cea-bf4a-8cc482c7f2fb"
             ],
             "candidats": [
+                "dalil:d1f80123-cb44-4bbe-9b83-f94502827c2b",
                 "interieur:01-1",
+                "dalil:f0323062-4fad-4cea-bf4a-8cc482c7f2fb",
                 "interieur:01-3",
-                "dalil:70ca7c51-b595-4fc4-91d6-548493a7369c",
-                "interieur:08-9",
-                "dalil:d1f80123-cb44-4bbe-9b83-f94502827c2b"
+                "dalil:70ca7c51-b595-4fc4-91d6-548493a7369c"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -2034,8 +2028,10 @@
                 "dalil:04a4ed45-de4e-4453-bbf7-c9c3d0834a1a",
                 "dalil:d1f80123-cb44-4bbe-9b83-f94502827c2b"
             ],
-            "candidats": [],
-            "evident": false,
+            "candidats": [
+                "dalil:04a4ed45-de4e-4453-bbf7-c9c3d0834a1a"
+            ],
+            "evident": true,
             "lieu_a_preciser": false,
             "cas_a_preciser": []
         },
@@ -2105,19 +2101,15 @@
                 "dalil:4a1d5da7-ec84-439d-8cb2-4f94d2f9685c"
             ],
             "candidats": [
-                "interieur:01-1",
+                "dalil:d1f80123-cb44-4bbe-9b83-f94502827c2b",
                 "dalil:ffff904e-b325-4c88-8565-7e9922411327",
-                "interieur:01-2",
+                "dalil:f0323062-4fad-4cea-bf4a-8cc482c7f2fb",
                 "dalil:66a7fe78-9b60-444f-b71a-84714e1a60f2",
-                "interieur:01-3"
+                "interieur:01-1"
             ],
             "evident": false,
             "lieu_a_preciser": false,
-            "cas_a_preciser": [
-                "PREMIERE_FOIS",
-                "RENOUVELLEMENT",
-                "PERTE"
-            ]
+            "cas_a_preciser": []
         },
         {
             "numero": 108,
@@ -2147,11 +2139,11 @@
                 "dalil:10b98ab5-d426-4ca5-beff-32fb0e00ea02"
             ],
             "candidats": [
+                "dalil:a28d2f90-7702-4492-a7e3-9f1a7c2d49c3",
                 "dalil:e520c27d-f369-49a4-990b-ab6927e1bbbf",
                 "dalil:6bbe6b79-50e4-489b-a03b-acb13fb85a27",
                 "dalil:4424fac7-cd3e-4ae6-b39c-3c920b12e21e",
-                "dalil:10b98ab5-d426-4ca5-beff-32fb0e00ea02",
-                "interieur:08-8"
+                "dalil:10b98ab5-d426-4ca5-beff-32fb0e00ea02"
             ],
             "evident": false,
             "lieu_a_preciser": false,
@@ -2185,15 +2177,18 @@
                 "dalil:6e12163e-7cd6-44eb-aa56-6c400e38bb6e"
             ],
             "candidats": [
-                "interieur:08-8",
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf",
                 "dalil:469008b8-c8b8-4567-b686-2b2dbd9ec76e",
-                "interieur:08-9",
+                "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
                 "dalil:3026bb56-75b7-4817-8f64-6ef321373bd6",
-                "dalil:8af1520f-9ce3-4ec8-8831-523a5035df54"
+                "interieur:08-8"
             ],
             "evident": false,
             "lieu_a_preciser": false,
-            "cas_a_preciser": []
+            "cas_a_preciser": [
+                "RENOUVELLEMENT",
+                "PERTE"
+            ]
         },
         {
             "numero": 112,
@@ -2208,7 +2203,7 @@
                 "interieur:01-3",
                 "interieur:02-3",
                 "interieur:02-5",
-                "interieur:01-4"
+                "interieur:07-3"
             ],
             "evident": true,
             "lieu_a_preciser": false,
@@ -2261,18 +2256,15 @@
                 "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc"
             ],
             "candidats": [
-                "interieur:08-8",
                 "dalil:e171f16e-11c6-4a51-872c-90ff1773a2dc",
-                "interieur:01-3",
+                "dalil:86745ba1-e207-4747-8697-bd4a483720cf",
                 "dalil:e520c27d-f369-49a4-990b-ab6927e1bbbf",
+                "interieur:01-3",
                 "interieur:01-4"
             ],
-            "evident": false,
+            "evident": true,
             "lieu_a_preciser": false,
-            "cas_a_preciser": [
-                "RENOUVELLEMENT",
-                "PERTE"
-            ]
+            "cas_a_preciser": []
         },
         {
             "numero": 116,
