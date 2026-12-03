@@ -18,6 +18,7 @@ dependencies = [
 [project.scripts]
 kifesh-seeder = "kifesh_seeder.cli:main"
 kifesh-cas-normalisation = "kifesh_seeder.cas_normalisation:main"
+kifesh-evaluation = "kifesh_seeder.evaluation:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]

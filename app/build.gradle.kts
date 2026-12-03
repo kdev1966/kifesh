@@ -67,7 +67,11 @@ android {
 
     testOptions {
         // Les tests de recherche lisent la vraie base produite par le seeder.
-        unitTests.all { it.systemProperty("kifesh.db", rootProject.file("seeder/out/kifesh.db").absolutePath) }
+        unitTests.all {
+            it.systemProperty("kifesh.db", rootProject.file("seeder/out/kifesh.db").absolutePath)
+            // L'évaluation (EvaluationTest) écrit son score à côté des rapports de collecte.
+            it.systemProperty("kifesh.rapports", rootProject.file("seeder/rapports").absolutePath)
+        }
     }
 
     packaging {

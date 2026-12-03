@@ -11,6 +11,11 @@ data class Candidat(
     val parTitreOuAlias: Boolean,
     /** La question contient en entier un alias de cette fiche. */
     val aliasEntier: Boolean,
+    /**
+     * Part des mots utiles de la question (pondérés par leur rareté) que la fiche contient. Un mot que la base ne
+     * connaît pas du tout compte au maximum : « ضاعلي البرمي » n'est couvert qu'à moitié par le duplicata du passeport.
+     */
+    val couverture: Double = 1.0,
 )
 
 /** Où est la personne : sert à écarter les fiches de l'autre public (PRD § 5.2, clarification). */
@@ -46,7 +51,11 @@ data class Resultat(
  *
  * Les tables de titres et d'alias sont chargées une fois (≈ 2 500 titres) : construire hors du fil principal.
  */
-class Recherche(private val lecteur: Lecteur) {
+class Recherche(
+    private val lecteur: Lecteur,
+    /** Couverture minimale pour ouvrir une fiche directement ; réglée sur le jeu d'évaluation (étape 3). */
+    private val couvertureMinimale: Double = COUVERTURE_MINIMALE,
+) {
 
     private val nombreDeFiches: Int =
         lecteur.lignes("SELECT count(*) FROM procedures") { it.entier(0)!!.toInt() }.single()
@@ -103,12 +112,18 @@ class Recherche(private val lecteur: Lecteur) {
             )
         // Le cas n'est demandé que si aucune fiche ne se détache : « ضاعتلي لاكارط » ouvre la perte sans question.
         val casProches = proches.mapNotNull { casDesFiches[it.id] }
-        val casAPreciser = if (cas == null && !enTete && casProches.distinct().size >= 2) {
+        // Ouvrir directement est l'erreur la plus coûteuse quand la fiche est fausse : il faut aussi que la fiche en
+        // tête explique presque toute la question (« j'ai perdu ma carte d'identité » n'ouvre pas la première carte).
+        // Quand la personne a choisi le cas et que la fiche en tête est de ce cas, sa réponse tient lieu des mots
+        // manquants (« perdu ») : l'écart de score suffit.
+        val casConfirme = cas != null && casDesFiches[tete.id]?.contains(cas) == true
+        val sur = enTete && (casConfirme || tete.couverture >= couvertureMinimale)
+        val casAPreciser = if (cas == null && !sur && casProches.distinct().size >= 2) {
             Cas.entries.filter { c -> casProches.any { c in it } }
         } else {
             emptyList()
         }
-        val evident = !lieuAPreciser && enTete
+        val evident = !lieuAPreciser && sur
         return Resultat(premiers, evident, lieuAPreciser, casAPreciser)
     }
 
@@ -127,6 +142,7 @@ class Recherche(private val lecteur: Lecteur) {
         val frequence = HashMap<String, Int>()
         presence.values.forEach { trouves -> trouves.forEach { frequence.merge(it, 1, Int::plus) } }
         fun idf(mot: String) = ln(1.0 + nombreDeFiches.toDouble() / (frequence[mot] ?: 1))
+        val masseQuestion = motsQuestion.sumOf(::idf)
 
         return presence.mapNotNull { (id, trouves) ->
             if (trouves.isEmpty()) return@mapNotNull null
@@ -144,7 +160,8 @@ class Recherche(private val lecteur: Lecteur) {
             val aliasEntiers = aliasDeLaFiche.filter { contientSuite(sequence, it) }
             val meilleurAlias = aliasEntiers.maxOfOrNull { a -> a.filter { it in motsQuestion }.sumOf(::idf) } ?: 0.0
             score += BONUS_ALIAS_ENTIER * meilleurAlias
-            Candidat(id, score, parTitreOuAlias, aliasEntier = meilleurAlias > 0.0)
+            val couverture = trouves.sumOf(::idf) / masseQuestion
+            Candidat(id, score, parTitreOuAlias, aliasEntier = meilleurAlias > 0.0, couverture = couverture)
         }
     }
 
@@ -153,6 +170,9 @@ class Recherche(private val lecteur: Lecteur) {
         private const val POIDS_ALIAS = 3.0
         private const val BONUS_ALIAS_ENTIER = 2.0
         private const val ECART_EVIDENT = 1.5
+
+        /** Voir [Candidat.couverture]. */
+        const val COUVERTURE_MINIMALE = 0.6
 
         /** Une candidate « proche » de la première : au moins cette part de son score. */
         private const val PROCHE = 0.4
