@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -48,14 +49,16 @@ fun CarteBlanche(
     }
 }
 
-/** Petite étiquette arrondie (ministère, public, cas). */
+/** Petite étiquette arrondie (ministère, public, cas). [uneLigne] : coupée par « … » plutôt que sur plusieurs lignes. */
 @Composable
-fun Pastille(texte: String, fond: Color = Couleurs.primaireClaire, couleur: Color = Couleurs.primaire) {
+fun Pastille(texte: String, fond: Color = Couleurs.primaireClaire, couleur: Color = Couleurs.primaire, uneLigne: Boolean = false) {
     Text(
         texte,
         color = couleur,
         fontSize = 12.sp,
         fontWeight = FontWeight.SemiBold,
+        maxLines = if (uneLigne) 1 else Int.MAX_VALUE,
+        overflow = TextOverflow.Ellipsis,
         modifier = Modifier.background(fond, RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 4.dp),
     )
 }

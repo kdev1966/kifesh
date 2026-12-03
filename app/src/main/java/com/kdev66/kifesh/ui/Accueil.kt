@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -172,15 +173,16 @@ fun CarrouselSituations(langue: LangueApp, choisir: (Situation) -> Unit) {
                 val (fond, trait) = Couleurs.teintes[Raccourcis.situations.indexOf(s) % Couleurs.teintes.size]
                 Card(
                     onClick = { choisir(s) },
-                    modifier = Modifier.width(112.dp).heightIn(min = 100.dp),
+                    // Hauteur fixe : un libellé sur deux lignes (« Document perdu ») ne grandit pas sa carte.
+                    modifier = Modifier.width(112.dp).height(112.dp),
                     shape = RoundedCornerShape(18.dp),
                     colors = CardDefaults.cardColors(containerColor = Couleurs.carte, contentColor = Couleurs.texte),
                     border = BorderStroke(1.dp, Couleurs.trait),
                 ) {
                     Column(
-                        Modifier.fillMaxWidth().padding(vertical = 14.dp, horizontal = 8.dp),
+                        Modifier.fillMaxSize().padding(vertical = 12.dp, horizontal = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
                     ) {
                         Box(Modifier.size(40.dp).background(fond, CircleShape), contentAlignment = Alignment.Center) {
                             Icon(painterResource(iconeSituation(s.cle)), contentDescription = null, tint = trait, modifier = Modifier.size(20.dp))
@@ -188,8 +190,11 @@ fun CarrouselSituations(langue: LangueApp, choisir: (Situation) -> Unit) {
                         Text(
                             if (langue == LangueApp.FR) s.fr else s.ar,
                             fontSize = 14.sp,
+                            lineHeight = 18.sp,
                             fontWeight = FontWeight.Medium,
                             textAlign = TextAlign.Center,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -207,15 +212,17 @@ fun CarrouselEssentielles(liste: List<Essentielle>, langue: LangueApp, ouvrir: (
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             items(liste, key = { it.apercu.id }) { e ->
                 CarteBlanche(Modifier.width(240.dp), onClick = { ouvrir(e.apercu.id) }) {
-                    ministere(e.apercu, langue)?.let { Pastille(it) }
+                    // Même gabarit pour toutes les cartes : pastille sur une ligne, titre sur trois lignes de haut.
+                    ministere(e.apercu, langue)?.let { Pastille(it, uneLigne = true) }
                     Text(
                         titre(e.apercu, langue),
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
                         lineHeight = 21.sp,
+                        minLines = 3,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.heightIn(min = 63.dp),
+                        modifier = Modifier.fillMaxWidth(),
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (e.resume.pieces > 0) Pastille(stringResource(R.string.n_pieces, e.resume.pieces), Couleurs.fond, Couleurs.texteDoux)
