@@ -16,8 +16,8 @@ android {
         applicationId = "com.kdev66.kifesh"
         minSdk = 26          // exigence du kdev Store (Android 8+)
         targetSdk = 36
-        versionCode = 7
-        versionName = "0.1.1"   // pastille du ministère en français
+        versionCode = 8
+        versionName = "0.1.2"   // la réponse en bref
 
         ndk { abiFilters += "arm64-v8a" }
 
