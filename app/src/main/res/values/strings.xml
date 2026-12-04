@@ -52,8 +52,6 @@
     <string name="situations_titre">حسب وضعيتك</string>
     <string name="essentielles_titre">الإجراءات الأساسية</string>
     <string name="dossier_titre">ملفي الحالي</string>
-    <string name="n_pieces">%1$d وثائق</string>
-    <string name="pieces_pretes">%1$d من %2$d وثائق جاهزة</string>
     <string name="accueil_pied">تطبيقة غير حكومية. المعلومات منقولة من المصادر الرسمية مع تاريخها.</string>
     <string name="retour_accueil">الرجوع إلى الرئيسية</string>
     <string name="effacer">مسح</string>

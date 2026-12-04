@@ -77,6 +77,17 @@ class RecapitulatifTest {
         assertEquals("وثيقة وحدة", nombreDePieces(1, LangueApp.AR))
         assertEquals("زوز وثائق", nombreDePieces(2, LangueApp.AR))
         assertEquals("12 وثيقة", nombreDePieces(12, LangueApp.AR))
+        assertEquals("8 pièces", nombreDePieces(8, LangueApp.FR))
+    }
+
+    @Test
+    fun `pièces prêtes accordées`() {
+        assertEquals("0 pièce prête sur 8", piecesPretes(0, 8, LangueApp.FR))
+        assertEquals("1 pièce prête sur 8", piecesPretes(1, 8, LangueApp.FR))
+        assertEquals("3 pièces prêtes sur 8", piecesPretes(3, 8, LangueApp.FR))
+        assertEquals("3 من 8 وثائق جاهزة", piecesPretes(3, 8, LangueApp.AR))
+        assertEquals("3 من 12 وثيقة جاهزة", piecesPretes(3, 12, LangueApp.AR))
+        assertEquals("1 من 1 وثيقة جاهزة", piecesPretes(1, 1, LangueApp.AR))
         assertEquals("1 jour", ecrire(Duree(1, Unite.JOUR), LangueApp.FR))
         assertEquals("3 mois", ecrire(Duree(3, Unite.MOIS), LangueApp.FR))
         assertEquals("يومين", ecrire(Duree(2, Unite.JOUR), LangueApp.AR))

@@ -48,8 +48,6 @@
     <string name="situations_titre">Selon votre situation</string>
     <string name="essentielles_titre">Démarches essentielles</string>
     <string name="dossier_titre">Mon dossier en cours</string>
-    <string name="n_pieces">%1$d pièces</string>
-    <string name="pieces_pretes">%1$d pièces prêtes sur %2$d</string>
     <string name="accueil_pied">Application non gouvernementale. Les informations viennent des sources officielles, avec leur date.</string>
     <string name="retour_accueil">Retour à l\'accueil</string>
     <string name="effacer">Effacer</string>
