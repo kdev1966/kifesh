@@ -1,6 +1,6 @@
 # Kifesh : politique de confidentialité
 
-Version du 3 décembre 2026, pour Kifesh 0.1.0 (Android, paquet `com.kdev66.kifesh`), distribuée par le kdev Store.
+Version du 4 décembre 2026, pour Kifesh 0.1.6 (Android, paquet `com.kdev66.kifesh`), distribuée par le kdev Store.
 
 ## En bref
 
@@ -40,6 +40,12 @@ confie l'écoute au service de reconnaissance vocale d'Android. Ce service peut 
 transcrire ; c'est alors la politique de confidentialité de Google qui s'applique. Kifesh ne reçoit que le texte, et
 n'enregistre pas votre voix.
 
+**Partage et signalement, seulement si vous appuyez dessus.** « WhatsApp » et le bouton de partage envoient le texte
+de la fiche (titre, pièces et leur état si vous les avez cochées, lieu, délai, frais, lien officiel) à l'application que
+vous choisissez. « Signaler une erreur » ouvre votre messagerie sur un e-mail adressé à kaabaoui.othman@gmail.com, avec
+l'identifiant de la fiche, sa source et la version de Kifesh ; rien n'est envoyé tant que vous ne l'envoyez pas
+vous-même, et votre adresse e-mail n'est utilisée que pour vous répondre.
+
 **Le kdev Store**, qui distribue l'app, voit ses téléchargements et ses mises à jour, selon ses propres règles.
 
 ## Permissions
@@ -58,13 +64,14 @@ l'administration : vérifiez auprès du service concerné avant une démarche im
 
 ## Contact
 
-Questions et signalements : https://github.com/kdev1966/kifesh/issues
+Questions et signalements : kaabaoui.othman@gmail.com (ou le bouton « Signaler une erreur » d'une fiche), ou
+https://github.com/kdev1966/kifesh/issues
 
 ---
 
 # كيفاش : سياسة الخصوصية
 
-نسخة 3 ديسمبر 2026، لتطبيق كيفاش 0.1.0 (أندرويد)، الموزَّع عبر kdev Store.
+نسخة 4 ديسمبر 2026، لتطبيق كيفاش 0.1.6 (أندرويد)، الموزَّع عبر kdev Store.
 
 **باختصار:** لا حساب، لا إشهار، لا قياس للجمهور، ولا خادم خاص بالتطبيق. أسئلتك تُعالَج على هاتفك.
 
@@ -79,10 +86,13 @@ Questions et signalements : https://github.com/kdev1966/kifesh/issues
 - **Hugging Face:** إذا وافقت، يُنزَّل نموذج البحث بالمعنى (حوالي 310 ميغابايت)، عبر Wi-Fi افتراضيًا.
 - **خدمة الصوت في الهاتف (Google غالبًا):** عند الضغط على الميكروفون، قد تُرسَل الصوت إلى Google لتحويله إلى نص، وتنطبق
   حينها سياسة Google. لا يتلقى التطبيق إلا النص ولا يسجّل صوتك.
+- **المشاركة والتبليغ، عند الضغط فقط:** زر «WhatsApp» وزر المشاركة يرسلان نص البطاقة إلى التطبيق الذي تختاره. «بلّغ على
+  غلطة» يفتح بريدك على رسالة موجّهة إلى kaabaoui.othman@gmail.com فيها معرّف البطاقة ومصدرها ونسخة التطبيق؛ لا يُرسَل
+  شيء إلا إذا أرسلته بنفسك، ولا يُستعمل بريدك إلا للردّ عليك.
 
 **الأذونات:** الإنترنت وحالة الشبكة، الميكروفون (يُطلب عند أول ضغطة)، الإشعارات وخدمة المقدّمة لتنزيل النموذج، وإبقاء
 الجهاز يقظًا والتشغيل عند الإقلاع لمهام الخلفية عبر Wi-Fi.
 
 **البطاقات:** يعرض التطبيق نص المصادر الرسمية دون إعادة صياغته، مع مصدره وتاريخه. تحقّق من الإدارة المعنية قبل أي إجراء مهم.
 
-**التواصل:** https://github.com/kdev1966/kifesh/issues
+**التواصل:** kaabaoui.othman@gmail.com (أو زر «بلّغ على غلطة» في البطاقة)، أو https://github.com/kdev1966/kifesh/issues

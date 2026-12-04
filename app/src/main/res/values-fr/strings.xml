@@ -54,6 +54,8 @@
     <string name="fiches_proches">Démarches proches</string>
     <string name="texte_officiel">Texte officiel</string>
     <string name="partager">Partager</string>
+    <string name="signaler_erreur">Signaler une erreur dans cette fiche</string>
+    <string name="signaler_sans_messagerie">Aucune messagerie trouvée. Écrivez à %1$s</string>
     <string name="onglet_accueil">Accueil</string>
     <string name="onglet_dossiers">Mes dossiers</string>
     <string name="onglet_reglages">Réglages</string>

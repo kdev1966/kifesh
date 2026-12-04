@@ -58,6 +58,8 @@
     <string name="fiches_proches">إجراءات قريبة</string>
     <string name="texte_officiel">النص الرسمي</string>
     <string name="partager">مشاركة</string>
+    <string name="signaler_erreur">بلّغ على غلطة في البطاقة</string>
+    <string name="signaler_sans_messagerie">ما لقيناش تطبيقة إيميل. ابعث الملاحظة متاعك لـ %1$s</string>
     <string name="onglet_accueil">الرئيسية</string>
     <string name="onglet_dossiers">ملفاتي</string>
     <string name="onglet_reglages">الإعدادات</string>
