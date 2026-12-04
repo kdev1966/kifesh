@@ -4,6 +4,9 @@ import com.kdev66.kifesh.EtatVerification
 import androidx.compose.material3.TextButton
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.widget.Toast
+import com.kdev66.kifesh.BuildConfig
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -159,7 +162,7 @@ fun EcranFiche(
             }
             item { PiedDeFiche(fiche, libelles, direction, ouvrirLien, verification, verifier) }
         }
-        BarreDeFiche(fiche, titre, ouvrirLien)
+        BarreDeFiche(fiche, sections, francais, dossier?.coches, ouvrirLien)
     }
 }
 
@@ -344,40 +347,76 @@ private fun PiedDeFiche(
                 }
             }
             Text(libelles.avertissement, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
+            CompositionLocalProvider(LocalLayoutDirection provides sensInterface) { BoutonSignaler(fiche) }
         }
     }
 }
 
-/** Barre du bas : le texte officiel et le partage, toujours à portée de pouce. */
+/** « Signaler une erreur » : un e-mail prêt à envoyer, avec de quoi retrouver la fiche. */
 @Composable
-private fun BarreDeFiche(fiche: Fiche, titre: String, ouvrir: (String) -> Unit) {
+private fun BoutonSignaler(fiche: Fiche) {
+    val contexte = LocalContext.current
+    val interfaceFr = LocalLayoutDirection.current == LayoutDirection.Ltr
+    val sansMessagerie = stringResource(R.string.signaler_sans_messagerie, Partage.ADRESSE_SIGNALEMENT)
+    TextButton(
+        onClick = {
+            val (objet, corps) = Partage.signalement(fiche, BuildConfig.VERSION_NAME, interfaceFr)
+            if (!Partage.signaler(contexte, objet, corps)) Toast.makeText(contexte, sansMessagerie, Toast.LENGTH_LONG).show()
+        },
+        contentPadding = PaddingValues(0.dp),
+    ) {
+        Icon(painterResource(R.drawable.ic_signaler), contentDescription = null, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(stringResource(R.string.signaler_erreur), fontSize = 13.sp)
+    }
+}
+
+/**
+ * Barre du bas, toujours à portée de pouce : le texte officiel, l'envoi direct à WhatsApp s'il est installé, et le menu
+ * de partage d'Android (Messenger, SMS…). Le message reprend les pièces et leur état si la personne suit un dossier.
+ */
+@Composable
+private fun BarreDeFiche(fiche: Fiche, sections: Sections, francais: Boolean, coches: Set<Int>?, ouvrir: (String) -> Unit) {
     val contexte = LocalContext.current
     val choisir = stringResource(R.string.partager)
+    val whatsapp = remember { Partage.whatsappInstalle(contexte) }
+    fun message() = Partage.texte(fiche, sections, francais, coches?.filter { it < sections.documents.size }?.toSet())
     Surface(color = Couleurs.carte, shadowElevation = 8.dp) {
         Row(
             Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Button(onClick = { ouvrir(fiche.sourceUrl) }, modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.texte_officiel))
+                Text(stringResource(R.string.texte_officiel), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            OutlinedButton(onClick = {
-                val envoi = Intent(Intent.ACTION_SEND)
-                    .setType("text/plain")
-                    .putExtra(Intent.EXTRA_SUBJECT, titre)
-                    .putExtra(Intent.EXTRA_TEXT, "$titre\n${fiche.sourceUrl}")
-                try {
-                    contexte.startActivity(Intent.createChooser(envoi, choisir))
-                } catch (_: ActivityNotFoundException) {
+            if (whatsapp != null) {
+                Button(
+                    onClick = { Partage.envoyer(contexte, message(), choisir, whatsapp) },
+                    colors = ButtonDefaults.buttonColors(containerColor = VERT_WHATSAPP, contentColor = Color.White),
+                    contentPadding = PaddingValues(horizontal = 14.dp),
+                ) {
+                    Icon(painterResource(R.drawable.ic_message), contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("WhatsApp")
                 }
-            }) {
-                Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Text(choisir)
+            }
+            OutlinedButton(
+                onClick = { Partage.envoyer(contexte, message(), choisir) },
+                contentPadding = PaddingValues(horizontal = 14.dp),
+            ) {
+                Icon(Icons.Filled.Share, contentDescription = choisir, modifier = Modifier.size(18.dp))
+                if (whatsapp == null) {
+                    Spacer(Modifier.width(6.dp))
+                    Text(choisir)
+                }
             }
         }
     }
 }
+
+/** Vert foncé de WhatsApp, assez sombre pour un texte blanc lisible. */
+private val VERT_WHATSAPP = Color(0xFF128C7E)
 
 @Composable
 private fun Lien(texte: String, ouvrir: () -> Unit) {

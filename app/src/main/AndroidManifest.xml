@@ -16,6 +16,14 @@
         <intent>
             <action android:name="android.speech.RecognitionService" />
         </intent>
+        <!-- Partage d'une fiche : le bouton WhatsApp n'apparaît que si WhatsApp est installé. -->
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <!-- « Signaler une erreur » : une messagerie qui accepte mailto:. -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
     </queries>
 
     <application
