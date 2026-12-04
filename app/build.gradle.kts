@@ -16,8 +16,8 @@ android {
         applicationId = "com.kdev66.kifesh"
         minSdk = 26          // exigence du kdev Store (Android 8+)
         targetSdk = 36
-        versionCode = 11
-        versionName = "0.1.5"   // ڨ = ق, titres français de services.gov.tn
+        versionCode = 12
+        versionName = "0.1.6"   // partage WhatsApp, « Signaler une erreur », accord des pièces
 
         ndk { abiFilters += "arm64-v8a" }
 
